@@ -10,6 +10,11 @@ export default function OrderShipping() {
         setSelectedShipping(event.target.value)
     }
 
+	function clear() {
+		setSelectedShippingConditions(null)
+		setSelectedShipping(null)
+	}
+
 	return (
 		<div className='order-form-item'>
 			<div className='order-radio'>
@@ -45,6 +50,10 @@ export default function OrderShipping() {
 					onChange={changeShipping}
 				/>
 			</div>
+			<button 
+			className='clear-button'
+			onClick={clear}>
+			Clear shipping options</button>
 		</div>
 	)
 }

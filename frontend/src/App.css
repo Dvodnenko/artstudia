@@ -1,3 +1,16 @@
+
+.order-radio {
+  background-color: green;
+}
+
+.shipping-radio {
+  color: yellow;
+}
+
+.clear-button {
+  background-color: red;
+}
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
