@@ -41,11 +41,11 @@ class RedisManager:
 
         await self._engine.flushdb(asynchronous=False)
         
-    async def get_cached_string_data(self, key: str) -> Union[None, str, dict, list]:
+    async def get_string_data(self, key: str) -> Union[None, str, dict, list]:
         data = await self._engine.get(key)
-        return data
+        return data.decode() if data else data
         
-    async def cash_string_data(self, key: str, data: str, expired: int = 60) -> None:
+    async def cache_string_data(self, key: str, data: str, expired: int = 60) -> None:
         await self._engine.set(key, data)
         await self._engine.expire(key, expired)
         

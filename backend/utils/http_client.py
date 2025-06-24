@@ -1,4 +1,5 @@
 from typing import Optional
+
 from aiohttp import ClientSession
 
 
@@ -14,6 +15,8 @@ class HTTPClient:
         self.endpoint = endpoint
         self.params = params
         self.payload = payload
+        
+    async def open_session(self):
         self.session = ClientSession(
             base_url=self.base_url
         )

@@ -1,8 +1,8 @@
 import { useContext } from 'react'
 
 import NovaShipping from '../NovaShipping/NovaShipping'
-import MeestShipping from '../MeestShipping/MeestShipping'
-import UkrShipping from '../UkrShipping/UkrShipping'
+// import MeestShipping from '../MeestShipping/MeestShipping'
+// import UkrShipping from '../UkrShipping/UkrShipping'
 import Shipping from '../Shipping/Shipping'
 import ClearButton from '../ClearButton/ClearButton'
 
@@ -14,16 +14,18 @@ import './OrderShipping.css'
 function OrderShipping() {
 
     const {
-			selectedShipping,
-			setSelectedShipping,
-			setSelectedShippingConditions,
-			setNovaCourier,
-			setNovaDepartment
+			setSelectedShipping
 		} = useContext(OrderContext)
 
 	function clear() {
-		setSelectedShippingConditions(null)
 		setSelectedShipping(null)
+	}
+
+	function filter(data, value) {
+		const cleanData = data.filter(element =>
+			element.title.toLowerCase().startsWith(value.toLowerCase())
+		)
+		return cleanData
 	}
 
 	return (
@@ -33,14 +35,18 @@ function OrderShipping() {
 				<Shipping
 					id='nova'
 					label='Nova Post'
-					shippingElement=<NovaShipping />
+					shippingElement=<NovaShipping filterFunction={filter} />
 				/>
-				<Shipping id='ukr' label='Ukr Post' shippingElement=<UkrShipping /> />
+				{/* <Shipping
+					id='ukr'
+					label='Ukr Post'
+					shippingElement=<UkrShipping filterFunction={filter} />
+				/>
 				<Shipping
 					id='meest'
 					label='Meest Ukraine Post'
-					shippingElement=<MeestShipping />
-				/>
+					shippingElement=<MeestShipping filterFunction={filter} />
+				/> */}
 			</div>
 			<ClearButton clearFunction={clear} label='Clear shipping options' />
 		</div>

@@ -1,59 +1,55 @@
-import { useEffect, useContext } from 'react'
+import { useEffect, useContext, useState } from 'react'
 
 import SearchArea from '../SearchArea/SearchArea'
-
-import { BaseContext } from '../../../context/BaseContext'
 
 import './SearchSystem.css'
 
 
 function SearchSystem({
-	itemName,
-	itemId,
-	label,
+	searchItemName,
+	searchItemId,
+	// label,
 	data,
 	value,
 	setValue,
 	valueName,
 	filterFunction,
 }) {
-	// const [  ] = useState([])
-	// const [ searchItem, setSearchItem ] = useState('')
-	const {
-		searchItem,
-		setSearchItem,
-		searchFilteredElements,
-		setSearchFilteredElements,
-	} = useContext(BaseContext)
 
-	const changeSearchItem = event => {
-		setSearchItem(event.target.value)
+	const [ searchValue, setSearchValue ] = useState("")
+	const [ searchElements, setSearchElements ] = useState([])
+
+	const changeSearchValue = event => {
+		setSearchValue(event.target.value)
 	}
 
 	useEffect(() => {
-		if (!searchItem) {
+		if (!searchValue) {
 			return
 		}
-		setSearchFilteredElements(filterFunction(data))
-	}, [searchItem])
+		setSearchElements(filterFunction(data, searchValue))
+	}, [searchValue])
 
 	return (
 		<div className='search'>
 			<div className='search-selected-item'>
-				{value ? value : `No ${itemName} selected`}
+				{value ? value[valueName] : `No ${searchItemName} selected`}
 			</div>
-			<label htmlFor={`search-item-${itemId}`}>{label}</label>
-			<input
-				type='text'
-				id={`search-item-${itemId}`}
-				placeholder={`Specify the ${itemName}`}
-				value={searchItem}
-				onChange={changeSearchItem}
-			/>
-			<SearchArea
-				data={searchItem ? searchFilteredElements : []}
-				valueName={valueName}
-			/>
+			{/* <label htmlFor={`search-value-${searchItemId}`}>{label}</label> */}
+			<div className={value ? 'hide' : ''}>
+				<input
+					type='text'
+					id={`search-value-${searchItemId}`}
+					placeholder={`Specify the ${searchItemName}`}
+					value={searchValue}
+					onChange={changeSearchValue}
+				/>
+				<SearchArea
+					data={searchValue ? searchElements : []}
+					valueName={valueName}
+					setValue={setValue}
+				/>
+			</div>
 		</div>
 	)
 }

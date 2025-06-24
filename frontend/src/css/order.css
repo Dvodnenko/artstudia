@@ -21,4 +21,5 @@ padding: 0.75rem 1rem;
 .order-radio {
 /* background-color: var(--DARK-COLOR); */
     display: flex;
+    flex-direction: column;
 }

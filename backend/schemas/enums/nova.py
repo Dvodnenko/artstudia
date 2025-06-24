@@ -1,6 +1,11 @@
 from enum import Enum
 
 
-class LocalitiesSource(str, Enum):
+class Source(str, Enum):
     CACHE = 'cache'
     API = 'api'
+    
+    
+class CacheType(str, Enum):
+    POINTS = 'points'
+    LOCALITIES = 'localities'

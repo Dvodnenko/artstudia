@@ -1,19 +1,15 @@
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-from backend.schemas.exceptions import ErrorResponse
+from backend.utils.exception_schema import ExceptionSchema
 
 
-class CacheLocalitiesAllError400(ErrorResponse):
+class CacheError400(ExceptionSchema):
     detail: str = Field(examples=['Data is already cached'])
 
 
-class GetLocalitiesError400Response(ErrorResponse):
-    detail: str = Field(examples=['Cached data is not found. Use /nova/cache/localities/all'])
+class LocalitiesCacheError400(ExceptionSchema):
+    detail: str = Field(examples=["Cached data is not found. Use POST /nova/localities/cache"])
 
 
-class GetLocalitiesDepartmentError400(GetLocalitiesError400Response):
-    pass
-
-
-class GetLocalitiesCourierError400(GetLocalitiesError400Response):
-    pass
+class PointsCacheError400(ExceptionSchema):
+    detail: str = Field(examples=['Cached data is not found. Use POST /nova/points/cache'])

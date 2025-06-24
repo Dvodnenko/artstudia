@@ -1,14 +1,15 @@
+import SearchItem from '../SearchItem/SearchItem'
+
 import './SearchArea.css'
 
 
-function SearchArea({ data, valueName }) {
+function SearchArea({ data, valueName, setValue }) {
 
     return (
-        <div className="search-area">
+        <div className={`search-area`}>
             <ul>
-                {/* <li>{data.length}</li> */}
                 {data.length > 0 ? data.map((item, index) => (
-                    <li className="search-suggest" key={item.id}>{item[valueName]}</li>
+                    <SearchItem key={index} value={item[valueName]} setValue={setValue} item={item}/>
                 )) :
                 <li key='#'>No results found</li>}
             </ul>

@@ -1,37 +1,50 @@
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-from backend.schemas.enums.nova import LocalitiesSource
-
-
-class Localities(BaseModel):
-    id: str = Field(examples=['0db916d8-4b3a-11e4-ab6d-005056801329'])
-    title: str = Field(examples=['Abazivka'])
-    localityTypeNative: str = Field(examples=['село'])
-    localityType: str = Field(examples=['village'])
-    localityTypeShort: str = Field(examples=['v'])
-    region: str = Field(examples=['Poltavska'])
-    district: str = Field(examples=['Poltavskyi'])
-    fullTitle: str = Field(examples=['v. Abazivka (Poltavska reg. Poltavkyi dict.)'])
+from backend.utils.schema import Schema
+from backend.schemas.enums.nova import Source
 
 
-class LocalitiesPublic(Localities):
-    department: bool = Field(examples=[True])
-    courier: bool = Field(examples=[True])
-    
-    
-class LocalitiesDepartment(Localities):
-    pass
-
-
-class LocalitiesCourier(Localities):
-    pass
-    
-    
-class LocalitiesAllPublic(BaseModel):
-    data: list[LocalitiesPublic]
-    source: LocalitiesSource
-
-
-class CachedLocalitiesPublic(BaseModel):
+class CacheStatusPublic(Schema):
     isCached: bool = Field(examples=[False])
-    expiredTime: int = Field(examples=[0])
+    timeToExpire: int = Field(examples=[0])
+
+
+class Locality(Schema):
+    fullTitle: str = Field(examples=['м. Київ (Київська обл.)'])
+    title: str = Field(examples=["Київ"])
+    cityRef: str = Field(examples=["0d096b5c-b7b5-11e9-8c22-005056b24375"])
+    localityType: str = Field(examples=["місто"])
+    localityTypeShorthand: str = Field(examples=["м"])
+    region: str = Field(examples=["Київська"])
+    
+    
+class LocalitiesPublic(Schema):
+    data: list[Locality]
+    source: Source
+    
+    
+class Point(Schema):
+    title: str = Field(examples=["Відділення №79 (до 30 кг на одне місце ): Ж/М Тополя-3, 3, прим. 137"])
+    ref: str = Field(examples=["fe5ca17e-b359-11e4-a77a-005056887b8d"])
+    cityRef: str = Field(examples=["db5c88f0-391c-11dd-90d9-001a92567626"])
+    warehouseTypeRef: str = Field(examples=["841339c7-591a-42e2-8233-7a0a00f0ed6f"])
+
+    
+class PointsPublic(Schema):
+    data: list[Point]
+    source: Source
+
+
+# class LocalityDepartment(Locality):
+#     pass
+
+
+# class LocalityParcelLocker(Locality):
+#     pass
+
+# class PointDepartment(Point):
+#     pass
+
+
+# class PointParcelLocker(Point):
+#     pass
