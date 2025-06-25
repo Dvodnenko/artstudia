@@ -1,39 +1,43 @@
-import abc
+from abc import ABC, abstractmethod
 from typing import Optional
 import json
 
 from backend.utils.http_client import HTTPClient
-from backend.schemas.enums.shipping import CacheType
+from backend.schemas.enums.shipping import CacheType, Company
 from backend.databases.redis_manager import redis_manager
 
 
 class ShippingService(HTTPClient):
+    CACHE_EXPIRATION_TIME = 14400
     
+    def __init__(self, base_url: str, company: Company):
+        super().__init__(
+            base_url=base_url
+        )
+        self.company = company
     
-    async def fetch_localities(self) -> Optional[list[Locality]]:
-        await self.open_session()
-        await self.close_session()
+    @abstractmethod
+    async def fetch_localities(self):
+        pass
     
-    async def fetch_points(self) -> Optional[list[Point]]:
-        await self.open_session()
-        await self.close_session()
+    @abstractmethod
+    async def fetch_points(self):
+        pass
     
-    @staticmethod
-    async def get_cache_data(type: CacheType) -> Optional[list]:
-        data = await redis_manager.get_string_data(f"ukr-{type}-cache")
+    async def get_cache_data(self, type: CacheType) -> Optional[list]:
+        data = await redis_manager.get_string_data(f"{self.company}-{type}-cache")
         return json.loads(data) if data else None
     
-    async def get_localities(self) -> Optional[list[Locality]]:
+    async def get_localities(self) -> Optional[list]:
         localities = await self.get_cache_data(CacheType.LOCALITIES)
         return localities
     
-    async def get_points(self) -> Optional[list[Point]]:
+    async def get_points(self) -> Optional[list]:
         points = await self.get_cache_data(CacheType.POINTS)
         return points
-    
-    @staticmethod
-    async def get_cache_status(type: CacheType) -> Optional[int]:
-        time_to_expire = await redis_manager.ttl(f"ukr-{type}-cache")
+
+    async def get_cache_status(self, type: CacheType) -> Optional[int]:
+        time_to_expire = await redis_manager.ttl(f"{self.company}-{type}-cache")
         if time_to_expire == -2:
             return None
         return time_to_expire
@@ -45,13 +49,12 @@ class ShippingService(HTTPClient):
     async def points_cache_status(self) -> Optional[int]:
         time = await self.get_cache_status(CacheType.POINTS)
         return time
-    
-    @staticmethod
-    async def cache_data(type: CacheType, data: list) -> None:
+
+    async def cache_data(self, type: CacheType, data: list) -> None:
         data = json.dumps(data)
-        await redis_manager.cache_string_data(f"ukr-{type}-cache", data, 14400)
+        await redis_manager.cache_string_data(f"{self.company}-{type}-cache", data, self.CACHE_EXPIRATION_TIME)
         
-    async def cache_localities(self) -> Optional[list[Locality]]:
+    async def cache_localities(self) -> Optional[list]:
         data = await self.get_localities()
         if data:
             return None
@@ -59,7 +62,7 @@ class ShippingService(HTTPClient):
         await self.cache_data(CacheType.LOCALITIES, data)
         return data
     
-    async def cache_points(self) -> Optional[list[Point]]:
+    async def cache_points(self) -> Optional[list]:
         data = await self.get_points()
         if data:
             return None

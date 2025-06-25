@@ -33,18 +33,3 @@ class Point(Schema):
 class PointsPublic(Schema):
     data: list[Point]
     source: Source
-
-
-# class LocalityDepartment(Locality):
-#     pass
-
-
-# class LocalityParcelLocker(Locality):
-#     pass
-
-# class PointDepartment(Point):
-#     pass
-
-
-# class PointParcelLocker(Point):
-#     pass

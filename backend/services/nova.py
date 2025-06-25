@@ -1,23 +1,23 @@
 from typing import Optional
-import json
 
-from backend.utils.http_client import HTTPClient
+from backend.utils.http_client import http_session
+from backend.services.shipping import ShippingService
 from backend.utils.nova import NOVA
 from backend.schemas.nova.nova import Locality, Point
-from backend.schemas.enums.nova import CacheType
+from backend.schemas.enums.shipping import Company
 from backend.config import NOVA_API_KEY
-from backend.databases.redis_manager import redis_manager
 
 
-class NOVAService(HTTPClient):
+class NOVAService(ShippingService):
     def __init__(self):
         super().__init__(
+            company=Company.NOVA,
             base_url='https://api.novaposhta.ua/v2.0/json/'
         )
         self.endpoint = ''
         
+    @http_session
     async def fetch_localities(self) -> Optional[list[Locality]]:
-        await self.open_session()
         self.payload = {
             "apiKey": NOVA_API_KEY,
             "modelName": "AddressGeneral",
@@ -37,13 +37,11 @@ class NOVAService(HTTPClient):
                     clean_data = worker.process_locality_data(d)
                     data.extend(clean_data)
                 else:
-                    await self.close_session()
                     return None
-        await self.close_session()
         return data
     
+    @http_session
     async def fetch_points(self) -> Optional[list[Point]]:
-        await self.open_session()
         self.payload = {
             "apiKey": NOVA_API_KEY,
             "modelName": "AddressGeneral",
@@ -63,58 +61,7 @@ class NOVAService(HTTPClient):
                     clean_data = worker.process_point_data(d)
                     data.extend(clean_data)
                 else:
-                    await self.close_session()
                     return None
-        await self.close_session()
-        return data
-    
-    @staticmethod
-    async def get_cache_data(type: CacheType) -> Optional[list]:
-        data = await redis_manager.get_string_data(f"nova-{type}-cache")
-        return json.loads(data) if data else None
-    
-    async def get_localities(self) -> Optional[list[Locality]]:
-        localities = await self.get_cache_data(CacheType.LOCALITIES)
-        return localities
-    
-    async def get_points(self) -> Optional[list[Point]]:
-        points = await self.get_cache_data(CacheType.POINTS)
-        return points
-    
-    @staticmethod
-    async def get_cache_status(type: CacheType) -> Optional[int]:
-        time_to_expire = await redis_manager.ttl(f"nova-{type}-cache")
-        if time_to_expire == -2:
-            return None
-        return time_to_expire
-    
-    async def localities_cache_status(self) -> Optional[int]:
-        time = await self.get_cache_status(CacheType.LOCALITIES)
-        return time
-        
-    async def points_cache_status(self) -> Optional[int]:
-        time = await self.get_cache_status(CacheType.POINTS)
-        return time
-    
-    @staticmethod
-    async def cache_data(type: CacheType, data: list) -> None:
-        data = json.dumps(data)
-        await redis_manager.cache_string_data(f"nova-{type}-cache", data, 14400)
-        
-    async def cache_localities(self) -> Optional[list[Locality]]:
-        data = await self.get_localities()
-        if data:
-            return None
-        data = await self.fetch_localities()
-        await self.cache_data(CacheType.LOCALITIES, data)
-        return data
-    
-    async def cache_points(self) -> Optional[list[Point]]:
-        data = await self.get_points()
-        if data:
-            return None
-        data = await self.fetch_points()
-        await self.cache_data(CacheType.POINTS, data)
         return data
         
         

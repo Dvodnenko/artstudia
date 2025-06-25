@@ -1,5 +1,3 @@
-import json
-
 from backend.schemas.nova.nova import Locality, Point
 
 
@@ -26,7 +24,7 @@ class NOVA:
             "f9316480-5f2d-425d-bc2c-ac7cd29decf0"
         ]
         
-    def process_locality_data(self, data: list) -> list[Point]:
+    def process_locality_data(self, data: list) -> list[Locality]:
         clean_data = list()
         data = data["data"]
         for locality in data:

@@ -1,4 +1,5 @@
 from typing import Optional
+from functools import wraps
 
 from aiohttp import ClientSession
 
@@ -23,3 +24,14 @@ class HTTPClient:
 
     async def close_session(self):
         await self.session.close()
+
+
+def http_session(func):
+    @wraps(func)
+    async def wrapper(self, *args, **kwargs):
+        await self.open_session()
+        try:
+            return await func(self, *args, **kwargs)
+        finally:
+            await self.close_session()
+    return wrapper

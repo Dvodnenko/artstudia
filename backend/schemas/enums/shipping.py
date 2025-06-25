@@ -9,3 +9,8 @@ class Source(str, Enum):
 class CacheType(str, Enum):
     POINTS = 'points'
     LOCALITIES = 'localities'
+    
+    
+class Company(str, Enum):
+    NOVA = 'nova'
+    UKR = 'ukr'

@@ -1,10 +1,7 @@
-import json
-
-from backend.schemas.nova.nova import Locality, Point
+from backend.schemas.ukr.ukr import Locality, Point
 
 
-class NOVA:
-    PARCEL_LOCKER_REF = "f9316480-5f2d-425d-bc2c-ac7cd29decf0"
+class Ukr:
     
     def __init__(self):
         self.template = {
@@ -26,7 +23,7 @@ class NOVA:
             "f9316480-5f2d-425d-bc2c-ac7cd29decf0"
         ]
         
-    def process_locality_data(self, data: list) -> list[Point]:
+    def process_locality_data(self, data: list) -> list[Locality]:
         clean_data = list()
         data = data["data"]
         for locality in data:
