@@ -1,5 +1,4 @@
-from typing import Annotated, Optional
-import json
+from typing import Annotated
 
 from fastapi import Depends, HTTPException, status
 

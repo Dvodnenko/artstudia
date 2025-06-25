@@ -14,6 +14,7 @@ function SearchSystem({
 	setValue,
 	valueName,
 	filterFunction,
+	addValue = null
 }) {
 
 	const [ searchValue, setSearchValue ] = useState("")
@@ -27,7 +28,7 @@ function SearchSystem({
 		if (!searchValue) {
 			return
 		}
-		setSearchElements(filterFunction(data, searchValue))
+		setSearchElements(filterFunction(data, searchValue, addValue))
 	}, [searchValue])
 
 	return (

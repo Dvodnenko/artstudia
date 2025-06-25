@@ -1,3 +1,8 @@
 .hide {
     display: none;
 }
+
+.error-field {
+    color: var(--ERROR-COLOR);
+    min-height: 3rem;;
+}

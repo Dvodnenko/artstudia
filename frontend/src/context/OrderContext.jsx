@@ -21,6 +21,8 @@ const OrderContextProvider = ({ children }) => {
 	const [ selectedShipping, setSelectedShipping ] = useState(null)
     const [ selectedLocality, setSelectedLocality ] = useState(null)
 	const [ selectedPoint, setSelectedPoint ] = useState(null)
+	const [ localityError, setLocalityError ] = useState("No locality selected")
+	const [ pointError, setPointError ] = useState("No delivery point selected")
 
 	return (
 		<OrderContext.Provider
@@ -52,7 +54,12 @@ const OrderContextProvider = ({ children }) => {
 				selectedLocality,
 				setSelectedLocality,
 				selectedPoint,
-				setSelectedPoint
+				setSelectedPoint,
+
+				localityError,
+				setLocalityError,
+				pointError,
+				setPointError
 			}}
 		>
 			{children}

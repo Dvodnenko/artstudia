@@ -1,5 +1,3 @@
-import json
-
 from fastapi import APIRouter, HTTPException, status
 
 from backend.api.dependencies.nova import localities, localities_status, localities_cache, points, points_status, points_cache
@@ -17,7 +15,7 @@ nova_r = APIRouter(
 
 @nova_r.get('/localities', 
             summary="Get all localities",
-            description='Returns all available localities with their info',
+            description="Returns all available 'Нова пошта' localities with their info",
             response_model=LocalitiesPublic,
             responses={
                 400: {'model': LocalitiesCacheError400}
@@ -28,7 +26,7 @@ async def nova_get_localities_hand(data: localities):
 
 @nova_r.get('/localities/cache-status',
             summary="Checks localities cache status",
-            description="**Checks** localities data cache status",
+            description="**Checks** 'Нова пошта' localities data cache status",
             response_model=CacheStatusPublic)
 async def nova_localities_cache_status_hand(data: localities_status):
     return data
@@ -36,7 +34,7 @@ async def nova_localities_cache_status_hand(data: localities_status):
     
 @nova_r.post('/localities/cache',
             summary="Cache localities data",
-            description="**Cache** localities data for using it in other endpoints",
+            description="**Cache** 'Нова пошта' localities data for using it in other endpoints",
             response_model=LocalitiesPublic,
             responses={
                 400: {'model': CacheError400}
@@ -49,7 +47,7 @@ async def nova_cache_localities_hand(data: localities_cache):
 
 @nova_r.get('/points', 
             summary="Get all delivery points",
-            description='Returns all available delivery points with their info',
+            description="Returns all available 'Нова пошта' delivery points with their info",
             response_model=PointsPublic,
             responses={
                 400: {'model': PointsCacheError400}
@@ -60,7 +58,7 @@ async def nova_get_points_hand(data: points):
 
 @nova_r.get('/points/cache-status',
             summary="Checks delivery points cache status",
-            description="**Checks** delivery points data cache status",
+            description="**Checks** 'Нова пошта' delivery points data cache status",
             response_model=CacheStatusPublic)
 async def nova_points_cache_status_hand(data: points_status):
     return data
@@ -68,7 +66,7 @@ async def nova_points_cache_status_hand(data: points_status):
     
 @nova_r.post('/points/cache',
             summary="Cache delivery points data",
-            description="**Cache** delivery points data for using it in other endpoints",
+            description="**Cache** 'Нова пошта' delivery points data for using it in other endpoints",
             response_model=PointsPublic,
             responses={
                 400: {'model': CacheError400}

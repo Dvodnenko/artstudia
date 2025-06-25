@@ -1,6 +1,6 @@
-import { createContext, useState } from 'react'
+import { createContext, useState, useEffect } from 'react'
 
-// import api from '../api'
+import api from '../api'
 
 
 const BaseContext = createContext()
@@ -11,30 +11,20 @@ const BaseContextProvider = ({ children }) => {
 
 	const [ ignoreValue, setIgnoreValue ] = useState(null)
 
-	// useEffect(() => {
-	// 	const cacheLocalitiesNova = async () => {
-	// 		try {
-	// 			const response = await api.post('/nova/cache/localities/all')
-	// 			setIsNovaCached(true)
-	// 		} catch (error) {
-	// 			setIsNovaCached(true)
-	// 		}
-	// 	}
-	// 	const isNovaCachedRequest = async () => {
-	// 		try {
-	// 			const response = await api.get('/nova/get/cache/localities')
-	// 			const data = response.data
-	// 			if (data.isCached) {
-	// 				setIsNovaCached(true)
-	// 			} else {
-	// 				cacheLocalitiesNova()
-	// 			}
-	// 		} catch (error) {console.log(error)}
-	// 	}
-	// 	if (!isNovaCached) {
-	// 		isNovaCachedRequest()
-	// 	}
-	// }, [])
+	useEffect(() => {
+		const cacheLocalitiesNova = async () => {
+			try {
+				await api.post('/nova/localities/cache')
+			} catch (error) {}
+		}
+		const cachePointsNova = async () => {
+			try {
+				await api.post('/nova/points/cache')
+			} catch (error) {}
+		}
+		cacheLocalitiesNova()
+		cachePointsNova()
+	}, [])
 
 	return (
 		<BaseContext.Provider

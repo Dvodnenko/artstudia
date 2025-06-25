@@ -6,5 +6,13 @@ tags_metadata = [
             description="Official web-site",
             url='https://my.novaposhta.ua/'
         )
+    ),
+    dict(
+        name="UKR",
+        description="Operating with shipping company **'Укрпошта'**: (Only departments)",
+        externalDocs=dict(
+            description="Official web-site",
+            url="https://www.ukrposhta.ua/ua/"
+        )
     )
 ]

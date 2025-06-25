@@ -3,7 +3,7 @@ import json
 
 from backend.utils.http_client import HTTPClient
 from backend.utils.nova import NOVA
-from backend.schemas.nova.nova import Locality, Point, CacheStatusPublic
+from backend.schemas.nova.nova import Locality, Point
 from backend.schemas.enums.nova import CacheType
 from backend.config import NOVA_API_KEY
 from backend.databases.redis_manager import redis_manager

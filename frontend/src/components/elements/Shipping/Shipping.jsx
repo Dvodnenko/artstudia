@@ -9,11 +9,15 @@ function Shipping({ id, label, shippingElement }) {
     
     const {
             selectedShipping,
-            setSelectedShipping
+            setSelectedShipping,
+			setSelectedLocality,
+			setSelectedPoint
         } = useContext(OrderContext)
 
     function changeShipping(event) {
         setSelectedShipping(event.target.value)
+		setSelectedLocality(null)
+		setSelectedPoint(null)
     }
 
     return (

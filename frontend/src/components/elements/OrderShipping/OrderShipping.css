@@ -3,3 +3,12 @@
     flex-direction: column;
     justify-content: start;
 }
+
+.order-shipping-title {
+    margin-bottom: 0;
+}
+
+.order-shipping-error {
+    color: red;
+    min-height: 1.5rem;
+}

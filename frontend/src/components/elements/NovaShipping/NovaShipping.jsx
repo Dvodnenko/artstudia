@@ -10,7 +10,7 @@ import api from '../../../api'
 import './NovaShipping.css'
 
 
-function NovaShipping({ filterFunction }) {
+function NovaShipping() {
 	const navigate = useNavigate()
 
 	const [ localities, setLocalities ] = useState([])
@@ -22,6 +22,20 @@ function NovaShipping({ filterFunction }) {
 		setSelectedPoint,
 		selectedPoint
 	} = useContext(OrderContext)
+
+	function filterLocality(data, value, addValue = null) {
+		const cleanData = data.filter(element =>
+			element.title.toLowerCase().startsWith(value.toLowerCase())
+		)
+		return cleanData
+	}
+
+	function filterPoint(data, value, cityRef) {
+		const cleanData = data.filter(element =>
+			element.cityRef === cityRef && element.title.toLowerCase().includes(value.toLowerCase())
+		)
+		return cleanData
+	}
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -49,7 +63,7 @@ function NovaShipping({ filterFunction }) {
 					value={selectedLocality}
 					setValue={setSelectedLocality}
 					valueName={`fullTitle`}
-					filterFunction={filterFunction}
+					filterFunction={filterLocality}
 				/>
 				{ selectedLocality ?  
 				<SearchSystem
@@ -60,7 +74,8 @@ function NovaShipping({ filterFunction }) {
 					value={selectedPoint}
 					setValue={setSelectedPoint}
 					valueName={`title`}
-					filterFunction={filterFunction}
+					filterFunction={filterPoint}
+					addValue={selectedLocality ? selectedLocality.cityRef : null}
 				/> : null}
 			</>
 		)

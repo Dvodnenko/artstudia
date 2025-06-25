@@ -10,12 +10,12 @@
 }
 
 .order-input {
-display: flex;
-flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 .order-input-field {
-padding: 0.75rem 1rem;
+    padding: 0.75rem 1rem;
 }
 
 .order-radio {

@@ -1,8 +1,8 @@
-import { useContext } from 'react'
+import { useContext, useEffect } from 'react'
 
 import NovaShipping from '../NovaShipping/NovaShipping'
 // import MeestShipping from '../MeestShipping/MeestShipping'
-// import UkrShipping from '../UkrShipping/UkrShipping'
+import UkrShipping from '../UkrShipping/UkrShipping'
 import Shipping from '../Shipping/Shipping'
 import ClearButton from '../ClearButton/ClearButton'
 
@@ -14,35 +14,52 @@ import './OrderShipping.css'
 function OrderShipping() {
 
     const {
-			setSelectedShipping
+			setSelectedShipping,
+			selectedLocality,
+			setSelectedLocality,
+			selectedPoint,
+			setSelectedPoint,
+			localityError,
+			setLocalityError,
+			pointError,
+			setPointError
 		} = useContext(OrderContext)
 
 	function clear() {
 		setSelectedShipping(null)
+		setSelectedLocality(null)
+		setSelectedPoint(null)
 	}
 
-	function filter(data, value) {
-		const cleanData = data.filter(element =>
-			element.title.toLowerCase().startsWith(value.toLowerCase())
-		)
-		return cleanData
-	}
+	useEffect(() => {
+		if (selectedLocality) {
+			setLocalityError("")
+		} else {
+			setLocalityError("No locality selected")
+		}
+	}, [selectedLocality])
+
+	useEffect(() => {
+		if (selectedPoint) {
+			setPointError('')
+		} else {
+			setPointError('No delivery point selected')
+		}
+	}, [selectedPoint])
 
 	return (
 		<div className='order-form-item'>
-			<h2>Shipping</h2>
+			<h2 className="order-shipping-title">Shipping</h2>
+			<p className='order-shipping-error'>{localityError}</p>
+			<p className='order-shipping-error'>{pointError}</p>
 			<div className='order-shipping'>
 				<Shipping
 					id='nova'
 					label='Nova Post'
-					shippingElement=<NovaShipping filterFunction={filter} />
+					shippingElement=<NovaShipping />
 				/>
+				<Shipping id='ukr' label='Ukr Post' shippingElement=<UkrShipping /> />
 				{/* <Shipping
-					id='ukr'
-					label='Ukr Post'
-					shippingElement=<UkrShipping filterFunction={filter} />
-				/>
-				<Shipping
 					id='meest'
 					label='Meest Ukraine Post'
 					shippingElement=<MeestShipping filterFunction={filter} />
