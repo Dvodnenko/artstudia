@@ -1,7 +1,8 @@
+from backend.utils.shipping import ShippingUtil
 from backend.schemas.nova.nova import Locality, Point
 
 
-class NOVA:
+class NOVAUtil(ShippingUtil):
     PARCEL_LOCKER_REF = "f9316480-5f2d-425d-bc2c-ac7cd29decf0"
     
     def __init__(self):

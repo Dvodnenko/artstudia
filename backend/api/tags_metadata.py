@@ -14,5 +14,13 @@ tags_metadata = [
             description="Official web-site",
             url="https://www.ukrposhta.ua/ua/"
         )
+    ),
+    dict(
+        name="MEEST",
+        description="Operating with shipping company **'Meest пошта'**: (Only departments)",
+        externalDocs=dict(
+            description="Official web-site",
+            url="https://meestposhta.com.ua/"
+        )
     )
 ]

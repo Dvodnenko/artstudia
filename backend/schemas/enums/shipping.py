@@ -14,3 +14,4 @@ class CacheType(str, Enum):
 class Company(str, Enum):
     NOVA = 'nova'
     UKR = 'ukr'
+    MEEST = 'meest'

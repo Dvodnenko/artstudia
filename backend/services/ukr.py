@@ -1,8 +1,9 @@
 from typing import Optional
 
-from backend.utils.http_client import http_session
+from backend.utils.client import http_session
 from backend.services.shipping import ShippingService
-from backend.utils.ukr import Ukr
+from backend.clients.ukr import UkrClient
+from backend.utils.ukr import UkrUtil
 from backend.schemas.ukr.ukr import Locality, Point
 from backend.schemas.enums.shipping import Company
 
@@ -11,13 +12,14 @@ class UkrService(ShippingService):
     def __init__(self):
         super().__init__(
             company=Company.UKR,
-            base_url=''
+            client=UkrClient,
+            util=UkrUtil
         )
-        
+    
     @http_session
-    async def fetch_localities(self) -> Optional[list[Locality]]:
+    async def get_all_localities(self) -> Optional[list[Locality]]:
         pass
     
     @http_session
-    async def fetch_points(self) -> Optional[list[Point]]:
+    async def get_all_points(self) -> Optional[list[Point]]:
         pass

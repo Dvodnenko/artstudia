@@ -1,7 +1,8 @@
+from backend.utils.shipping import ShippingUtil
 from backend.schemas.ukr.ukr import Locality, Point
 
 
-class Ukr:
+class UkrUtil(ShippingUtil):
     
     def __init__(self):
         self.template = {

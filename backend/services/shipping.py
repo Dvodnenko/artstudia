@@ -1,27 +1,28 @@
 from abc import ABC, abstractmethod
-from typing import Optional
+from typing import Optional, Type
 import json
 
-from backend.utils.http_client import HTTPClient
+from backend.utils.service import Service
+from backend.utils.shipping import ShippingUtil
+from backend.clients.shipping import ShippingClient
 from backend.schemas.enums.shipping import CacheType, Company
 from backend.databases.redis_manager import redis_manager
 
 
-class ShippingService(HTTPClient):
+class ShippingService(Service):
     CACHE_EXPIRATION_TIME = 14400
     
-    def __init__(self, base_url: str, company: Company):
-        super().__init__(
-            base_url=base_url
-        )
+    def __init__(self, company: Company, client: Type[ShippingClient], util: Type[ShippingUtil]):
         self.company = company
+        self.client = client()
+        self.util = util()
     
     @abstractmethod
-    async def fetch_localities(self):
+    async def get_all_localities(self):
         pass
     
     @abstractmethod
-    async def fetch_points(self):
+    async def get_all_points(self):
         pass
     
     async def get_cache_data(self, type: CacheType) -> Optional[list]:
@@ -56,9 +57,9 @@ class ShippingService(HTTPClient):
         
     async def cache_localities(self) -> Optional[list]:
         data = await self.get_localities()
-        if data:
+        if data:    
             return None
-        data = await self.fetch_localities()
+        data = await self.get_all_localities()
         await self.cache_data(CacheType.LOCALITIES, data)
         return data
     
@@ -66,6 +67,6 @@ class ShippingService(HTTPClient):
         data = await self.get_points()
         if data:
             return None
-        data = await self.fetch_points()
+        data = await self.get_all_points()
         await self.cache_data(CacheType.POINTS, data)
         return data
