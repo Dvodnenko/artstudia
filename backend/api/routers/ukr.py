@@ -7,7 +7,8 @@ from backend.schemas.ukr.exceptions import CacheError400, LocalitiesCacheError40
 
 ukr_r = APIRouter(
     tags=['UKR'],
-    prefix='/ukr'
+    prefix='/ukr',
+    deprecated=True
 )
 
 

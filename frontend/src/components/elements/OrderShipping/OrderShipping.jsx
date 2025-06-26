@@ -2,7 +2,7 @@ import { useContext, useEffect } from 'react'
 
 import NovaShipping from '../NovaShipping/NovaShipping'
 // import MeestShipping from '../MeestShipping/MeestShipping'
-import UkrShipping from '../UkrShipping/UkrShipping'
+// import UkrShipping from '../UkrShipping/UkrShipping'
 import Shipping from '../Shipping/Shipping'
 import ClearButton from '../ClearButton/ClearButton'
 
@@ -58,7 +58,7 @@ function OrderShipping() {
 					label='Nova Post'
 					shippingElement=<NovaShipping />
 				/>
-				<Shipping id='ukr' label='Ukr Post' shippingElement=<UkrShipping /> />
+				{/* <Shipping id='ukr' label='Ukr Post' shippingElement=<UkrShipping /> /> */}
 				{/* <Shipping
 					id='meest'
 					label='Meest Ukraine Post'
