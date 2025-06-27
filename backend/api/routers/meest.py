@@ -7,7 +7,8 @@ from backend.schemas.meest.exceptions import CacheError400, LocalitiesCacheError
 
 meest_r = APIRouter(
     tags=['MEEST'],
-    prefix='/meest'
+    prefix='/meest',
+    deprecated=True
 )
 
 
