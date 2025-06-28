@@ -24,3 +24,29 @@ class Point(Schema):
 class PointsPublic(Schema):
     data: list[Point]
     source: Source
+
+
+# ORDERS
+    
+class Order(Schema):
+    pass
+
+
+class OrderBody(Order):
+    pass
+
+
+class OrderPublic(Order):
+    pass
+
+
+class OrderPriceBody(Schema):
+    pass
+
+
+class OrderPricePublic(Schema):
+    pass
+
+
+class OrderTrackPublic(Schema):
+    pass

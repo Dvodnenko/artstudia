@@ -7,9 +7,31 @@ class CacheError400(ExceptionSchema):
     detail: str = Field(examples=['Data is already cached'])
 
 
+# LOCALITIES
+
 class LocalitiesCacheError400(ExceptionSchema):
     detail: str = Field(examples=["Cached data is not found. Use POST /nova/localities/cache"])
 
 
+# POINTS
+
 class PointsCacheError400(ExceptionSchema):
     detail: str = Field(examples=['Cached data is not found. Use POST /nova/points/cache'])
+
+
+# ORDERS
+
+class GetOrderError422(ExceptionSchema):
+    detail: str = Field(examples=[''])
+    
+    
+class CreateOrderError422(ExceptionSchema):
+    detail: str = Field(examples=[''])
+    
+    
+class OrderPriceError422(ExceptionSchema):
+    detail: str = Field(examples=['Invalid data sent'])
+    
+    
+class OrderTrackError422(ExceptionSchema):
+    detail: str = Field(examples=[''])

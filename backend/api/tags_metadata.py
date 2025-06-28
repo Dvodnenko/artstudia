@@ -22,5 +22,9 @@ tags_metadata = [
             description="Official web-site",
             url="https://meestposhta.com.ua/"
         )
+    ),
+    dict(
+    name="ORDERS",
+    description="Operating with all orders from database"
     )
 ]

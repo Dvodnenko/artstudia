@@ -4,21 +4,32 @@ from fastapi import Depends
 
 from backend.api.dependencies.shipping import ShippingDependencyFactory
 from backend.schemas.enums.shipping import Company
-from backend.schemas.nova.nova import CacheStatusPublic, LocalitiesPublic, PointsPublic
+from backend.schemas.nova.nova import CacheStatusPublic, LocalitiesPublic, PointsPublic, OrderPublic, OrderPricePublic, OrderTrackPublic, OrderBody, OrderPriceBody
 from backend.services.nova import NOVAService
+from backend.repositories import OrderRepository, OrderItemRepository, NovaOrderRepository, DeliveryCompanyRepository
 
 
 # SERVICE DEPENDENCY
 
 async def service_dep() -> NOVAService:
-    return NOVAService()
+    return NOVAService(
+        order_repo=OrderRepository,
+        order_item_repo=OrderItemRepository,
+        nova_order_repo=NovaOrderRepository,
+        delivery_company_repo=DeliveryCompanyRepository
+    )
 
 
 dependencies = ShippingDependencyFactory(
     service_dep=service_dep,
-    SchemaLocalities=LocalitiesPublic,
-    SchemaPoints=PointsPublic,
-    SchemaCacheStatus=CacheStatusPublic,
+    SchemaLocalitiesPublic=LocalitiesPublic,
+    SchemaPointsPublic=PointsPublic,
+    SchemaCacheStatusPublic=CacheStatusPublic,
+    SchemaOrderBody=OrderBody,
+    SchemaOrderPublic=OrderPublic,
+    SchemaOrderPriceBody=OrderPriceBody,
+    SchemaOrderPricePublic=OrderPricePublic,
+    SchemaOrderTrackPublic=OrderTrackPublic,
     company=Company.NOVA
 )
 
@@ -35,3 +46,11 @@ LocalitiesCache = Annotated[LocalitiesPublic, Depends(dependencies.cache_localit
 Points = Annotated[PointsPublic, Depends(dependencies.get_points_dep())]
 PointsStatus = Annotated[CacheStatusPublic, Depends(dependencies.points_cache_status_dep())]
 PointsCache = Annotated[PointsPublic, Depends(dependencies.cache_points_dep())]
+
+
+# ORDERS
+
+Orders = Annotated[OrderPublic, Depends(dependencies.get_order_dep())]
+OrdersCreate = Annotated[OrderPublic, Depends(dependencies.create_order_dep())]
+OrdersPrice = Annotated[OrderPricePublic, Depends(dependencies.check_order_price_dep())]
+OrdersTrack = Annotated[OrderTrackPublic, Depends(dependencies.track_order_dep())]

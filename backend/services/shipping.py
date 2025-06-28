@@ -19,11 +19,15 @@ class ShippingService(Service):
     
     @abstractmethod
     async def get_all_localities(self):
-        pass
+        raise NotImplementedError()
     
     @abstractmethod
     async def get_all_points(self):
-        pass
+        raise NotImplementedError()
+    
+    @abstractmethod
+    async def create_order(self):
+        raise NotImplementedError()
     
     async def get_cache_data(self, type: CacheType) -> Optional[list]:
         data = await redis_manager.get_string_data(f"{self.company}-{type}-cache")

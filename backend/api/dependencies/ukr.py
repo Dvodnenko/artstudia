@@ -4,7 +4,7 @@ from fastapi import Depends
 
 from backend.api.dependencies.shipping import ShippingDependencyFactory
 from backend.schemas.enums.shipping import Company
-from backend.schemas.ukr.ukr import CacheStatusPublic, LocalitiesPublic, PointsPublic
+from backend.schemas.ukr.ukr import CacheStatusPublic, LocalitiesPublic, PointsPublic, OrderPublic, OrderPricePublic, OrderTrackPublic, OrderBody, OrderPriceBody
 from backend.services.ukr import UkrService
 
 
@@ -16,9 +16,14 @@ async def service_dep() -> UkrService:
 
 dependencies = ShippingDependencyFactory(
     service_dep=service_dep,
-    SchemaLocalities=LocalitiesPublic,
-    SchemaPoints=PointsPublic,
-    SchemaCacheStatus=CacheStatusPublic,
+    SchemaLocalitiesPublic=LocalitiesPublic,
+    SchemaPointsPublic=PointsPublic,
+    SchemaCacheStatusPublic=CacheStatusPublic,
+    SchemaOrderBody=OrderBody,
+    SchemaOrderPublic=OrderPublic,
+    SchemaOrderPriceBody=OrderPriceBody,
+    SchemaOrderPricePublic=OrderPricePublic,
+    SchemaOrderTrackPublic=OrderTrackPublic,
     company=Company.UKR
 )
 

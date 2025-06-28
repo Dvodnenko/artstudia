@@ -1,6 +1,8 @@
 from typing import Optional
+import uuid
 
-from backend.schemas.nova.nova import Locality, Point
+from backend.schemas.nova.nova import Locality, Point, OrderPricePublic
+from backend.schemas.enums.nova import ServiceType, CargoType
 from backend.clients.shipping import ShippingClient
 from backend.config import NOVA_API_KEY
 
@@ -34,3 +36,42 @@ class NOVAClient(ShippingClient):
         }
         data = await self.post()
         return data
+    
+    async def check_price(
+            self,
+            city_sender_ref: uuid.UUID,
+            city_recipient_ref: uuid.UUID,
+            weight: float,
+            cost: int,
+            seats_amount: int = 1
+        ) -> Optional[OrderPricePublic]:
+        self.payload = {
+            "apiKey": NOVA_API_KEY,
+            "modelName": "InternetDocument",
+            "calledMethod": "getDocumentPrice",
+            "methodProperties": {
+                "CitySender": str(city_sender_ref),
+                "CityRecipient": str(city_recipient_ref),
+                "Weight": str(weight),
+                "ServiceType": ServiceType.WarehouseWarehouse.value,
+                "Cost": str(cost),
+                "CargoType": CargoType.Parcel.value,
+                "SeatsAmount": seats_amount,
+                "RedeliveryCalculate": {
+                    "CargoType": "Money",
+                    "Amount": str(cost)
+                },
+                "PayerType": "Recipient"
+    }
+        }
+        data = await self.post()
+        return data
+    
+    async def create_counterparty(self):
+        pass
+    
+    async def get_contact(self):
+        pass
+    
+    async def create_order(self):
+        pass
