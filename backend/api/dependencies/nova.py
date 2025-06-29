@@ -7,12 +7,14 @@ from backend.schemas.enums.shipping import Company
 from backend.schemas.nova.nova import CacheStatusPublic, LocalitiesPublic, PointsPublic, OrderPublic, OrderPricePublic, OrderTrackPublic, OrderBody, OrderPriceBody
 from backend.services.nova import NOVAService
 from backend.repositories import OrderRepository, OrderItemRepository, NovaOrderRepository, DeliveryCompanyRepository
+from backend.api.dependencies.db import Session_dp
 
 
 # SERVICE DEPENDENCY
 
-async def service_dep() -> NOVAService:
+async def service_dep(session: Session_dp) -> NOVAService:
     return NOVAService(
+        session=session,
         order_repo=OrderRepository,
         order_item_repo=OrderItemRepository,
         nova_order_repo=NovaOrderRepository,

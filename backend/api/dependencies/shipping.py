@@ -121,13 +121,30 @@ class ShippingDependencyFactory(DependencyFactory):
     # ORDERS
     
     def get_order_dep(self) -> Callable[[], Awaitable[TSchemaOrderPublic]]:
-        async def dep(service: ShippingService = Depends(self.service_dep), id: uuid.UUID = Path(...)) -> TSchemaOrderPublic:
-            pass
+        async def dep(
+            service: ShippingService = Depends(self.service_dep), 
+            id: uuid.UUID = Path(..., examples=["db5c88f0-391c-11dd-90d9-001a92567626"], description="delivery_id")) -> TSchemaOrderPublic:
+            data = await service.get_order(id)
+            if data is None:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    detail="Id was not found"
+                )
+            response = self.SchemaOrderPublic(data)
+            return response
         return dep
     
     def create_order_dep(self) -> Callable[[], Awaitable[TSchemaOrderPublic]]:
-        async def dep(body: TSchemaOrderBody, ShippingService = Depends(self.service_dep)) -> TSchemaOrderPublic:
-            pass
+        SchemaOrderBody = self.SchemaOrderBody
+        async def dep(body: SchemaOrderBody, service: ShippingService = Depends(self.service_dep)) -> TSchemaOrderPublic:
+            data = await service.create_order(body)
+            if data is None:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    detail="Invalid data sent"
+                )
+            response = self.SchemaOrderPublic(data)
+            return response
         return dep
     
     def check_order_price_dep(self) -> Callable[[], Awaitable[TSchemaOrderPricePublic]]:

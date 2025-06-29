@@ -22,11 +22,11 @@ class PointsCacheError400(ExceptionSchema):
 # ORDERS
 
 class GetOrderError422(ExceptionSchema):
-    detail: str = Field(examples=[''])
+    detail: str = Field(examples=['Id was not found'])
     
     
 class CreateOrderError422(ExceptionSchema):
-    detail: str = Field(examples=[''])
+    detail: str = Field(examples=['Invalid data sent'])
     
     
 class OrderPriceError422(ExceptionSchema):
@@ -34,4 +34,4 @@ class OrderPriceError422(ExceptionSchema):
     
     
 class OrderTrackError422(ExceptionSchema):
-    detail: str = Field(examples=[''])
+    detail: str = Field(examples=['TTN was not found'])

@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Union, Optional
+import uuid
 
 from sqlalchemy import insert, select, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -31,13 +32,13 @@ class SQLAlchemyRepository(Repository):
     def __init__(self, session: AsyncSession):
         self.session = session
         
-    async def select_all_count(self):
+    async def select_all_count(self) -> Optional[int]:
         query = select(func.count()).select_from(self.model)
         data = await self.session.execute(query)
         data = data.scalar_one()
         return data
     
-    async def select_all(self, page: Optional[int] = None) -> tuple[list, int, int]:
+    async def select_all(self, page: Optional[int] = None) -> Optional[tuple[list, int, int]]:
         query = None
         total = await self.select_all_count()
         if page is None:
@@ -51,18 +52,18 @@ class SQLAlchemyRepository(Repository):
         return data, total, self.PAGINATION_OFFSET
         
     
-    async def select_one(self, field_name: str, value: Union[int, str]):
+    async def select_one(self, field_name: str, value: Union[int, str, uuid.UUID]):
         query = select(self.model).where(getattr(self.model, field_name) == value)
         data = await self.session.execute(query)
         obj = data.scalar()
         return obj
         
     
-    async def create_one(self, **kwargs) -> int:
+    async def create_one(self, **kwargs) -> Union[int, uuid.UUID]:
         stmt = insert(self.model).values(**kwargs).returning(self.model.id)
         id = await self.session.execute(stmt)
         await self.session.commit()
         return id.scalar()
     
-    async def select_one_by_id(self, id: int):
+    async def select_one_by_id(self, id: Union[int, uuid.UUID]):
         return await self.select_one("id", id)

@@ -16,9 +16,9 @@ class Order(PGBase):
     # total_price: Mapped[int] = mapped_column(default=0)
     # status: Mapped[OrderStatusEnum] = mapped_column(saEnum(OrderStatusEnum, name='order_status'), default=OrderStatusEnum.forming)
     
-    status: Mapped[Status] = mapped_column(SQLEnum(Status, name="order_status", native_enum=False), nullable=False)
+    status: Mapped[Status] = mapped_column(SQLEnum(Status, name="order_status", native_enum=False), default=Status.AwaitingAcceptance)
     payment: Mapped[Payment] = mapped_column(SQLEnum(Payment, name="order_payment", native_enum=False), nullable=False)
-    price: Mapped[float] = mapped_column(Float, nullable=False)
+    price: Mapped[int] = mapped_column(Integer, nullable=False)
     
     delivery_company_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("delivery_companies.id", ondelete="CASCADE"), nullable=False)
     delivery_id: Mapped[uuid.UUID] = mapped_column(nullable=False)

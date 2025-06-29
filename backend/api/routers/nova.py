@@ -80,7 +80,7 @@ async def nova_cache_points_hand(data: PointsCache):
 @nova_r.get('/orders/{id}',
             summary="Gets an order",
             description="**Gets** an order with 'Нова пошта' delivery",
-            response_model=OrderTrackPublic,
+            response_model=OrderPublic,
             responses={
                 422: {'model': GetOrderError422}
             })

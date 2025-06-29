@@ -12,7 +12,7 @@ class DeliveryCompany(PGBase):
     __tablename__ = "delivery_companies"
     
     title: Mapped[Company] = mapped_column(SQLEnum(Company, name="delivery_company_title", native_enum=False), nullable=False)
-    prefix: Mapped[str] = mapped_column(SQLEnum(CompanyPrefix, name="delivery_company_prefix", native_enum=False), nullable=False)
+    prefix: Mapped[CompanyPrefix] = mapped_column(SQLEnum(CompanyPrefix, name="delivery_company_prefix", native_enum=False), nullable=False)
     
     orders: Mapped[list["Order"]] = relationship(
         "Order", back_populates="delivery_company", uselist=True

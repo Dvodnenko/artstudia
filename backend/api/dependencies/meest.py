@@ -6,11 +6,12 @@ from backend.api.dependencies.shipping import ShippingDependencyFactory
 from backend.schemas.enums.shipping import Company
 from backend.schemas.meest.meest import CacheStatusPublic, LocalitiesPublic, PointsPublic, OrderPublic, OrderPricePublic, OrderTrackPublic, OrderBody, OrderPriceBody
 from backend.services.meest import MeestService
+from backend.api.dependencies.db import Session_dp
 
 
 # SERVICE DEPENDENCY
 
-async def service_dep() -> MeestService:
+async def service_dep(session: Session_dp) -> MeestService:
     return MeestService()
 
 

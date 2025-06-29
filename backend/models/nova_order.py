@@ -5,6 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.models.base import PGBase
 from backend.schemas.enums.nova import PayerType, CargoType, ServiceType, PaymentMethod, NewAddress
+from backend.config import settings
 
 
 class NovaOrder(PGBase):
@@ -15,18 +16,20 @@ class NovaOrder(PGBase):
 
     order_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("orders.id", ondelete="CASCADE"), nullable=False)
     shippingPrice: Mapped[int] = mapped_column(Integer, nullable=False)
+    ttn: Mapped[int] = mapped_column(Integer, nullable=False)
     
     newAddress: Mapped[NewAddress] = mapped_column(SQLEnum(NewAddress, name="nova_new_address", native_enum=False), default=NewAddress.one)
-    payerType: Mapped[PayerType] = mapped_column(SQLEnum(PayerType, name="nova_payment_type", native_enum=False), nullable=False)
+    payerType: Mapped[PayerType] = mapped_column(SQLEnum(PayerType, name="nova_payment_type", native_enum=False), default=PayerType.Recipient)
     paymentMethod: Mapped[PaymentMethod] = mapped_column(SQLEnum(PaymentMethod, name="nova_payment_method", native_enum=False), default=PaymentMethod.Cash)
-    cargoType: Mapped[CargoType] = mapped_column(SQLEnum(CargoType, name="nova_cargo_type", native_enum=False), nullable=False)
-    volumeGeneral: Mapped[str] = mapped_column(String(10), nullable=False)
+    cargoType: Mapped[CargoType] = mapped_column(SQLEnum(CargoType, name="nova_cargo_type", native_enum=False), default=CargoType.Parcel)
+    # volumeGeneral: Mapped[str] = mapped_column(String(10), nullable=False)
     weight: Mapped[str] = mapped_column(String(20), nullable=False)
-    serviceType: Mapped[ServiceType] = mapped_column(SQLEnum(ServiceType, name="nova_service_type", native_enum=False), nullable=False)
-    seatsAmount: Mapped[str] = mapped_column(String(20), nullable=False)
+    serviceType: Mapped[ServiceType] = mapped_column(SQLEnum(ServiceType, name="nova_service_type", native_enum=False), default=ServiceType.WarehouseWarehouse)
+    seatsAmount: Mapped[str] = mapped_column(String(20), default="1")
     description: Mapped[str] = mapped_column(String(100), nullable=False)
-    cost: Mapped[str] = mapped_column(String(40), nullable=False)
+    cost: Mapped[int] = mapped_column(Integer, nullable=False)
     citySender: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    sender: Mapped[uuid.UUID] = mapped_column(nullable=False)
     senderAddress: Mapped[uuid.UUID] = mapped_column(nullable=False)
     contactSender: Mapped[uuid.UUID] = mapped_column(nullable=False)
     senderPhone: Mapped[str] = mapped_column(String(60), nullable=False)
@@ -35,8 +38,8 @@ class NovaOrder(PGBase):
     recipientAddress: Mapped[uuid.UUID] = mapped_column(nullable=False)
     contactRecipient: Mapped[uuid.UUID] = mapped_column(nullable=False)
     recipientPhone: Mapped[str] = mapped_column(String(60), nullable=False)
-    cargoType: Mapped[str] = mapped_column(String(100), default="Money")
+    cargoTypeBackward: Mapped[str] = mapped_column(String(100), default="Money")
     redeliveryString: Mapped[int] = mapped_column(Integer, nullable=False)
-    recipientBankCard: Mapped[str] = mapped_column(String(100), nullable=False)
+    recipientBankCard: Mapped[str] = mapped_column(String(100), default=settings.NOVA_BANK_CARD)
     costRedelivery: Mapped[int] = mapped_column(Integer, nullable=False)
     profit: Mapped[int] = mapped_column(Integer, nullable=False)

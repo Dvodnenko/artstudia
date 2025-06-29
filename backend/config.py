@@ -1,6 +1,7 @@
 import os
 
 from dotenv import load_dotenv
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 load_dotenv(override=True)
@@ -35,6 +36,19 @@ SESSION_MIDDLEWARE_SECRET_KEY = os.getenv('SESSION_MIDDLEWARE_SECRET_KEY')
 
 API_KEY = os.getenv('API_KEY')
 
-# SHIPPING
 
-NOVA_API_KEY = os.getenv("NOVA_API_KEY")
+class Settings(BaseSettings):
+    # SHIPPING
+    
+    NOVA_API_KEY: str
+    NOVA_CITY_SENDER: str
+    NOVA_SENDER_ADDRESS: str
+    NOVA_PHONE_NUMBER: str
+    NOVA_BANK_CARD: str
+    NOVA_FIRST_NAME: str
+    NOVA_LAST_NAME: str
+    
+    model_config = SettingsConfigDict(env_file='.env', extra="allow")
+
+
+settings = Settings()
