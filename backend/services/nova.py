@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional, Union
 import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +10,7 @@ from backend.clients.nova import NOVAClient
 from backend.utils.nova import NOVAUtil
 from backend.schemas.nova.nova import Locality, Point, OrderPriceBody, OrderPricePublic, OrderPublic, OrderTrackPublic, OrderBody
 from backend.schemas.enums.shipping import Company
+from backend.utils.repository import transaction
 from backend.config import settings
 
 
@@ -59,10 +60,9 @@ class NOVAService(ShippingService):
     
     
     @http_session
-    async def check_order_price(self, body: OrderPriceBody) -> Optional[OrderPricePublic]:
+    async def check_order_price(self, body: Union[OrderBody, OrderPriceBody]) -> Optional[OrderPricePublic]:
         data = await self.client.check_price(
-            city_sender_ref=body.citySenderRef,
-            city_recipient_ref=body.cityRecipientRef,
+            city_recipient_ref=body.cityRecipient,
             weight=body.weight,
             cost=body.cost
         )
@@ -78,47 +78,83 @@ class NOVAService(ShippingService):
         return data
         
     @http_session
-    async def track_ttn(self) -> Optional[OrderTrackPublic]:
-        pass
-    
+    async def track_ttn(self, ttn: int) -> Optional[OrderTrackPublic]:
+        data = await self.client.track_ttn(ttn)
+        if not data.get("success"): 
+            return None
+        
     @http_session
+    @transaction
     async def create_order(
         self,
         body: OrderBody
-        ) -> OrderPublic:
-        sender_counterparty_data = await self.client.create_counterparty(
-            settings.NOVA_FIRST_NAME,
-            settings.NOVA_LAST_NAME,
-            settings.NOVA_PHONE_NUMBER,
-            settings.NOVA_CITY_SENDER
+        ) -> Optional[OrderPublic]:
+        try:
+            recipient_counterparty_data = await self.client.create_counterparty(
+                body.recipientFirstName,
+                body.recipientLastName,
+                body.recipientPhone,
+                body.cityRecipient
             )
-        recipient_counterparty_data = await self.client.create_counterparty(
-            body.recipientFirstName,
-            body.recipientLastName,
-            body.recipientPhone,
-            body.cityRecipient
-        )
-        if not sender_counterparty_data.get("Success") or not recipient_counterparty_data.get("Success"):
+            if not recipient_counterparty_data.get("success"):
+                return None
+            recipient_counterparty_data = recipient_counterparty_data.get("data")[0]
+            recipient_counterparty_ref = recipient_counterparty_data.get("Ref")
+            recipient_contact_ref = recipient_counterparty_data["ContactPerson"]["data"][0]["Ref"]
+            data = await self.client.create_order(
+                weight=body.weight,
+                description=body.description,
+                cost=body.cost,
+                city_recipient=body.cityRecipient,
+                recipient=recipient_counterparty_ref,
+                recipient_address=body.recipientAddress,
+                contact_recipient=recipient_contact_ref,
+                recipient_phone=body.recipientPhone,
+                redelivery_string=body.redeliveryString
+            )
+            if not data.get("success"):
+                return None
+            ttn = data.get("data")[0]["IntDocNumber"]
+            shipping_price, cost_redelivery = await self.check_order_price(body)
+            delivery_id = await self.nova_order_repo(self.session).create_one(
+                shippingPrice=shipping_price,
+                ttn=int(ttn),
+                weight=body.weight,
+                description=body.description,
+                cost=body.cost,
+                citySender=settings.NOVA_CITY_SENDER,
+                sender=settings.NOVA_SENDER_COUNTERPARTY_REF,
+                senderAddress=settings.NOVA_SENDER_ADDRESS,
+                contactSender=settings.NOVA_SENDER_CONTACT_REF,
+                senderPhone=settings.NOVA_PHONE_NUMBER,
+                cityRecipient=body.cityRecipient,
+                recipient=recipient_counterparty_ref,
+                recipientAddress=body.recipientAddress,
+                contactRecipient=recipient_contact_ref,
+                recipientPhone=body.recipientPhone,
+                redeliveryString=body.redeliveryString,
+                recipientBankCard=settings.NOVA_BANK_CARD,
+                recipientFirstName=body.recipientFirstName,
+                recipientLastName=body.recipientLastName,
+                costRedelivery=cost_redelivery,
+                profit=body.cost - cost_redelivery
+            )
+            delivery_company_obj = await self.delivery_company_repo(self.session).select_one_by_prefix(Company.NOVA)
+            order_id = await self.order_repo(self.session).create_one(
+                price=body.cost,
+                deliveryCompanyId=delivery_company_obj.id,
+                deliveryId=delivery_id,
+            )
+            await self.nova_order_repo(self.session).update_one(orderId=order_id)
+            for item in body.items:
+                await self.order_item_repo(self.session).create_one(
+                    orderId=order_id, 
+                    totalPrice=item.itemPrice * item.quantity,
+                    totalWeight=item.weight * item.quantity,
+                    **item.model_dump()
+                    )
+            data = await self.nova_order_repo(self.session).select_one_by_id(delivery_id)
+            return data
+        except Exception as e:
+            print("YOUO", e)
             return None
-        sender_counterparty_data = sender_counterparty_data.get("data")[0]
-        recipient_counterparty_data = recipient_counterparty_data.get("data")[0]
-        sender_counterparty_ref = sender_counterparty_data.get("Ref")
-        recipient_counterparty_ref = recipient_counterparty_data.get("Ref")
-        sender_contact_ref = sender_counterparty_data["ContactPerson"]["data"][0]["Ref"]
-        recipient_contact_ref = recipient_counterparty_data["ContactPerson"]["data"][0]["Ref"]
-        data = await self.client.create_order(
-            weight=body.weight,
-            description=body.description,
-            cost=body.cost,
-            sender=sender_counterparty_ref,
-            contact_sender=sender_contact_ref,
-            city_recipient=body.cityRecipient,
-            recipient=recipient_counterparty_ref,
-            recipient_address=body.recipientAddress,
-            contact_recipient=recipient_contact_ref,
-            recipient_phone=body.recipientPhone,
-            redelivery_string=body.redeliveryString
-        )
-        if not data.get("Success"):
-            return None
-        

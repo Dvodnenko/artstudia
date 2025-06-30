@@ -130,7 +130,7 @@ class ShippingDependencyFactory(DependencyFactory):
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                     detail="Id was not found"
                 )
-            response = self.SchemaOrderPublic(data)
+            response = self.SchemaOrderPublic.from_orm(data)
             return response
         return dep
     
@@ -143,7 +143,7 @@ class ShippingDependencyFactory(DependencyFactory):
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                     detail="Invalid data sent"
                 )
-            response = self.SchemaOrderPublic(data)
+            response = self.SchemaOrderPublic.from_orm(data)
             return response
         return dep
     
@@ -166,5 +166,11 @@ class ShippingDependencyFactory(DependencyFactory):
     
     def track_order_dep(self) -> Callable[[], Awaitable[TSchemaOrderTrackPublic]]:
         async def dep(service: ShippingService = Depends(self.service_dep), ttn: str = Query(...)) -> TSchemaOrderTrackPublic:
-            pass
+            data = await service.track_ttn(ttn)
+            if data is None:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    detail="TTN was not found"
+                )
+            return 
         return dep

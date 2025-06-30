@@ -40,7 +40,6 @@ class NOVAClient(ShippingClient):
     
     async def check_price(
             self,
-            city_sender_ref: uuid.UUID,
             city_recipient_ref: uuid.UUID,
             weight: float,
             cost: int,
@@ -51,7 +50,7 @@ class NOVAClient(ShippingClient):
             "modelName": "InternetDocument",
             "calledMethod": "getDocumentPrice",
             "methodProperties": {
-                "CitySender": str(city_sender_ref),
+                "CitySender": settings.NOVA_CITY_SENDER,
                 "CityRecipient": str(city_recipient_ref),
                 "Weight": str(weight),
                 "ServiceType": ServiceType.WarehouseWarehouse.value,
@@ -81,10 +80,11 @@ class NOVAClient(ShippingClient):
             "calledMethod": "save",
             "methodProperties": {
                 "CounterpartyType": "PrivatePerson",
+                "CounterpartyProperty": "Recipient",
                 "FirstName": first_name,
                 "LastName": last_name,
                 "Phone": phone_number,
-                "CityRef": city_ref
+                "CityRef": str(city_ref)
             }
         }
         data = await self.post()
@@ -111,8 +111,6 @@ class NOVAClient(ShippingClient):
         weight: float,
         description: str,
         cost: int,
-        sender: uuid.UUID,
-        contact_sender: uuid.UUID,
         city_recipient: uuid.UUID,
         recipient: uuid.UUID,
         recipient_address: uuid.UUID,   
@@ -120,40 +118,58 @@ class NOVAClient(ShippingClient):
         recipient_phone: str,
         redelivery_string: int
         ) -> Optional[dict]:
-        
-        
         self.payload = {
             "apiKey": settings.NOVA_API_KEY,
             "modelName": "InternetDocument",
             "calledMethod": "save",
             "methodProperties": {
                 "NewAddress": "1",
-                "PayerType": PayerType.Recipient,
-                "PaymentMethod": PaymentMethod.Cash,
-                "CargoType": CargoType.Parcel,
+                "PayerType": PayerType.Recipient.value,
+                "PaymentMethod": PaymentMethod.Cash.value,
+                "CargoType": CargoType.Parcel.value,
                 # "VolumeGeneral": "0.1",
                 "Weight": str(weight),
-                "ServiceType": ServiceType.WarehouseWarehouse,
+                "ServiceType": ServiceType.WarehouseWarehouse.value,
                 "SeatsAmount": "1",
                 "Description": description,
                 "Cost": cost,
                 "CitySender": settings.NOVA_CITY_SENDER, # CITY_REF_SENDER
-                "Sender": sender, # COUNTERPARTY_REF_SENDER
+                "Sender": settings.NOVA_SENDER_COUNTERPARTY_REF, # COUNTERPARTY_REF_SENDER
                 "SenderAddress": settings.NOVA_SENDER_ADDRESS, # WAREHOUSE_REF_SENDER
-                "ContactSender": contact_sender, # CONTACT_PERSON_REF
+                "ContactSender": settings.NOVA_SENDER_CONTACT_REF, # CONTACT_PERSON_REF
                 "SendersPhone": settings.NOVA_PHONE_NUMBER,
-                "CityRecipient": city_recipient, # CITY_REF_RECIPIENT
-                "Recipient": recipient, # COUNTERPARTY_REF_RECIPIENT
-                "RecipientAddress": recipient_address, # WAREHOUSE_REF_RECIPIENT
-                "ContactRecipient": contact_recipient, # CONTACT_PERSON_REF
+                "CityRecipient": str(city_recipient), # CITY_REF_RECIPIENT
+                "Recipient": str(recipient), # COUNTERPARTY_REF_RECIPIENT
+                "RecipientAddress": str(recipient_address), # WAREHOUSE_REF_RECIPIENT
+                "ContactRecipient": str(contact_recipient), # CONTACT_PERSON_REF
                 "RecipientsPhone": recipient_phone,
                 "BackwardDeliveryData": [
                         {
-                            "PayerType": PayerType.Recipient,
+                            "PayerType": PayerType.Recipient.value,
                             "CargoType": "Money",
                             "RedeliveryString": str(redelivery_string),
                             "RecipientBankCard": settings.NOVA_BANK_CARD
                         }]
+            }
+        }
+        data = await self.post()
+        return data
+    
+    async def track_ttn(
+        self,
+        ttn: int
+    ) -> Optional[dict]:
+        self.payload = {
+            "apiKey": settings.NOVA_API_KEY,
+            "modelName": "TrackingDocument",
+            "calledMethod": "getStatusDocuments",
+            "methodProperties": {
+                "Documents": [
+                    {
+                        "DocumentNumber": str(ttn),
+                        "Phone": settings.NOVA_PHONE_NUMBER
+                    }
+                ]
             }
         }
         data = await self.post()

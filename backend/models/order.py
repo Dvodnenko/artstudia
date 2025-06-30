@@ -17,14 +17,14 @@ class Order(PGBase):
     # status: Mapped[OrderStatusEnum] = mapped_column(saEnum(OrderStatusEnum, name='order_status'), default=OrderStatusEnum.forming)
     
     status: Mapped[Status] = mapped_column(SQLEnum(Status, name="order_status", native_enum=False), default=Status.AwaitingAcceptance)
-    payment: Mapped[Payment] = mapped_column(SQLEnum(Payment, name="order_payment", native_enum=False), nullable=False)
+    payment: Mapped[Payment] = mapped_column(SQLEnum(Payment, name="order_payment", native_enum=False), default=Payment.COD)
     price: Mapped[int] = mapped_column(Integer, nullable=False)
     
-    delivery_company_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("delivery_companies.id", ondelete="CASCADE"), nullable=False)
-    delivery_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    deliveryCompanyId: Mapped[uuid.UUID] = mapped_column(ForeignKey("delivery_companies.id", ondelete="CASCADE"), nullable=False)
+    deliveryId: Mapped[uuid.UUID] = mapped_column(nullable=False)
     
-    created_at: Mapped[DateTime] = mapped_column(DateTime, default=func.now())
-    updated_at: Mapped[DateTime] = mapped_column(DateTime, default=func.now(), onupdate=func.now())
+    createdAt: Mapped[DateTime] = mapped_column(DateTime, default=func.now())
+    updatedAt: Mapped[DateTime] = mapped_column(DateTime, default=func.now(), onupdate=func.now())
     
     delivery_company: Mapped["DeliveryCompany"] = relationship(
         "DeliveryCompany", back_populates="orders", uselist=False

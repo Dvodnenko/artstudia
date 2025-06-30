@@ -45,8 +45,11 @@ class Settings(BaseSettings):
     NOVA_SENDER_ADDRESS: str
     NOVA_PHONE_NUMBER: str
     NOVA_BANK_CARD: str
-    NOVA_FIRST_NAME: str
-    NOVA_LAST_NAME: str
+    # NOVA_FIRST_NAME: str
+    # NOVA_LAST_NAME: str
+    NOVA_SENDER_COUNTERPARTY_REF: str
+    NOVA_SENDER_CONTACT_REF: str
+    
     
     model_config = SettingsConfigDict(env_file='.env', extra="allow")
 

@@ -15,13 +15,14 @@ class OrderItem(PGBase):
     
     __tablename__ = 'order_items'
     
-    order_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("orders.id"), nullable=False)
+    orderId: Mapped[uuid.UUID] = mapped_column(ForeignKey("orders.id"), nullable=False)
     
     title: Mapped[str] = mapped_column(String(100), nullable=False)
-    item_price: Mapped[float] = mapped_column(Float, nullable=False)
+    itemPrice: Mapped[float] = mapped_column(Float, nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
-    total_price: Mapped[float] = mapped_column(Float, nullable=False)
+    totalPrice: Mapped[float] = mapped_column(Float, nullable=False)
     weight: Mapped[float] = mapped_column(Float, nullable=False)
+    totalWeight: Mapped[float] = mapped_column(Float, nullable=False)
     
     order: Mapped["Order"] = relationship(
         "Order", back_populates="items", uselist=False

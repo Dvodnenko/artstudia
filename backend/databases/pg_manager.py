@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy import select
 
 from backend.utils.logger import pg_log
+from backend.config import PG_CONFIG
 
 
 class PGManager:
@@ -91,3 +92,7 @@ async def check_pg_connection():
 async def get_db_session():
     async with pg_manager.session() as session:
         yield session
+
+
+script_engine = create_async_engine(url=PG_CONFIG)
+script_session = async_sessionmaker(bind=script_engine)

@@ -1,27 +1,32 @@
 from abc import ABC, abstractmethod
 from typing import Union, Optional
 import uuid
+from functools import wraps
 
-from sqlalchemy import insert, select, func
+from sqlalchemy import insert, select, func, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class Repository(ABC):
     @abstractmethod
     async def create_one():
-        pass
-    
-    @abstractmethod
-    async def select_all():
-        pass
+        raise NotImplementedError
     
     @abstractmethod
     async def select_one():
-        pass
+        raise NotImplementedError
+    
+    @abstractmethod
+    async def update_one():
+        raise NotImplementedError
+    
+    @abstractmethod
+    async def select_all():
+        raise NotImplementedError
     
     @abstractmethod
     async def select_all_count():
-        pass
+        raise NotImplementedError
     
     
 class SQLAlchemyRepository(Repository):
@@ -57,13 +62,29 @@ class SQLAlchemyRepository(Repository):
         data = await self.session.execute(query)
         obj = data.scalar()
         return obj
-        
+    
+    async def select_one_by_id(self, id: Union[int, uuid.UUID]):
+        return await self.select_one("id", id)
     
     async def create_one(self, **kwargs) -> Union[int, uuid.UUID]:
         stmt = insert(self.model).values(**kwargs).returning(self.model.id)
         id = await self.session.execute(stmt)
-        await self.session.commit()
         return id.scalar()
     
-    async def select_one_by_id(self, id: Union[int, uuid.UUID]):
-        return await self.select_one("id", id)
+    async def update_one(self, **kwargs) -> Union[int, uuid.UUID]:
+        smtp = update(self.model).values(**kwargs).returning(self.model.id)
+        id = await self.session.execute(smtp)
+        return id.scalar()
+
+
+def transaction(func):
+    @wraps(func)
+    async def wrapper(self, *args, **kwargs):
+        try:
+            return await func(self, *args, **kwargs)
+        except Exception:
+            await self.session.rollback()
+            raise
+        finally:
+            await self.session.commit()
+    return wrapper

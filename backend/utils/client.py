@@ -51,9 +51,12 @@ class Client:
 def http_session(func):
     @wraps(func)
     async def wrapper(self, *args, **kwargs):
-        await self.client.open_session()
+        session_was_already_open = self.client.session is not None and not self.client.session.closed
+        if not session_was_already_open:
+            await self.client.open_session()
         try:
             return await func(self, *args, **kwargs)
         finally:
-            await self.client.close_session()
+            if not session_was_already_open:
+                await self.client.close_session()
     return wrapper

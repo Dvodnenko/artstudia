@@ -36,6 +36,7 @@ class OrderItemBody(OrderItem):
 class OrderItemPublic(OrderItem):
     orderId: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     totalPrice: int = Field(..., examples=[1200])
+    totalWeight: float = Field(..., examples=[4.2])
 
 
 class UpdatedOrdersPublic(Schema):
