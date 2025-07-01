@@ -77,17 +77,6 @@ async def nova_cache_points_hand(data: PointsCache):
 
 # ORDERS
 
-@nova_r.get('/orders/{id}',
-            summary="Gets an order",
-            description="**Gets** an order with 'Нова пошта' delivery",
-            response_model=OrderPublic,
-            responses={
-                422: {'model': GetOrderError422}
-            })
-async def nova_orders_get_hand(data: Orders):
-    return data
-
-
 @nova_r.post('/orders',
             summary="Creates an order",
             description="**Creates** an order with 'Нова пошта' delivery",
@@ -110,7 +99,7 @@ async def nova_orders_check_price_hand(data: OrdersPrice):
     return data
 
 
-@nova_r.get('/orders/tracking',
+@nova_r.get('/orders/track',
             summary="Tracks shipping order",
             description="**Tracks** shipping order of 'Нова пошта' company",
             response_model=OrderTrackPublic,
@@ -119,4 +108,15 @@ async def nova_orders_check_price_hand(data: OrdersPrice):
             }
             )
 async def nova_orders_tracking_hand(data: OrdersTrack):
+    return data
+
+
+@nova_r.get('/orders/{id}',
+            summary="Gets an order",
+            description="**Gets** an order with 'Нова пошта' delivery",
+            response_model=OrderPublic,
+            responses={
+                422: {'model': GetOrderError422}
+            })
+async def nova_orders_get_hand(data: Orders):
     return data

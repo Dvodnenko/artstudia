@@ -1,5 +1,6 @@
 from backend.utils.shipping import ShippingUtil
 from backend.schemas.nova.nova import Locality, Point
+from backend.schemas.enums.order import Status
 
 
 class NOVAUtil(ShippingUtil):
@@ -24,6 +25,37 @@ class NOVAUtil(ShippingUtil):
             "95dc212d-479c-4ffb-a8ab-8c1b9073d0bc",
             "f9316480-5f2d-425d-bc2c-ac7cd29decf0"
         ]
+        self.status = {
+            "1": Status.AwaitingAcceptance,
+            
+            "2": Status.Deleted,
+            "3": Status.Deleted,
+            
+            "4": Status.InTransit,
+            "5": Status.InTransit,
+            "6": Status.InTransit,
+            "41": Status.InTransit,
+            "101": Status.InTransit,
+            
+            "7": Status.Arrived,
+            "8": Status.Arrived,
+            
+            "9": Status.Accepted,
+            "10": Status.Accepted,
+            
+            "11": Status.Success,
+            
+            "12": Status.AwaitingShipment,
+            
+            "103": Status.Returned,
+            "106": Status.Returned,
+            
+            "102": None,
+            "104": None,
+            "105": None,
+            "111": None,
+            "112": None
+        }
         
     def process_locality_data(self, data: list) -> list[Locality]:
         clean_data = list()

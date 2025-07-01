@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 
 from backend.api.dependencies.order import Orders, OrderItems, UpdatedOrdersPublic
-from backend.schemas.order.order import OrderPublic, OrderItemPublic
-from backend.schemas.order.exceptions import GetOrderError422, GetOrderItemError422
+from backend.schemas.order.order import OrderPublic, OrderItemsPublic
+from backend.schemas.order.exceptions import GetOrderError422, GetOrderItemsError422
 
 
 order_r = APIRouter(
@@ -25,15 +25,15 @@ async def orders_get_hand(data: Orders):
 @order_r.get('/item/{id}',
             summary="Gets an order item",
             description="**Gets** an order item from database",
-            response_model=OrderItemPublic,
+            response_model=OrderItemsPublic,
             responses={
-                422: {'model': GetOrderItemError422}
+                422: {'model': GetOrderItemsError422}
             })
 async def orders_item_get_hand(data: OrderItems):
     return data
 
 
-@order_r.put('/orders/status',
+@order_r.put('/status',
             summary="Updates statuses",
             description="**Updates** statuses of orders in database",
             response_model=OrderPublic)

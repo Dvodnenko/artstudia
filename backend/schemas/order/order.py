@@ -1,3 +1,4 @@
+from typing import Optional
 import uuid
 
 from pydantic import Field, field_validator
@@ -15,7 +16,7 @@ class OrderPublic(Schema):
     
     deliveryCompanyId: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     deliveryId: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
-    prefix: CompanyPrefix = Field(..., examples=[CompanyPrefix.nova])
+    prefix: Optional[CompanyPrefix] = Field(None, examples=[CompanyPrefix.nova])
     
     
 class OrderItem(Schema):
@@ -37,6 +38,14 @@ class OrderItemPublic(OrderItem):
     orderId: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     totalPrice: int = Field(..., examples=[1200])
     totalWeight: float = Field(..., examples=[4.2])
+    
+    
+class OrderItemsPublic(Schema):
+    data: list[OrderItemPublic]
+    page: Optional[int] = Field(None, examples=[1])
+    count: int = Field(..., examples=[1])
+    hasNext: bool = Field(..., examples=[False])
+    total: int = Field(..., examples=[1])
 
 
 class UpdatedOrdersPublic(Schema):

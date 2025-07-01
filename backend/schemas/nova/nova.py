@@ -1,11 +1,12 @@
+from typing import Optional
 import uuid
 
 from pydantic import Field, field_validator
 
 from backend.utils.schema import Schema
 from backend.schemas.order.order import OrderItemBody
-from backend.schemas.enums.nova import Source, NewAddress, PayerType, PaymentMethod, CargoType, ServiceType
-from backend.schemas.enums.order import Payment
+from backend.schemas.enums.nova import Source, NewAddress, PaymentMethod, CargoType, ServiceType
+from backend.schemas.enums.order import Status
 from backend.utils.validation import check_decimal_number, check_phone_number
 
 
@@ -53,7 +54,7 @@ class Order(Schema):
     cost: int = Field(..., examples=[400])
     cityRecipient: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     recipientAddress: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
-    recipientPhone: str = Field(..., examples=["380999999999"])
+    recipientPhone: str = Field(..., examples=["+380999999999"])
     recipientFirstName: str = Field(..., examples=["Антон"])
     recipientLastName: str = Field(..., examples=['Андрєєв'])
     redeliveryString: int = Field(..., examples=[400])
@@ -64,7 +65,7 @@ class Order(Schema):
     
     @field_validator("recipientPhone")
     def check_phone_numbers(value):
-        return check_phone_number(value)
+        return check_phone_number(value) 
     
 
 class OrderBody(Order):
@@ -112,4 +113,7 @@ class OrderPricePublic(Schema):
 
 
 class OrderTrackPublic(Schema):
-    pass
+    ttn: int = Field(..., examples=[20400048799000])
+    status: Optional[Status] = Field(None, examples=[Status.AwaitingAcceptance])
+    novaStatus: str = Field(..., examples=["Відправник самостійно створив цю накладну, але ще не надав до відправки"])
+    novaStatusCode: int = Field(..., examples=[1])

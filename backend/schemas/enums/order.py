@@ -13,9 +13,15 @@ class Status(Enum):
     InTransit = "in transit"
     Arrived = "arrived"
     Accepted = "accepted"
+    Success = "success"
     
     Returned = "returned"
+    # ReturnedAwaitingShipment = "returned awaiting shipment"
+    # ReturnedInTransit = "returned in transit"
+    # ReturnedArrived = "returned arrived"
+    # ReturnedAccepted = "returned accepted"
     
+    Deleted = "deleted"
     
 class Payment(str, Enum):
     COD = "cod"

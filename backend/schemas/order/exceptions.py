@@ -11,5 +11,5 @@ class GetOrderError422(GetByIdError422):
     pass
 
 
-class GetOrderItemError422(GetByIdError422):
+class GetOrderItemsError422(GetByIdError422):
     pass

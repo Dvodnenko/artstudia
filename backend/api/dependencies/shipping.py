@@ -165,12 +165,15 @@ class ShippingDependencyFactory(DependencyFactory):
         return dep
     
     def track_order_dep(self) -> Callable[[], Awaitable[TSchemaOrderTrackPublic]]:
-        async def dep(service: ShippingService = Depends(self.service_dep), ttn: str = Query(...)) -> TSchemaOrderTrackPublic:
+        async def dep(
+            service: ShippingService = Depends(self.service_dep), 
+            ttn: int = Query(..., examples=[20400048799000])) -> TSchemaOrderTrackPublic:
             data = await service.track_ttn(ttn)
             if data is None:
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                     detail="TTN was not found"
                 )
-            return 
+            response = self.SchemaOrderTrackPublic(**data)
+            return response
         return dep

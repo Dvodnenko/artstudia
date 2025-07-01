@@ -25,33 +25,42 @@ class Repository(ABC):
         raise NotImplementedError
     
     @abstractmethod
-    async def select_all_count():
+    async def select_count():
         raise NotImplementedError
     
     
 class SQLAlchemyRepository(Repository):
     model = None
-    PAGINATION_OFFSET = 20
-    PAGINATION_LIMIT = 20
+    PAGINATION_OFFSET = 2
+    PAGINATION_LIMIT = 2
     
     def __init__(self, session: AsyncSession):
         self.session = session
         
-    async def select_all_count(self) -> Optional[int]:
-        query = select(func.count()).select_from(self.model)
+    def equal_conditions(self, **kwargs):
+        conditions = [
+            getattr(self.model, key) == value
+            for key, value in kwargs.items()
+        ]
+        return conditions
+        
+    async def select_count(self, **kwargs) -> Optional[int]:
+        conditions = self.equal_conditions(**kwargs)
+        query = select(func.count()).select_from(self.model).where(*conditions)
         data = await self.session.execute(query)
         data = data.scalar_one()
         return data
     
-    async def select_all(self, page: Optional[int] = None) -> Optional[tuple[list, int, int]]:
+    async def select_all(self, page: Optional[int] = None, **kwargs) -> Optional[tuple[list, int, int]]:
+        conditions = self.equal_conditions(**kwargs)
         query = None
-        total = await self.select_all_count()
+        total = await self.select_count(**kwargs)
         if page is None:
-            query = select(self.model)
+            query = select(self.model).where(*conditions)
         else:
             offset_page = page - 1
             offset = self.PAGINATION_OFFSET * offset_page
-            query = select(self.model).offset(offset).limit(self.PAGINATION_LIMIT)
+            query = select(self.model).where(*conditions).offset(offset).limit(self.PAGINATION_LIMIT)
         data = await self.session.execute(query)
         data = data.scalars().all()
         return data, total, self.PAGINATION_OFFSET
