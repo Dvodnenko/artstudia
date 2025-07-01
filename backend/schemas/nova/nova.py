@@ -49,15 +49,15 @@ class PointsPublic(Schema):
     
 class Order(Schema):
     # payerType: PayerType = Field(..., examples=[PayerType.Recipient])
-    weight: float = Field(..., examples=[1.4])
+    weight: float = Field(..., examples=[1.5])
     description: str = Field(..., max_length=99, examples=["Beautiful painting"])
-    cost: int = Field(..., examples=[400])
+    cost: int = Field(..., examples=[420])
     cityRecipient: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     recipientAddress: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     recipientPhone: str = Field(..., examples=["+380999999999"])
     recipientFirstName: str = Field(..., examples=["Антон"])
     recipientLastName: str = Field(..., examples=['Андрєєв'])
-    redeliveryString: int = Field(..., examples=[400])
+    redeliveryString: int = Field(..., examples=[420])
     
     @field_validator("weight")
     def check_weight(value):
@@ -93,14 +93,14 @@ class OrderPublic(Order):
     recipient: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     contactRecipient: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     costRedelivery: int = Field(..., examples=[30])
-    profit: int = Field(..., examples=[970])
+    profit: int = Field(..., examples=[390])
     recipientBankCard: int = Field(..., examples=['1234567899998765'])
 
 
 class OrderPriceBody(Schema):
-    cityRecipientRef: uuid.UUID = Field(..., examples=["8e1718f5-1972-11e5-add9-005056887b8d"])
-    weight: float = Field(..., examples=[1.4])
-    cost: int = Field(..., examples=[400])
+    cityRecipient: uuid.UUID = Field(..., examples=["8e1718f5-1972-11e5-add9-005056887b8d"])
+    weight: float = Field(..., examples=[1.5])
+    cost: int = Field(..., examples=[420])
 
     @field_validator("weight")
     def check_weight(value):

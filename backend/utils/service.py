@@ -4,19 +4,21 @@ from backend.utils.client import Client
 
 
 class Service(Client):
-    # def __init__(
-    #     self,
-    #     base_url: str, 
-    #     endpoint='', 
-    #     params: Optional[dict] = None,
-    #     payload: Optional[dict] = None
-    # ):
-    #     super().__init__(
-    #         base_url=base_url,
-    #         endpoint=endpoint,
-    #         params=params,
-    #         payload=payload
-    #     )
-    # pass
     def __init__(self):
-        pass
+        self.pagination_repo = None
+    
+    async def get_with_pagination(self, page: Optional[int], **kwargs) -> Optional[dict]:
+        full_data = await self.pagination_repo(self.session).select_all(page, **kwargs)
+        data, total, offset = full_data
+        count = len(data)
+        next = False
+        if page is not None:
+            next = (page * offset) < total
+        res = {
+            "data": data,
+            "page": page,
+            "count": count,
+            "total": total,
+            "hasNext": next
+        }
+        return res

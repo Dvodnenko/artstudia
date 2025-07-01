@@ -29,6 +29,10 @@ class ShippingService(Service):
     async def create_order(self):
         raise NotImplementedError()
     
+    @abstractmethod
+    async def update_statuses(self):
+        raise NotImplementedError()
+    
     async def get_cache_data(self, type: CacheType) -> Optional[list]:
         data = await redis_manager.get_string_data(f"{self.company}-{type}-cache")
         return json.loads(data) if data else None

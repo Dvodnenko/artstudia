@@ -1,7 +1,7 @@
 import uuid
 
 from sqlalchemy import Enum as SQLEnum, ForeignKey, Integer, String, Float, BigInteger
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.models.base import PGBase
 from backend.schemas.enums.nova import PayerType, CargoType, ServiceType, PaymentMethod, NewAddress
@@ -16,6 +16,8 @@ class NovaOrder(PGBase):
     orderId: Mapped[uuid.UUID] = mapped_column(ForeignKey("orders.id", ondelete="CASCADE"), nullable=True)
     shippingPrice: Mapped[int] = mapped_column(Integer, nullable=False)
     ttn: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    deliveryCompanyId: Mapped[uuid.UUID] = mapped_column(ForeignKey("delivery_companies.id", ondelete="CASCADE"), nullable=False)
+
     
     newAddress: Mapped[NewAddress] = mapped_column(SQLEnum(NewAddress, name="nova_new_address", native_enum=False), default=NewAddress.one)
     payerType: Mapped[PayerType] = mapped_column(SQLEnum(PayerType, name="nova_payment_type", native_enum=False), default=PayerType.Recipient)
@@ -44,3 +46,7 @@ class NovaOrder(PGBase):
     recipientLastName: Mapped[str] = mapped_column(String(100), nullable=False)
     costRedelivery: Mapped[int] = mapped_column(Integer, nullable=False)
     profit: Mapped[int] = mapped_column(Integer, nullable=False)
+    
+    delivery_company: Mapped["DeliveryCompany"] = relationship(
+        "DeliveryCompany", back_populates="nova_orders", uselist=False
+    )

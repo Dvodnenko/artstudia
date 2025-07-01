@@ -31,8 +31,8 @@ class Repository(ABC):
     
 class SQLAlchemyRepository(Repository):
     model = None
-    PAGINATION_OFFSET = 2
-    PAGINATION_LIMIT = 2
+    PAGINATION_OFFSET = 15
+    PAGINATION_LIMIT = 15
     
     def __init__(self, session: AsyncSession):
         self.session = session

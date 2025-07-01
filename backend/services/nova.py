@@ -12,6 +12,7 @@ from backend.schemas.nova.nova import Locality, Point, OrderPriceBody, OrderPric
 from backend.schemas.enums.shipping import Company
 from backend.utils.repository import transaction
 from backend.config import settings
+from backend.models.order import Order
 
 
 class NOVAService(ShippingService):
@@ -132,8 +133,10 @@ class NOVAService(ShippingService):
                 return None
             ttn = data.get("data")[0]["IntDocNumber"]
             shipping_price, cost_redelivery = await self.check_order_price(body)
+            delivery_company_obj = await self.delivery_company_repo(self.session).select_one_by_prefix(Company.NOVA)
             delivery_id = await self.nova_order_repo(self.session).create_one(
                 shippingPrice=shipping_price,
+                deliveryCompanyId = delivery_company_obj.id,
                 ttn=int(ttn),
                 weight=body.weight,
                 description=body.description,
@@ -155,7 +158,6 @@ class NOVAService(ShippingService):
                 costRedelivery=cost_redelivery,
                 profit=body.cost - cost_redelivery
             )
-            delivery_company_obj = await self.delivery_company_repo(self.session).select_one_by_prefix(Company.NOVA)
             order_id = await self.order_repo(self.session).create_one(
                 price=body.cost,
                 deliveryCompanyId=delivery_company_obj.id,
@@ -171,5 +173,25 @@ class NOVAService(ShippingService):
                     )
             data = await self.nova_order_repo(self.session).select_one_by_id(delivery_id)
             return data
-        except Exception:
+        except Exception as e:
+            # print(str(e))
             return None
+    
+    @http_session
+    @transaction
+    async def update_statuses(self, orders: list[Order]) -> int:
+        update_statuses_count = 0
+        nova_delivery_company_id = await self.delivery_company_repo(self.session).select_one_by_prefix(Company.NOVA)
+        for order in orders["data"]:
+            if order.deliveryCompanyId == nova_delivery_company_id:
+                ttn = await self.nova_order_repo(self.session).select_one_by_delivery_id(order.deliveryId)
+                status_data = await self.track_ttn(ttn)
+                status = status_data[status]
+                if status is None:
+                    print("STATUS-NONE", status)
+                    continue
+                if status != order.status:
+                    await self.order_repo(self.session).update_one(status=status)
+                    update_statuses_count += 1
+        return update_statuses_count
+    

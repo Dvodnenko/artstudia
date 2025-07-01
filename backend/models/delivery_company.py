@@ -17,3 +17,7 @@ class DeliveryCompany(PGBase):
     orders: Mapped[list["Order"]] = relationship(
         "Order", back_populates="delivery_company", uselist=True
     )
+    nova_orders: Mapped[list["NovaOrder"]] = relationship(
+        "NovaOrder", back_populates="delivery_company", uselist=True
+    )
+
