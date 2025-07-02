@@ -123,7 +123,7 @@ class ShippingDependencyFactory(DependencyFactory):
     def get_order_dep(self) -> Callable[[], Awaitable[TSchemaOrderPublic]]:
         async def dep(
             service: ShippingService = Depends(self.service_dep), 
-            id: uuid.UUID = Path(..., examples=["db5c88f0-391c-11dd-90d9-001a92567626"], description="delivery_id")) -> TSchemaOrderPublic:
+            id: uuid.UUID = Path(..., examples=["db5c88f0-391c-11dd-90d9-001a92567626"], description="deliveryId")) -> TSchemaOrderPublic:
             data = await service.get_order(id)
             if data is None:
                 raise HTTPException(
@@ -167,7 +167,7 @@ class ShippingDependencyFactory(DependencyFactory):
     def track_order_dep(self) -> Callable[[], Awaitable[TSchemaOrderTrackPublic]]:
         async def dep(
             service: ShippingService = Depends(self.service_dep), 
-            ttn: int = Query(..., examples=[20400048799000])) -> TSchemaOrderTrackPublic:
+            ttn: int = Query(..., examples=[20400048799000], description="TTN (ЕН)")) -> TSchemaOrderTrackPublic:
             data = await service.track_ttn(ttn)
             if data is None:
                 raise HTTPException(

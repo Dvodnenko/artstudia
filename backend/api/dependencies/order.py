@@ -26,7 +26,7 @@ order_service = Annotated[OrderService, Depends(service_dep)]
 
 async def get_orders_dep(
     service: order_service,
-    page: Optional[int] = Query(None, examples=[1], ge=1)) -> OrdersPublic:
+    page: Optional[int] = Query(None, examples=[1], ge=1, description="Pagination page")) -> OrdersPublic:
     data, prefix_data = await service.get_orders(page)
     # if not data:
     #     raise HTTPException(
@@ -49,7 +49,7 @@ Orders = Annotated[OrdersPublic, Depends(get_orders_dep)]
 
 async def get_order_dep(
     service: order_service, 
-    id: uuid.UUID = Path(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])) -> OrderPublic:
+    id: uuid.UUID = Path(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"], description="id")) -> OrderPublic:
     data = await service.get_order(id)
     if data is None:
         raise HTTPException(
@@ -65,8 +65,8 @@ Order = Annotated[OrderPublic, Depends(get_order_dep)]
 
 async def get_order_items_dep(
     service: order_service,
-    orderId: uuid.UUID = Path(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"]),
-    page: Optional[int] = Query(None, examples=[1], ge=1)) -> OrderItemsPublic:
+    orderId: uuid.UUID = Path(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"], description="orderId"),
+    page: Optional[int] = Query(None, examples=[1], ge=1, description="Pagination page")) -> OrderItemsPublic:
     data = await service.get_order_items(orderId, page)
     if not data.get("data"):
         raise HTTPException(
