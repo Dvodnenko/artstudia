@@ -32,7 +32,7 @@ class NOVAClient(ShippingClient):
             "modelName": "AddressGeneral",
             "calledMethod": "getWarehouses",
             "methodProperties": {
-                "Page": str(page) # limit 81
+                "Page": str(page) # limit 83
             }
         }
         data = await self.post()

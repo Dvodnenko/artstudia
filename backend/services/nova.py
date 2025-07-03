@@ -50,7 +50,7 @@ class NOVAService(ShippingService):
     @http_session
     async def get_all_points(self) -> Optional[list[Point]]:
         data = []
-        for page in range(1, 82):
+        for page in range(1, 84):
             d = await self.client.fetch_points(page)
             if d:
                 clean_data = self.util.process_point_data(d)

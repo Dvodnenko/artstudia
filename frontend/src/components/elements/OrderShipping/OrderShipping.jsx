@@ -49,15 +49,16 @@ function OrderShipping() {
 
 	return (
 		<div className='order-form-item'>
-			<h2 className="order-shipping-title">Shipping</h2>
+			<h2 className='order-shipping-title'>Shipping</h2>
 			<p className='order-shipping-error'>{localityError}</p>
 			<p className='order-shipping-error'>{pointError}</p>
 			<div className='order-shipping'>
-				<Shipping
+				<NovaShipping />
+				{/* <Shipping
 					id='nova'
 					label='Nova Post'
 					shippingElement=<NovaShipping />
-				/>
+				/> */}
 				{/* <Shipping id='ukr' label='Ukr Post' shippingElement=<UkrShipping /> /> */}
 				{/* <Shipping
 					id='meest'

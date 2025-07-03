@@ -60,3 +60,4 @@ def http_session(func):
             if not session_was_already_open:
                 await self.client.close_session()
     return wrapper
+

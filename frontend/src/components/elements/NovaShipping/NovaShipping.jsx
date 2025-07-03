@@ -31,6 +31,9 @@ function NovaShipping() {
 	}
 
 	function filterPoint(data, value, cityRef) {
+		console.log("DATA", data)
+		console.log("VALUE", value)
+		console.log("REFI", cityRef)
 		const cleanData = data.filter(element =>
 			element.cityRef === cityRef && element.title.toLowerCase().includes(value.toLowerCase())
 		)

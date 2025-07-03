@@ -1,17 +1,17 @@
 import './SearchItem.css'
 
 
-function SearchItem({ key, value, setValue, item }) {
+function SearchItem({ itemKey, value, setValue, item }) {
 
     function handleClick() {
         setValue(item)
     }
 
     return (
-        <div className='search-item'>
-            <li key={key} onClick={handleClick}>{value}</li>
-        </div>
-    )
+			<li className='search-item' key={itemKey} onClick={handleClick}>
+				{value}
+			</li>
+		)
 }
 
 

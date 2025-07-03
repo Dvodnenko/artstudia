@@ -24,6 +24,10 @@ const OrderContextProvider = ({ children }) => {
 	const [ localityError, setLocalityError ] = useState("No locality selected")
 	const [ pointError, setPointError ] = useState("No delivery point selected")
 
+	const [ weight, setWeight ] = useState(null)
+	const [ description, setDescription ] = useState(null)
+	
+
 	return (
 		<OrderContext.Provider
 			value={{

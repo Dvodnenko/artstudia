@@ -97,8 +97,8 @@ class NOVAUtil(ShippingUtil):
         data = data["data"]
         for point in data:
             warehouse_type_ref = point.get("TypeOfWarehouse")
-            if warehouse_type_ref in self.excluded_warehouses:
-                continue
+            # if warehouse_type_ref in self.excluded_warehouses:
+            #     continue
             d = dict()
             d["title"] = point.get("Description")
             d["ref"] = point.get("Ref")
