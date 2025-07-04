@@ -5,7 +5,7 @@ function SubmitButton({ text }) {
 
     return (
         <>
-            <button className="submit-button">
+            <button type="submit" className="submit-button">
                 {text}
             </button>
         </>

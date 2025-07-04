@@ -19,7 +19,7 @@ function SearchArea({ data, valueName, setValue }) {
 								/>
 						))
 					) : (
-						<li key='no-results'>No results found</li>
+						<li key='no-results'>Результатів не знайдено</li>
 					)}
 				</ul>
 			</div>

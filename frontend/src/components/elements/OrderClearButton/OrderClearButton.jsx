@@ -31,7 +31,7 @@ function OrderClearButton() {
 
 	return (
 		<>
-			<ClearButton clearFunction={clear} label='Clear all options' />
+			<ClearButton clearFunction={clear} label='Очистити всі опції' />
 		</>
 	)
 }

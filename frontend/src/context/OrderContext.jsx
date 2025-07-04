@@ -26,7 +26,7 @@ const OrderContextProvider = ({ children }) => {
 
 	const [ weight, setWeight ] = useState(null)
 	const [ description, setDescription ] = useState(null)
-	
+	const [ items, setItems ] = useState([])
 
 	return (
 		<OrderContext.Provider
@@ -63,7 +63,14 @@ const OrderContextProvider = ({ children }) => {
 				localityError,
 				setLocalityError,
 				pointError,
-				setPointError
+				setPointError,
+
+				weight,
+				setWeight,
+				description,
+				setDescription,
+				items,
+				setItems
 			}}
 		>
 			{children}

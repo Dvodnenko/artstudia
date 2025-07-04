@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 
 import SubmitButton from '../../elements/SubmitButton/SubmitButton'
 import Loading from '../../elements/Loading/Loading'
@@ -12,12 +12,19 @@ import './OrderItem.css'
 
 
 function OrderItem() {
-
+    const location = useLocation();
     const navigate = useNavigate()
     const { itemId } = useParams()
     const [ searchParams, setSearchParams ] = useSearchParams()
-    const { image, title, price, setTitle, setImage, currency, setCurrency, setPrice } = useContext(OrderContext)
+    const { image, title, price, setTitle, setImage, currency, setCurrency, setPrice, setItems } = useContext(OrderContext)
     const [ isLoading, setIsLoading ] = useState(true)
+    const { stateItems } = location.state || []
+
+    
+    useEffect(() => {
+        setItems(stateItems)
+    }, [stateItems])
+
 
     useEffect(() => {
         const category = searchParams.get('category')
@@ -26,7 +33,7 @@ function OrderItem() {
                 let response = await api.get(`/${category}/info/?id=${itemId}`)
                 let itemData = response.data
                 setTitle(itemData.title)
-                setPrice(itemData.price)
+                setPrice(itemData.price)    
                 setCurrency(itemData.currency)
             } catch (error) {
                 navigate('/item-does-not-exists')
@@ -70,7 +77,7 @@ function OrderItem() {
                 ></div>
                 <h2>{title}</h2>
                 <h2>{`${price}${currency}`}</h2>
-                <SubmitButton text='Place an order' />
+                <SubmitButton text='Зробити замовлення' />
             </div>)
 
 		)

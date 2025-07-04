@@ -31,9 +31,6 @@ function NovaShipping() {
 	}
 
 	function filterPoint(data, value, cityRef) {
-		console.log("DATA", data)
-		console.log("VALUE", value)
-		console.log("REFI", cityRef)
 		const cleanData = data.filter(element =>
 			element.cityRef === cityRef && element.title.toLowerCase().includes(value.toLowerCase())
 		)
@@ -59,7 +56,8 @@ function NovaShipping() {
     return (
 			<>
 				<SearchSystem
-					searchItemName={`locality`}
+					searchItemWarning={`Не вибраний населений пункт`}
+					searchItemPlaceholder={`Оберіть населений пункт`}
 					searchItemId={`nova-locality`}
 					// label={`jojo`}
 					data={localities}
@@ -68,18 +66,20 @@ function NovaShipping() {
 					valueName={`fullTitle`}
 					filterFunction={filterLocality}
 				/>
-				{ selectedLocality ?  
-				<SearchSystem
-					searchItemName={`delivery point`}
-					searchItemId={`nova-point`}
-					// label={`jojo`}
-					data={points}
-					value={selectedPoint}
-					setValue={setSelectedPoint}
-					valueName={`title`}
-					filterFunction={filterPoint}
-					addValue={selectedLocality ? selectedLocality.cityRef : null}
-				/> : null}
+				{selectedLocality ? (
+					<SearchSystem
+						searchItemWarning={`Не вибрана адреса доставки`}
+						searchItemPlaceholder={`Оберіть адресу доставки`}
+						searchItemId={`nova-point`}
+						// label={`jojo`}
+						data={points}
+						value={selectedPoint}
+						setValue={setSelectedPoint}
+						valueName={`title`}
+						filterFunction={filterPoint}
+						addValue={selectedLocality ? selectedLocality.cityRef : null}
+					/>
+				) : null}
 			</>
 		)
 }

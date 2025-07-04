@@ -35,14 +35,14 @@ function OrderContact() {
 
 	useEffect(() => {
 		if (!phoneNumber || phoneNumber.length === 0) {
-			setPhoneNumberError("Phone number name can't be empty")
+			setPhoneNumberError("Номер телефону не може бути порожнім")
 			return
 		}
 		const regexPattern =
 			/^(\+?\d{1,3}[- ]?)?(\(?\d{2,4}\)?[- ]?)?\d{3,4}[- ]?\d{4}$/
 		let isValidNumber = regexPattern.test(phoneNumber)
 		if (!isValidNumber) {
-			setPhoneNumberError('Invalid phone number')
+			setPhoneNumberError('Недійсний номер телефону')
 		} else {
 			setPhoneNumberError('')
 		}
@@ -50,13 +50,13 @@ function OrderContact() {
 
 	useEffect(() => {
 		if (!firstName || firstName.length === 0) {
-			setFirstNameError("First name can't be empty")
+			setFirstNameError("Ім'я не може бути порожнім")
 			return
 		}
 		const regexPatter = /^\p{L}+$/u
 		let isValidFirstName = regexPatter.test(firstName)
 		if (!isValidFirstName || firstName.length < 1 || firstName.length > 30) {
-			setFirstNameError('Invalid first name')
+			setFirstNameError("Недійсне ім'я")
 		} else {
 			setFirstNameError('')
 		}
@@ -64,13 +64,13 @@ function OrderContact() {
 
 	useEffect(() => {
 		if (!lastName || lastName.length === 0) {
-			setLastNameError("Last name can't be empty")
+			setLastNameError("Прізвище не може бути порожнім")
 			return
 		}
 		const regexPatter = /^\p{L}+$/u
 		let isValidLastName = regexPatter.test(lastName)
 		if (!isValidLastName || lastName.length < 1 || lastName.length > 30) {
-			setLastNameError('Invalid last name')
+			setLastNameError("Недійсне прізвище")
 		} else {
 			setLastNameError('')
 		}
@@ -84,43 +84,43 @@ function OrderContact() {
 
 	return (
 		<div className='order-form-item'>
-			<h2>Contact data</h2>
+			<h2>Контактні дані</h2>
 			<div>
 				<div className='order-input'>
-					<label htmlFor='phone-number'>Phone number</label>
+					<label htmlFor='phone-number'>Номер телефону</label>
 					<input
 						id='phone-number'
 						onChange={changePhoneNumber}
 						value={phoneNumber}
-						placeholder='Enter your phone number'
+						placeholder='Введіть ваш номер телефону'
 						className='order-input-field'
 					/>
 					<p className='error-field'>{phoneNumberError}</p>
 				</div>
 				<div className='order-input'>
-					<label htmlFor='first-name'>First name</label>
+					<label htmlFor='first-name'>Ім'я</label>
 					<input
 						id='first-name'
 						onChange={changeFirstName}
 						value={firstName}
-						placeholder='Enter your first name'
+						placeholder="Введіть ваше ім'я"
 						className='order-input-field'
 					/>
 					<p className='error-field'>{firstNameError}</p>
 				</div>
 				<div className='order-input'>
-					<label htmlFor='last-name'>Last name</label>
+					<label htmlFor='last-name'>Прізвище</label>
 					<input
 						id='last-name'
 						onChange={changeLastName}
 						value={lastName}
-						placeholder='Enter your last name'
+						placeholder="Введіть ваше прізвище"
 						className='order-input-field'
 					/>
 					<p className='error-field'>{lastNameError}</p>
 				</div>
 			</div>
-			<ClearButton clearFunction={clear} label='Clear contact data' />
+			<ClearButton clearFunction={clear} label='Очистити контактні дані' />
 		</div>
 	)
 }

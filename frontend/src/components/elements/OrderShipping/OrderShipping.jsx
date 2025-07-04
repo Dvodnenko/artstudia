@@ -35,7 +35,7 @@ function OrderShipping() {
 		if (selectedLocality) {
 			setLocalityError("")
 		} else {
-			setLocalityError("No locality selected")
+			setLocalityError("Населений пункт не вибраний")
 		}
 	}, [selectedLocality])
 
@@ -43,13 +43,13 @@ function OrderShipping() {
 		if (selectedPoint) {
 			setPointError('')
 		} else {
-			setPointError('No delivery point selected')
+			setPointError('Адреса доставки не вибрана')
 		}
 	}, [selectedPoint])
 
 	return (
 		<div className='order-form-item'>
-			<h2 className='order-shipping-title'>Shipping</h2>
+			<h2 className='order-shipping-title'>Доставка (Нова Пошта)</h2>
 			<p className='order-shipping-error'>{localityError}</p>
 			<p className='order-shipping-error'>{pointError}</p>
 			<div className='order-shipping'>
@@ -66,7 +66,7 @@ function OrderShipping() {
 					shippingElement=<MeestShipping filterFunction={filter} />
 				/> */}
 			</div>
-			<ClearButton clearFunction={clear} label='Clear shipping options' />
+			<ClearButton clearFunction={clear} label='Очистити дані доставки' />
 		</div>
 	)
 }

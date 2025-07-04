@@ -6,7 +6,8 @@ import './SearchSystem.css'
 
 
 function SearchSystem({
-	searchItemName,
+	searchItemWarning,
+	searchItemPlaceholder,
 	searchItemId,
 	// label,
 	data,
@@ -34,14 +35,14 @@ function SearchSystem({
 	return (
 		<div className='search'>
 			<div className='search-selected-item'>
-				{value ? value[valueName] : `No ${searchItemName} selected`}
+				{value ? value[valueName] :  searchItemWarning }
 			</div>
-			{/* <label htmlFor={`search-value-${searchItemId}`}>{label}</label> */}
+			{/* <label htmlFor={`search-value-${searchItemId}r`}>{label}</label> */}
 			<div className={value ? 'hide' : ''}>
 				<input
 					type='text'
 					id={`search-value-${searchItemId}`}
-					placeholder={`Specify the ${searchItemName}`}
+					placeholder={searchItemPlaceholder}
 					value={searchValue}
 					onChange={changeSearchValue}
 				/>
