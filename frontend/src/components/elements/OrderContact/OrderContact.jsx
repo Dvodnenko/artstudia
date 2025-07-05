@@ -4,6 +4,8 @@ import ClearButton from '../ClearButton/ClearButton'
 
 import { OrderContext } from '../../../context/OrderContext'
 
+import { validateName, validatePhoneNumber } from '../../../utils/validation'
+
 import './OrderContact.css'
 
 
@@ -34,46 +36,18 @@ function OrderContact() {
 	}
 
 	useEffect(() => {
-		if (!phoneNumber || phoneNumber.length === 0) {
-			setPhoneNumberError("Номер телефону не може бути порожнім")
-			return
-		}
-		const regexPattern =
-			/^(\+?\d{1,3}[- ]?)?(\(?\d{2,4}\)?[- ]?)?\d{3,4}[- ]?\d{4}$/
-		let isValidNumber = regexPattern.test(phoneNumber)
-		if (!isValidNumber) {
-			setPhoneNumberError('Недійсний номер телефону')
-		} else {
-			setPhoneNumberError('')
-		}
+		const message = validatePhoneNumber(phoneNumber)
+		setPhoneNumberError(message)
 	}, [phoneNumber])
 
 	useEffect(() => {
-		if (!firstName || firstName.length === 0) {
-			setFirstNameError("Ім'я не може бути порожнім")
-			return
-		}
-		const regexPatter = /^\p{L}+$/u
-		let isValidFirstName = regexPatter.test(firstName)
-		if (!isValidFirstName || firstName.length < 1 || firstName.length > 30) {
-			setFirstNameError("Недійсне ім'я")
-		} else {
-			setFirstNameError('')
-		}
+		const message = validateName(firstName, "ім'я")
+		setFirstNameError(message)
 	}, [firstName])
 
 	useEffect(() => {
-		if (!lastName || lastName.length === 0) {
-			setLastNameError("Прізвище не може бути порожнім")
-			return
-		}
-		const regexPatter = /^\p{L}+$/u
-		let isValidLastName = regexPatter.test(lastName)
-		if (!isValidLastName || lastName.length < 1 || lastName.length > 30) {
-			setLastNameError("Недійсне прізвище")
-		} else {
-			setLastNameError('')
-		}
+		const message = validateName(lastName, "прізвище")
+		setLastNameError(message)
 	}, [lastName])
 
 	function clear() {

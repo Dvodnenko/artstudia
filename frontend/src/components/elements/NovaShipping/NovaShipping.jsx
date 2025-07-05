@@ -35,7 +35,7 @@ function NovaShipping() {
 			element.cityRef === cityRef && element.title.toLowerCase().includes(value.toLowerCase())
 		)
 		return cleanData
-	}
+	}+
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -56,7 +56,7 @@ function NovaShipping() {
     return (
 			<>
 				<SearchSystem
-					searchItemWarning={`Не вибраний населений пункт`}
+					searchItemWarning={`Населений пункт не обраний`}
 					searchItemPlaceholder={`Оберіть населений пункт`}
 					searchItemId={`nova-locality`}
 					// label={`jojo`}
@@ -68,7 +68,7 @@ function NovaShipping() {
 				/>
 				{selectedLocality ? (
 					<SearchSystem
-						searchItemWarning={`Не вибрана адреса доставки`}
+						searchItemWarning={`Адреса доставки не обрана`}
 						searchItemPlaceholder={`Оберіть адресу доставки`}
 						searchItemId={`nova-point`}
 						// label={`jojo`}

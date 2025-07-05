@@ -35,7 +35,7 @@ function OrderShipping() {
 		if (selectedLocality) {
 			setLocalityError("")
 		} else {
-			setLocalityError("Населений пункт не вибраний")
+			setLocalityError('Населений пункт для доставки не обраний')
 		}
 	}, [selectedLocality])
 
@@ -43,7 +43,7 @@ function OrderShipping() {
 		if (selectedPoint) {
 			setPointError('')
 		} else {
-			setPointError('Адреса доставки не вибрана')
+			setPointError('Адреса доставки не обрана')
 		}
 	}, [selectedPoint])
 

@@ -16,14 +16,34 @@ function OrderItem() {
     const navigate = useNavigate()
     const { itemId } = useParams()
     const [ searchParams, setSearchParams ] = useSearchParams()
-    const { image, title, price, setTitle, setImage, currency, setCurrency, setPrice, setItems } = useContext(OrderContext)
+    const {
+			image,
+			title,
+			price,
+			setTitle,
+			setImage,
+			currency,
+			setCurrency,
+			setPrice,
+            setWeight,
+			setItems,
+            setDescription,
+
+            orderError,
+			loadingOrder
+		} = useContext(OrderContext)
     const [ isLoading, setIsLoading ] = useState(true)
-    const { stateItems } = location.state || []
+    const { stateOrderData } = location.state || null
 
     
     useEffect(() => {
-        setItems(stateItems)
-    }, [stateItems])
+        if (!stateOrderData) {
+            return
+        }
+        setItems(stateOrderData.items)
+        setWeight(stateOrderData.items[0].weight)
+        setDescription(stateOrderData.description)
+    }, [stateOrderData])
 
 
     useEffect(() => {
@@ -37,7 +57,6 @@ function OrderItem() {
                 setCurrency(itemData.currency)
             } catch (error) {
                 navigate('/item-does-not-exists')
-                // console.log(error)
             }
         }
         fetchItem()
@@ -68,18 +87,25 @@ function OrderItem() {
         fetchItemImage()
     }, [title])
 
-    return (
-            isLoading ? (<Loading />) :
-            (<div className='order-item'>
-                <div
-                    className='image'
-                    style={{ backgroundImage: `url(${image})` }}
-                ></div>
-                <h2>{title}</h2>
-                <h2>{`${price}${currency}`}</h2>
-                <SubmitButton text='Зробити замовлення' />
-            </div>)
-
+    return isLoading ? (
+			<Loading text='Завантаження' />
+		) : (
+			<div className='order-item'>
+				<div
+					className='image'
+					style={{ backgroundImage: `url(${image})` }}
+				></div>
+				<h2>{title}</h2>
+				<h2>{`${price}${currency}`}</h2>
+				<p className='error-field'>{orderError}</p>
+				<div style={{ marginTop: '4rem' }}>
+					{loadingOrder ? (
+						<Loading text='Обробка замовлення' />
+					) : (
+						<SubmitButton text='Зробити замовлення' style={{}} />
+					)}
+				</div>
+			</div>
 		)
 }
 

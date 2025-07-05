@@ -5,18 +5,22 @@ function CartItemOrderButtonTest() {
     const navigate = useNavigate()
 
     const handleOrder = () => {
-        navigate('/cart/order/7bafc400-8e46-4925-9f33-1b2e11c6002a?category=paintings',
-            {
-                state: {
-                    stateItems: {
-                        title: "Pisun",
-                        itemPrice: 50,
-                        quantity: 2,
-                        weight: 0.3
-                    }
-                }
-            }
-        )
+        navigate(
+					'/cart/order/7bafc400-8e46-4925-9f33-1b2e11c6002a?category=paintings',
+					{
+						state: {
+							stateOrderData: {
+								description: 'Pisun',
+								items: [{
+									title: 'Pisun',
+									itemPrice: 50,
+									quantity: 2,
+									weight: 0.3,
+								}],
+							},
+						},
+					}
+				)
     }
 
 	return (
