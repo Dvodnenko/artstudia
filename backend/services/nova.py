@@ -40,6 +40,13 @@ class NOVAService(ShippingService):
         data = []
         for page in range(1, 72):
             d = await self.client.fetch_localities(page)
+            data_len = len(d.get('data'))
+            if not data_len:
+                while True:
+                    d = await self.client.fetch_localities(page)
+                    data_len = len(d.get('data'))
+                    if data_len:
+                        break
             if d:
                 clean_data = self.util.process_locality_data(d)
                 data.extend(clean_data)
@@ -52,6 +59,13 @@ class NOVAService(ShippingService):
         data = []
         for page in range(1, 84):
             d = await self.client.fetch_points(page)
+            data_len = len(d.get('data'))
+            if not data_len:
+                while True:
+                    d = await self.client.fetch_points(page)
+                    data_len = len(d.get('data'))
+                    if data_len:
+                        break
             if d:
                 clean_data = self.util.process_point_data(d)
                 data.extend(clean_data)
