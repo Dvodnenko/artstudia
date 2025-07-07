@@ -80,9 +80,11 @@ class SQLAlchemyRepository(Repository):
         id = await self.session.execute(stmt)
         return id.scalar()
     
-    async def update_one(self, **kwargs) -> Union[int, uuid.UUID]:
-        smtp = update(self.model).values(**kwargs).returning(self.model.id)
+    async def update_one(self, id: Union[int, uuid.UUID], **kwargs) -> Union[int, uuid.UUID]:
+        print("KKKKK", kwargs)
+        smtp = update(self.model).where(self.model.id == id).values(**kwargs).returning(self.model.id)
         id = await self.session.execute(smtp)
+        await self.session.commit()
         return id.scalar()
 
 

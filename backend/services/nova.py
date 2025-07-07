@@ -98,20 +98,20 @@ class NOVAService(ShippingService):
         if not data.get("success"): 
             return None
         data = data.get("data")[0]
-        print("CLEAR_DATA", data)
+        # print("CLEAR_DATA", data)
         nova_status = data.get("Status")
-        print("NOVA_STATUS", nova_status)
+        # print("NOVA_STATUS", nova_status)
         nova_status_code = data.get("StatusCode")
-        print("NOVA_STATUS_COD", nova_status_code) # DEVELOPMENT
+        # print("NOVA_STATUS_COD", nova_status_code) # DEVELOPMENT
         status = self.util.status.get(nova_status_code)
-        print("STATUS", status)
+        # print("STATUS", status)
         data = {
             "ttn": ttn,
             "status": status,
             "novaStatus": nova_status,
             "novaStatusCode": nova_status_code
         }
-        print("FINAL_DATA", data)
+        # print("FINAL_DATA", data)
         return data  
         
     @http_session
@@ -197,15 +197,18 @@ class NOVAService(ShippingService):
         update_statuses_count = 0
         nova_delivery_company_id = await self.delivery_company_repo(self.session).select_one_by_prefix(Company.NOVA)
         for order in orders["data"]:
-            if order.deliveryCompanyId == nova_delivery_company_id:
-                ttn = await self.nova_order_repo(self.session).select_one_by_delivery_id(order.deliveryId)
-                status_data = await self.track_ttn(ttn)
-                status = status_data[status]
+            if order.deliveryCompanyId == nova_delivery_company_id.id:
+                # print("POCO")
+                delivery_obj = await self.nova_order_repo(self.session).select_one_by_delivery_id(order.deliveryId)
+                status_data = await self.track_ttn(delivery_obj.ttn)
+                status = status_data["status"]
                 if status is None:
                     print("STATUS-NONE", status)
                     continue
                 if status != order.status:
-                    await self.order_repo(self.session).update_one(status=status)
+                    # print("SSS", status.value)
+                    # print("RRR", order.status)
+                    await self.order_repo(self.session).update_one(id=order.id ,status=status)
                     update_statuses_count += 1
         return update_statuses_count
     

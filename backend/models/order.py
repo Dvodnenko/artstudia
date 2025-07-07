@@ -1,7 +1,7 @@
 # from datetime import date
 import uuid
 
-from sqlalchemy import Enum as SQLEnum, Date, Integer, ForeignKey, func, DateTime, Float
+from sqlalchemy import Enum as SQLEnum, Date, Integer, ForeignKey, func, DateTime, Float, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.models.base import PGBase
@@ -17,6 +17,7 @@ class Order(PGBase):
     # status: Mapped[OrderStatusEnum] = mapped_column(saEnum(OrderStatusEnum, name='order_status'), default=OrderStatusEnum.forming)
     
     status: Mapped[Status] = mapped_column(SQLEnum(Status, name="order_status", native_enum=False), default=Status.AwaitingAcceptance)
+    # status: Mapped[str] = mapped_column(String(150), default="awaiting acceptance")
     payment: Mapped[Payment] = mapped_column(SQLEnum(Payment, name="order_payment", native_enum=False), default=Payment.COD)
     price: Mapped[int] = mapped_column(Integer, nullable=False)
     

@@ -11,5 +11,5 @@ class NovaOrderRepository(SQLAlchemyRepository):
     model = NovaOrder
     
     async def select_one_by_delivery_id(self, delivery_id: uuid.UUID) -> Optional[NovaOrder]:
-        return await self.select_one("deliveryId", delivery_id)
+        return await self.select_one("id", delivery_id)
 
