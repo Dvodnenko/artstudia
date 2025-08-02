@@ -1,71 +1,75 @@
 import { useContext, useEffect } from 'react'
 
-import { OrderContext } from '../../../context/OrderContext'
 import NovaShipping from '../NovaShipping/NovaShipping'
-import MeestShipping from '../MeestShipping/MeestShipping'
-import UkrShipping from '../UkrShipping/UkrShipping'
+// import MeestShipping from '../MeestShipping/MeestShipping'
+// import UkrShipping from '../UkrShipping/UkrShipping'
+import Shipping from '../Shipping/Shipping'
+import ClearButton from '../ClearButton/ClearButton'
+
+import { OrderContext } from '../../../context/OrderContext'
+
+import './OrderShipping.css'
 
 
-export default function OrderShipping() {
+function OrderShipping() {
 
-
-    const { selectedShipping, setSelectedShipping, setSelectedShippingConditions } = useContext(OrderContext)
-
-    function changeShipping(event) {
-        setSelectedShippingConditions(null)
-        setSelectedShipping(event.target.value)
-    }
+    const {
+			setSelectedShipping,
+			selectedLocality,
+			setSelectedLocality,
+			selectedPoint,
+			setSelectedPoint,
+			localityError,
+			setLocalityError,
+			pointError,
+			setPointError
+		} = useContext(OrderContext)
 
 	function clear() {
-		setSelectedShippingConditions(null)
 		setSelectedShipping(null)
+		setSelectedLocality(null)
+		setSelectedPoint(null)
 	}
+
+	useEffect(() => {
+		if (selectedLocality) {
+			setLocalityError("")
+		} else {
+			setLocalityError('Населений пункт для доставки не обраний')
+		}
+	}, [selectedLocality])
+
+	useEffect(() => {
+		if (selectedPoint) {
+			setPointError('')
+		} else {
+			setPointError('Адреса доставки не обрана')
+		}
+	}, [selectedPoint])
 
 	return (
 		<div className='order-form-item'>
-			<h2>Shipping</h2>
-			<div className='order-radio'>
-				<label for='nova'>Nova poshta</label>
-				<input
-					type='radio'
+			<h2 className='order-shipping-title'>Доставка (Нова Пошта)</h2>
+			<p className='order-shipping-error'>{localityError}</p>
+			<p className='order-shipping-error'>{pointError}</p>
+			<div className='order-shipping'>
+				<NovaShipping />
+				{/* <Shipping
 					id='nova'
-					name='shipping'
-					value='nova'
-					checked={selectedShipping === 'nova'}
-					onChange={changeShipping}
-				/>
-
-				{selectedShipping === 'nova' && <NovaShipping />}
-
-			</div>
-			<div className='order-radio'>
-				<label for='ukr'>UKR poshta</label>
-				<input
-					type='radio'
-					id='ukr'
-					name='shipping'
-					value='ukr'
-					checked={selectedShipping === 'ukr'}
-					onChange={changeShipping}
-				/>
-				{selectedShipping === 'ukr' && <UkrShipping />}
-			</div>
-			<div className='order-radio'>
-				<label for='meest'>Meest poshta</label>
-				<input
-					type='radio'
+					label='Nova Post'
+					shippingElement=<NovaShipping />
+				/> */}
+				{/* <Shipping id='ukr' label='Ukr Post' shippingElement=<UkrShipping /> /> */}
+				{/* <Shipping
 					id='meest'
-					name='shipping'
-					value='meest'
-					checked={selectedShipping === 'meest'}
-					onChange={changeShipping}
-				/>
-				{selectedShipping === 'meest' && <MeestShipping />}
+					label='Meest Ukraine Post'
+					shippingElement=<MeestShipping filterFunction={filter} />
+				/> */}
 			</div>
-			<button 
-			className='clear-button'
-			onClick={clear}>
-			Clear shipping options</button>
+			<ClearButton clearFunction={clear} label='Очистити дані доставки' />
 		</div>
 	)
 }
+
+
+export default OrderShipping
