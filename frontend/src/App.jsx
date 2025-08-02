@@ -2,7 +2,11 @@ import { useState } from 'react'
 import './App.css'
 
 import Cookies from 'js-cookie'
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+import {
+	createRoutesFromElements,
+	createBrowserRouter,
+	Route,
+} from 'react-router-dom'
 
 import Header from './components/Header'
 import SignIn from './components/SignInForm';
@@ -27,28 +31,19 @@ function checkCart() {
     return cart
 }
 
-
-function App() {
-  const [cart, setCart] = useState(checkCart())
-
-	return (
-		<>
-			<Router>
-				<Routes>
-					<Route path='/' element={<BaseMiddleware />}>
-						<Route path='' element={<Home />}></Route>
-						<Route path='signin' element={<SignIn />}></Route>
-						<Route path='cart' element={<Cart cart={cart} />}></Route>
-						<Route path='' element={<OrderMiddleware />}>
-							<Route path='cart/order/:itemId' element={<Order />} />
-						</Route>
-						<Route path='*' element={<Error404 />} />
-					</Route>
-				</Routes>
-			</Router>
-		</>
+const router = createBrowserRouter(
+	createRoutesFromElements(
+		<Route path='/' element={<BaseMiddleware />}>
+			<Route path='' element={<Home />}></Route>
+			<Route path='signin' element={<SignIn />}></Route>
+			<Route path='cart' element={<Cart/>}></Route>
+			<Route path='' element={<OrderMiddleware />}>
+				<Route path='cart/order/:itemId' element={<Order />} />
+			</Route>
+			<Route path='*' element={<Error404 />} />
+		</Route>
 	)
-}
+)
 
 
-export default App
+export default router

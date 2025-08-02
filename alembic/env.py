@@ -8,6 +8,10 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 from backend.models.base import PGBase
+from backend.models.delivery_company import DeliveryCompany
+from backend.models.order_item import OrderItem
+from backend.models.nova_order import NovaOrder
+from backend.models.order import Order
 from backend.config import PG_CONFIG
 
 # this is the Alembic Config object, which provides

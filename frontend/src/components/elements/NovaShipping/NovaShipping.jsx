@@ -1,56 +1,103 @@
 import { useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import SearchSystem from '../SearchSystem/SearchSystem'
+
 import { OrderContext } from '../../../context/OrderContext'
+
+import api from '../../../api'
+
+import './NovaShipping.css'
 
 
 function NovaShipping() {
-
-    const { selectedShippingConditions, changeShippingConditions } = useContext(OrderContext)
+	const navigate = useNavigate()
 
 	const [ localities, setLocalities ] = useState([])
+	const [ points, setPoints ] = useState([])
+
+    const {
+		selectedLocality,
+		setSelectedLocality,
+		setSelectedPoint,
+		selectedPoint
+	} = useContext(OrderContext)
+
+	function filterLocality(data, value, addValue = null) {
+		const cleanData = data.filter(element =>
+			element.title.toLowerCase().startsWith(value.toLowerCase())
+		)
+		return cleanData
+	}
+
+	function filterPoint(data, value, cityRef) {
+		const cleanData = data.filter(element =>
+			element.cityRef === cityRef && element.title.toLowerCase().includes(value.toLowerCase())
+		)
+		return cleanData
+	}+
 
 	useEffect(() => {
+		const fetchData = async () => {
+			try {
+				let responseLocalities = await api.get('/nova/localities/')
+				let responsePoints = await api.get('/nova/points/')
+				setLocalities(responseLocalities.data.data)
+				setPoints(responsePoints.data.data)
 
+			} catch (error) {
+				navigate('/')
+			}
+		}
+
+		fetchData()
 	}, [])
-    
+
     return (
-			<div>
-				<h3>Shipping conditions</h3>
-				<div className='shipping-radio'>
-					<label for='nova-department'>Department</label>
-					<input
-						type='radio'
-						id='nova-department'
-						name='nova-shipping-conditions'
-						value='nova-department'
-						checked={selectedShippingConditions === 'nova-department'}
-						onChange={changeShippingConditions}
+			<>
+				<SearchSystem
+					searchItemWarning={`Населений пункт не обраний`}
+					searchItemPlaceholder={`Оберіть населений пункт`}
+					searchItemId={`nova-locality`}
+					// label={`jojo`}
+					data={localities}
+					value={selectedLocality}
+					setValue={setSelectedLocality}
+					valueName={`fullTitle`}
+					filterFunction={filterLocality}
+				/>
+				{selectedLocality ? (
+					<SearchSystem
+						searchItemWarning={`Адреса доставки не обрана`}
+						searchItemPlaceholder={`Оберіть адресу доставки`}
+						searchItemId={`nova-point`}
+						// label={`jojo`}
+						data={points}
+						value={selectedPoint}
+						setValue={setSelectedPoint}
+						valueName={`title`}
+						filterFunction={filterPoint}
+						addValue={selectedLocality ? selectedLocality.cityRef : null}
 					/>
-				</div>
-				<div className='shipping-radio'>
-					<label for='nova-courier'>Courier</label>
-					<input
-						type='radio'
-						id='nova-courier'
-						name='nova-shipping-conditions'
-						value='nova-courier'
-						checked={selectedShippingConditions === 'nova-courier'}
-						onChange={changeShippingConditions}
-					/>
-				</div>
-				<div className='shipping-radio'>
-					<label for='nova-parcel-locker'>Parcel locker</label>
-					<input
-						type='radio'
-						id='nova-parcel-locker'
-						name='nova-shipping-conditions'
-						value='nova-parcel-locker'
-						checked={selectedShippingConditions === 'nova-parcel-locker'}
-						onChange={changeShippingConditions}
-					/>
-				</div>
-			</div>
+				) : null}
+			</>
 		)
 }
 
 
 export default NovaShipping
+
+
+{
+	/* <div className='shipping-radio'>
+	<label for='nova-parcel-locker'>Parcel locker</label>
+	<input
+		type='radio'
+		id='nova-parcel-locker'
+		name='nova-shipping-conditions'
+		value='nova-parcel-locker'
+		checked={selectedShippingConditions === 'nova-parcel-locker'}
+		onChange={changeShippingConditions}
+	/>
+</div> */
+}

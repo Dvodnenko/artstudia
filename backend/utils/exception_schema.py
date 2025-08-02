@@ -1,5 +1,5 @@
 from pydantic import BaseModel
 
 
-class ErrorResponse(BaseModel):
+class ExceptionSchema(BaseModel):
     detail: str

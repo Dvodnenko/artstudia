@@ -1,17 +1,46 @@
-import { createContext, useState } from 'react'
+import { createContext, useState, useEffect } from 'react'
 
-export const BaseContext = createContext()
+import api from '../api'
 
-export const BaseContextProvider = ({ children }) => {
-    const [ isCached, setIsCached ] = useState(false)
+
+const BaseContext = createContext()
+
+
+const BaseContextProvider = ({ children }) => {
+    // const [ isNovaCached, setIsNovaCached ] = useState(false)
+
+	const [ ignoreValue, setIgnoreValue ] = useState(null)
+
+	useEffect(() => {
+		const cacheLocalitiesNova = async () => {
+			try {
+				await api.post('/nova/localities/cache')
+			} catch (error) {}
+		}
+		const cachePointsNova = async () => {
+			try {
+				await api.post('/nova/points/cache')
+			} catch (error) {}
+		}
+		cacheLocalitiesNova()
+		cachePointsNova()
+	}, [])
 
 	return (
 		<BaseContext.Provider
-			value={
-                isCached
-            }
+			value={{
+				ignoreValue
+				// isNovaCached,
+				// searchItem,
+				// setSearchItem,
+				// searchFilteredElements,
+				// setSearchFilteredElements
+			}}
 		>
 			{children}
 		</BaseContext.Provider>
 	)
 }
+
+
+export { BaseContext, BaseContextProvider };
