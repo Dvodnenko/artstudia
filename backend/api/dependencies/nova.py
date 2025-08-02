@@ -1,44 +1,58 @@
-from typing import Annotated, Optional
-import json
+from typing import Annotated
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends
 
-from backend.services.nova import HTTPClientNOVA
-from backend.databases.redis_manager import redis_manager
-from backend.utils.nova import NOVA
-
-
-async def get_department_localities():
-    data = await NOVA().department_localites()
-    return data
+from backend.api.dependencies.shipping import ShippingDependencyFactory
+from backend.schemas.enums.shipping import Company
+from backend.schemas.nova.nova import CacheStatusPublic, LocalitiesPublic, PointsPublic, OrderPublic, OrderPricePublic, OrderTrackPublic, OrderBody, OrderPriceBody
+from backend.services.nova import NOVAService
+from backend.repositories import OrderRepository, OrderItemRepository, NovaOrderRepository, DeliveryCompanyRepository
+from backend.api.dependencies.db import Session_dp
 
 
-async def get_courier_localities(): 
-    data = await NOVA().courier_localities()
-    return data
+# SERVICE DEPENDENCY
+
+async def service_dep(session: Session_dp) -> NOVAService:
+    return NOVAService(
+        session=session,
+        order_repo=OrderRepository,
+        order_item_repo=OrderItemRepository,
+        nova_order_repo=NovaOrderRepository,
+        delivery_company_repo=DeliveryCompanyRepository
+    )
 
 
-async def get_parcel_locker_localities():
-    # data = await HTTPClientNOVA().get_parcel_locker_localites()
-    # await check_data(data)
-    # return data
-    pass
+dependencies = ShippingDependencyFactory(
+    service_dep=service_dep,
+    SchemaLocalitiesPublic=LocalitiesPublic,
+    SchemaPointsPublic=PointsPublic,
+    SchemaCacheStatusPublic=CacheStatusPublic,
+    SchemaOrderBody=OrderBody,
+    SchemaOrderPublic=OrderPublic,
+    SchemaOrderPriceBody=OrderPriceBody,
+    SchemaOrderPricePublic=OrderPricePublic,
+    SchemaOrderTrackPublic=OrderTrackPublic,
+    company=Company.NOVA
+)
 
 
-department_localities = Annotated[dict, Depends(get_department_localities)]
-courier_localities = Annotated[dict, Depends(get_courier_localities)]
-parcel_locker_localities = Annotated[dict, Depends(get_parcel_locker_localities)]
+# LOCALITIES
+
+Localities = Annotated[LocalitiesPublic, Depends(dependencies.get_localities_dep())]
+LocalitiesStatus = Annotated[CacheStatusPublic, Depends(dependencies.localities_cache_status_dep())]
+LocalitiesCache = Annotated[LocalitiesPublic, Depends(dependencies.cache_localities_dep())]
 
 
-async def localities_cache() -> Optional[str]:
-    data = await redis_manager.get_cached_string_data('nova-localities')
-    return data
+# POINTS
+
+Points = Annotated[PointsPublic, Depends(dependencies.get_points_dep())]
+PointsStatus = Annotated[CacheStatusPublic, Depends(dependencies.points_cache_status_dep())]
+PointsCache = Annotated[PointsPublic, Depends(dependencies.cache_points_dep())]
 
 
-async def localities_expired_time() -> int:
-    time_to_expire = await redis_manager.ttl('nova-localities')
-    return time_to_expire
-    
+# ORDERS
 
-cached_localities = Annotated[Optional[str], Depends(localities_cache)]
-localities_expired = Annotated[int, Depends(localities_expired_time)]
+Orders = Annotated[OrderPublic, Depends(dependencies.get_order_dep())]
+OrdersCreate = Annotated[OrderPublic, Depends(dependencies.create_order_dep())]
+OrdersPrice = Annotated[OrderPricePublic, Depends(dependencies.check_order_price_dep())]
+OrdersTrack = Annotated[OrderTrackPublic, Depends(dependencies.track_order_dep())]

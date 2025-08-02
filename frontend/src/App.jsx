@@ -2,7 +2,15 @@ import { useState } from 'react'
 import './App.css'
 
 import Cookies from 'js-cookie'
+<<<<<<< HEAD
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+=======
+import {
+	createRoutesFromElements,
+	createBrowserRouter,
+	Route,
+} from 'react-router-dom'
+>>>>>>> aaaa3ac (Mister business Branch (#5))
 
 import Header from './components/Header'
 import SignIn from './components/SignInForm';
@@ -26,6 +34,7 @@ function checkCart() {
     return cart
 }
 
+<<<<<<< HEAD
 
 function App() {
   const [cart, setCart] = useState(checkCart())
@@ -44,8 +53,21 @@ function App() {
 				</Routes>
 			</Router>
 		</>
+=======
+const router = createBrowserRouter(
+	createRoutesFromElements(
+		<Route path='/' element={<BaseMiddleware />}>
+			<Route path='' element={<Home />}></Route>
+			<Route path='signin' element={<SignIn />}></Route>
+			<Route path='cart' element={<Cart/>}></Route>
+			<Route path='' element={<OrderMiddleware />}>
+				<Route path='cart/order/:itemId' element={<Order />} />
+			</Route>
+			<Route path='*' element={<Error404 />} />
+		</Route>
+>>>>>>> aaaa3ac (Mister business Branch (#5))
 	)
-}
+)
 
 
-export default App
+export default router

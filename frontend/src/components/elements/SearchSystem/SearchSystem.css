@@ -1,0 +1,13 @@
+@import '../../../css/variables.css';
+@import '../../../css/base.css';
+
+
+.search {
+    background-color: var(--DARK-COLOR);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.search-selected-item {
+    background-color: gray;
+}
