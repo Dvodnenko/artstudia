@@ -11,3 +11,4 @@ class ProductBaseSchema(BaseModel):
     description: Optional[str] = Form(None)
     price: int
     currency: PriceCurrencyEnum
+    available: int

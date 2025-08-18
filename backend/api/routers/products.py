@@ -33,7 +33,8 @@ async def create_product(request: Request,
         description=form_data.description,
         width=form_data.width,
         height=form_data.height,
-        materials=form_data.materials
+        materials=form_data.materials,
+        available=form_data.available
     )
 
     return 'created'
@@ -68,7 +69,8 @@ async def get_all(request: Request, session: Session_dp):
         'currency': p.currency,
         'width': p.width,
         'height': p.height,
-        'materials': p.materials
+        'materials': p.materials,
+        'available': p.available
     } for p in products]
 
     return res
@@ -96,5 +98,6 @@ async def get_info(request: Request, session: Session_dp, id: uuid.UUID = Query(
         'currency': product.currency,
         'materials': product.materials,
         'width': product.width,
-        'height': product.height
+        'height': product.height,
+        'available': product.available
     }
