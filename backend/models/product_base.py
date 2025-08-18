@@ -16,6 +16,7 @@ class ProductBase(PGBase):
     title: Mapped[str] = mapped_column(unique=True)
     price: Mapped[int] = mapped_column()
     currency: Mapped[PriceCurrencyEnum] = mapped_column(saEnum(PriceCurrencyEnum, name='price_currency'))
+    available: Mapped[int] = mapped_column()
     type: Mapped[str] = mapped_column()
     
     __mapper_args__ = {
