@@ -14,7 +14,6 @@ class Perfume(ProductsMethods, ProductBase):
 
     volume: Mapped[float] = mapped_column()
     description: Mapped[str] = mapped_column()
-    available: Mapped[int] = mapped_column()
 
     first_notes: Mapped[str] = mapped_column()
     perfume_heart: Mapped[str] = mapped_column()
