@@ -18,11 +18,14 @@ class Cart(PGBase):
 
 
     def update_total_price(self):
-        total_price = 0
+        # THIS LOGIC IS TEMPORAIRLY DISABLED
+        
+        # total_price = 0
 
-        for product in self.cart_items:
-            total_price += product.product_price * product.quantity
+        # for product in self.cart_items:
+        #     total_price += product.product_price * product.quantity
 
-        self.total_price = total_price
+        # self.total_price = total_price
+
 
         return

@@ -9,7 +9,6 @@ class PerfumeSchema(ProductBaseSchema):
     '''
     In such form admin should provide data to create new perfume
     '''
-    available: int
     volume: float
     first_notes: str
     perfume_heart: str
