@@ -23,7 +23,7 @@ async def create_cart(session: Session_dp):
 @carts_r.post('/add_product')
 async def add_product(session: Session_dp,
                       cart_id: uuid.UUID = Form(...),
-                      product_id = Form(...),
+                      product_id: uuid.UUID = Form(...),
                       quantity: int = Form(...)
 ):
     res = await add_item(
