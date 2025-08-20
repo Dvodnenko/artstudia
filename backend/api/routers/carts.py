@@ -1,13 +1,10 @@
-import time
 import uuid
 
-from fastapi import APIRouter, Request, Response, Depends, HTTPException, status, Form
+from fastapi import APIRouter, HTTPException, status, Form
 
 from backend.api.dependencies.db import Session_dp
-from backend.schemas.user import UserSchema, UserSigninForm
 from backend.models.user import Cart
-from backend.api.crud.cart_items import add_item, remove_item
-from backend.api.dependencies.carts import user_email_dp
+from backend.api.crud.cart_items import add_item, remove_item, change_item_quantity
 
 
 carts_r = APIRouter(tags=['carts'], prefix='/carts')
@@ -36,7 +33,7 @@ async def add_product(
 
 
 @carts_r.get('/cart_info')
-async def get_cart_info(session: Session_dp, cart_id ):
+async def get_cart_info(session: Session_dp, cart_id: uuid.UUID):
     if cart_id == 'undefined':
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -62,12 +59,29 @@ async def get_cart_info(session: Session_dp, cart_id ):
 async def remove_product(
     session: Session_dp,
     cart_id: uuid.UUID = Form(...),
-    product_id = Form(...)
+    product_id: uuid.UUID = Form(...)
 ):
     res = await remove_item(
         session=session, 
         cart_id=cart_id, 
         product_id=product_id
+    )
+
+    return res
+
+
+@carts_r.put('/change_quantity')
+async def change_quantity(
+    session: Session_dp,
+    new_quantity: int = Form(1),
+    cart_id: uuid.UUID = Form(...),
+    product_id: uuid.UUID = Form(...),
+):
+    res = await change_item_quantity(
+        session=session,
+        cart_id=cart_id,
+        product_id=product_id,
+        new_quantity=new_quantity
     )
 
     return res
