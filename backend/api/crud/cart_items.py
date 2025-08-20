@@ -1,9 +1,10 @@
 import uuid
 
 from fastapi import HTTPException, status
+from sqlalchemy import select
 
 from backend.api.dependencies.db import Session_dp
-from backend.models import Cart, Painting, CartItem, ProductBase
+from backend.models import Cart, CartItem, ProductBase
 
 
 async def add_item(
@@ -11,42 +12,25 @@ async def add_item(
         cart_id: uuid.UUID,
         product_id: uuid.UUID,
         quantity: int = 1
-):   
+):
     cart = await Cart.get(session=session, field=Cart.id, value=cart_id)
     product = await ProductBase.get(session=session, field=ProductBase.id, value=product_id)
 
-    if quantity > product.available:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail=f'Sorry! We don\'t have so much products in our storage. Available amount: {product.available}'
-        )
-    
-    # print(cart.cart_items)
+    query = select(CartItem).where(CartItem.cart_id == cart.id).where(CartItem.product_id == product.id)
+    result = await session.execute(query)
+    cart_item = result.scalars().first()
 
-    for item in cart.cart_items:
-        if str(item.product_id) == product_id:
-            if (item.quantity + quantity) > product.available:
-                raise HTTPException(
-                    status_code=status.HTTP_403_FORBIDDEN,
-                    detail=f'Sorry! We don\'t have so much products in our storage.'
-                )
-            
-            item.quantity += quantity
-            cart.update_total_price()
-            await session.commit()
+    if not cart_item: # user did not add the product to their cart AT ALL yet
+        if quantity > product.available:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail={'error': 'Quantity is Too Big'})
+        cart_item = CartItem(quantity=quantity, product_id=product_id, 
+                             cart_id=cart_id, product=product, cart=cart)
+        session.add(cart_item)
+    else: # user already has some of this product in their cart
+        if cart_item.quantity + quantity > product.available:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail={'error': 'Quantity is Too Big'})
+        cart_item.quantity += quantity
 
-            return 201
-
-    # Create new cart_item
-
-    cart_item = await CartItem.create(
-        session=session,
-        product_id=product_id,
-        quantity=quantity,
-        cart=cart,
-    )
-
-    cart.update_total_price()
     await session.commit()
 
     return 201
