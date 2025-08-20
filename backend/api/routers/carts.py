@@ -21,16 +21,15 @@ async def create_cart(session: Session_dp):
 
 
 @carts_r.post('/add_product')
-async def add_product(session: Session_dp,
-                      cart_id: uuid.UUID = Form(...),
-                      product_id: uuid.UUID = Form(...),
-                      quantity: int = Form(...)
+async def add_product(
+    session: Session_dp,
+    cart_id: uuid.UUID = Form(...),
+    product_id: uuid.UUID = Form(...)
 ):
     res = await add_item(
         session=session, 
         cart_id=cart_id, 
-        product_id=product_id, 
-        quantity=quantity
+        product_id=product_id
     )
 
     return res
@@ -60,9 +59,10 @@ async def get_cart_info(session: Session_dp, cart_id ):
 
 
 @carts_r.delete('/remove_product')
-async def add_product(session: Session_dp,
-                      cart_id: uuid.UUID = Form(...),
-                      product_id = Form(...)
+async def remove_product(
+    session: Session_dp,
+    cart_id: uuid.UUID = Form(...),
+    product_id = Form(...)
 ):
     res = await remove_item(
         session=session, 
