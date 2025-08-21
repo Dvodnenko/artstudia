@@ -1,14 +1,11 @@
-import { useState } from 'react'
 import './App.css'
 
-import Cookies from 'js-cookie'
 import {
 	createRoutesFromElements,
 	createBrowserRouter,
 	Route,
 } from 'react-router-dom'
 
-import Header from './components/elements/Header/Header'
 import Home from './components/Home';
 import Cart from './components/Cart';
 import Order from './components/pages/Order/Order';
