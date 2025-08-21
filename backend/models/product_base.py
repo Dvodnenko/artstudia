@@ -41,7 +41,8 @@ class ProductsMethods:
         await session.commit()
 
         await redis_manager.add_photo(
-            title=instance.title,
+            type=instance.type,
+            id=instance.id,
             photo=photo_in_hex,
         )
 

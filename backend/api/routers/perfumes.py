@@ -51,7 +51,7 @@ async def get_product_photo(request: Request, session: Session_dp, title: str):
         value=title
     )
 
-    image = await redis_manager.get_photo(title=perfume.title)
+    image = await redis_manager.get_photo(type='perfume', id=perfume.id)
     image = hex_to_image(image)
 
     return StreamingResponse(image, media_type='image/png')
