@@ -2,9 +2,9 @@ import { useEffect, useState } from "react"
 
 // import API_KEY from '../config'
 import api from "../api"
-import Product from "./Product"
-import Painting from "./Painting"
-import Perfume from "./Perfume"
+import HomePaintingCard from "./elements/HomeCards/HomePaintingCard"
+import HomePerfumeCard from "./elements/HomeCards/HomePerfumeCard"
+import HomeProductCard from "./elements/HomeCards/HomeProductCard"
 import ProductModal from "./ProductModal"
 
 import CartItemTest from '../components/elements/CartItemTest/CartItemTest'
@@ -94,7 +94,7 @@ function Home() {
                         <section>
                                 {paintings.map((element, index) => (
                                     <>
-                                        <Painting item={element} onClick={setSelectedProduct_} key={index}/>
+                                        <HomePaintingCard item={element} onClick={setSelectedProduct_} key={index}/>
                                     </>
                                 ))}
                         </section>
@@ -107,7 +107,7 @@ function Home() {
                         <section>
                                 {perfumes.map((element, index) => (
                                     <>
-                                        <Perfume item={element} onClick={setSelectedProduct_} key={index}/>
+                                        <HomePerfumeCard item={element} onClick={setSelectedProduct_} key={index}/>
                                     </>
                                 ))}
                         </section>
@@ -120,7 +120,7 @@ function Home() {
                         <section>
                                 {products.map((element, index) => (
                                     <>
-                                        <Product item={element} onClick={setSelectedProduct_} key={index}/>
+                                        <HomeProductCard item={element} onClick={setSelectedProduct_} key={index}/>
                                     </>
                                 ))}
                         </section>
