@@ -6,8 +6,8 @@ import {
 	Route,
 } from 'react-router-dom'
 
-import Home from './components/Home';
-import Cart from './components/Cart';
+import Home from './components/pages/Home/Home';
+import Cart from './components/pages/Cart/Cart';
 import Order from './components/pages/Order/Order';
 import OrderMiddleware from './components/middlewares/OrderMiddleware/OrderMiddleware';
 import Error404 from './components/pages/Error404/Error404';
@@ -16,8 +16,12 @@ import BaseMiddleware from './components/middlewares/BaseMiddleware/BaseMiddlewa
 
 =======
 import BaseMiddleware from './components/middlewares/BaseMiddleware/BaseMiddleware'
+<<<<<<< HEAD
 import { createCart } from './utils/cart';
 >>>>>>> 7d38791 (feat(cart): ability to add items to cart in frontend)
+=======
+
+>>>>>>> 214d4d5 (refactor: slightly change structure)
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
