@@ -19,20 +19,20 @@ class RedisManager:
         self._engine = aioredis.from_url('redis://localhost')
 
 
-    async def add_photo(self, title: str, photo: str) -> None:
+    async def add_photo(self, type: str, id: uuid.UUID, photo: str) -> None:
         '''
         Adding provided photo (in str (hex)) into `Redis` database.
 
         Return -> `Picture id` (in Redis)
         '''
 
-        await self._engine.set(title, photo)
+        await self._engine.set(f'{type}:{id}:image', photo)
 
         return None
 
 
-    async def get_photo(self, title: str):
-        photo: str = await self._engine.get(title)
+    async def get_photo(self, type: str, id: uuid.UUID):
+        photo: str = await self._engine.get(f'{type}:{id}:image')
 
         return photo
     
