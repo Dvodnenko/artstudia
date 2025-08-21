@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react"
-import Cookies from 'js-cookie'
 
 // import API_KEY from '../config'
 import api from "../api"
-import Header from "./Header"
 import Product from "./Product"
 import Painting from "./Painting"
 import Perfume from "./Perfume"
@@ -12,29 +10,9 @@ import ProductModal from "./ProductModal"
 import CartItemTest from '../components/elements/CartItemTest/CartItemTest'
 
 
-function checkToken() {
-  let token = Cookies.get('access_token')
-
-  return token
-}
-
-function checkEmail() {
-    let email = Cookies.get('email')
-  
-    return email
-  }
-
-function checkCart() {
-    let cart = Cookies.get('cart')
-
-    return cart
-}
-
-
 function Home() {
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [selectedProductType, setSelectedProductType] = useState(null);
-    const [availableScroll, setAvailableScroll] = useState(true);
     const [selectedProductImageUrl, setSelectedProductImageUrl] = useState(null);
 
     const [paintings, setPaintings] = useState([])
@@ -42,9 +20,6 @@ function Home() {
     const [products, setProducts] = useState([])
 
     const [loading, setLoading] = useState(false)
-    const [token, setToken] = useState(checkToken())
-    const [email, setEmail] = useState(checkEmail())
-    const [cart, setCart] = useState(checkCart())
 
     // the function below is used to do three actions at one moment: 
     // 1. set selected product
@@ -107,35 +82,50 @@ function Home() {
 
     return (
         <>
+<<<<<<< HEAD
             <Header />
 
+=======
+>>>>>>> cf2e119 (refactor(styles): change frontend styles)
             <main>
-                <h2>Paintings</h2>
-                <section>
-                    {paintings.length == 0 ? <h3>No paintings provided</h3> :  paintings.map((element, index) => (
-                        <>
-                            <Painting item={element} onClick={setSelectedProduct_} key={index}/>
-                        </>
-                    ))}
-                </section>
+                {paintings.length == 0 ? <></> : 
+                    <>
+                        <div className=""><h2>Paintings</h2></div>
+                        <section>
+                                {paintings.map((element, index) => (
+                                    <>
+                                        <Painting item={element} onClick={setSelectedProduct_} key={index}/>
+                                    </>
+                                ))}
+                        </section>
+                    </>
+                }
 
-                <h2>Perfumes</h2>
-                <section>
-                    {perfumes.length == 0 ? <h3>No perfumes provided</h3> : perfumes.map((element, index) => (
-                        <>
-                            <Perfume item={element} onClick={setSelectedProduct_} key={index}/>
-                        </>
-                    ))}
-                </section>
+                {perfumes.length == 0 ? <></> : 
+                    <>
+                        <div className=""><h2>Perfumes</h2></div>
+                        <section>
+                                {perfumes.map((element, index) => (
+                                    <>
+                                        <Perfume item={element} onClick={setSelectedProduct_} key={index}/>
+                                    </>
+                                ))}
+                        </section>
+                    </>
+                }
 
-                <h2>Products</h2>
-                <section>
-                    {products.length == 0 ? <h3>No products provided</h3> : products.map((element, index) => (
-                        <>
-                            <Product item={element} onClick={setSelectedProduct_} key={index}/>
-                        </>
-                    ))}
-                </section>
+                {products.length == 0 ? <></> : 
+                    <>
+                        <div className=""><h2>Products</h2></div>
+                        <section>
+                                {products.map((element, index) => (
+                                    <>
+                                        <Product item={element} onClick={setSelectedProduct_} key={index}/>
+                                    </>
+                                ))}
+                        </section>
+                    </>
+                }
 
                 <ProductModal 
                     product={selectedProduct} 
@@ -147,7 +137,7 @@ function Home() {
             </main>
 
             
-            <CartItemTest />
+            {/* <CartItemTest /> */}
 
         </>
     )

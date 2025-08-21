@@ -53,7 +53,7 @@ function Cart() {
 
     return (
         <>
-            <h1>My Cart</h1>
+            <h2>My Cart</h2>
 
             <main className="products-container">
                 {cartInfo.items.length == 0 ? <h2>Your Cart Is Empty</h2> : <></>}
