@@ -21,6 +21,7 @@ PG_CONFIG: str = 'postgresql+asyncpg://{PG_USER}:{PG_PASSWORD}@{PG_HOST}:{PG_POR
 TOKEN_ALG = os.getenv('JWT_ALG')
 TOKEN_TYPE = os.getenv('JWT_TYPE')
 TOKEN_SECRET_KEY = os.getenv('JWT_SECRET_KEY')
+TOKEN_TTL_SECONDS = 3600
 
 # ADMIN DATA
 
