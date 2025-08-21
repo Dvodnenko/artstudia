@@ -55,8 +55,6 @@ function Cart() {
         <>
             <h1>My Cart</h1>
 
-            <h2>Total Price: {cartInfo.total_price}₴</h2>
-
             <main className="products-container">
                 {cartInfo.items.length == 0 ? <h2>Your Cart Is Empty</h2> : <></>}
 
