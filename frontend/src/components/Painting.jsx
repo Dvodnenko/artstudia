@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import api from '../api'
 import settings from '../config';
 
+import { addToCart, loadCartId } from '../utils/cart';
+
 
 function Painting({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
@@ -22,8 +24,9 @@ function Painting({ item, onClick }) {
     }, []);
     
     return (
-        <div className='product-container' key={item.title + '_pc'} onClick={() => onClick(item, 'painting', false, imageUrl)} >
-            <div className='image' style={{
+        <div className='product-container' key={item.title + '_pc'} >
+            <div onClick={() => onClick(item, 'painting', false, imageUrl)} 
+            className='image' style={{
                     width: '100%',
                     height: '200px',
                     backgroundImage: `url(${imageUrl})`,
@@ -42,6 +45,8 @@ function Painting({ item, onClick }) {
                     {item.available}
                 </p>
             </div>
+
+            <button style={{zIndex: 999}} onClick={() => addToCart(item.id)} >Add to Cart</button>
         </div>
     )
 }

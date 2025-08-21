@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, status, Form
 from backend.api.dependencies.db import Session_dp
 from backend.models.user import Cart
 from backend.api.crud.cart_items import add_item, remove_item, change_item_quantity
+from backend.schemas.cart import AddToCartSchema
 
 
 carts_r = APIRouter(tags=['carts'], prefix='/carts')
@@ -20,13 +21,12 @@ async def create_cart(session: Session_dp):
 @carts_r.post('/add_product')
 async def add_product(
     session: Session_dp,
-    cart_id: uuid.UUID = Form(...),
-    product_id: uuid.UUID = Form(...)
+    data: AddToCartSchema
 ):
     res = await add_item(
         session=session, 
-        cart_id=cart_id, 
-        product_id=product_id
+        cart_id=data.cart_id, 
+        product_id=data.product_id
     )
 
     return res

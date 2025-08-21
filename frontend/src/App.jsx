@@ -11,8 +11,13 @@ import Cart from './components/Cart';
 import Order from './components/pages/Order/Order';
 import OrderMiddleware from './components/middlewares/OrderMiddleware/OrderMiddleware';
 import Error404 from './components/pages/Error404/Error404';
+<<<<<<< HEAD
 import BaseMiddleware from './components/middlewares/BaseMiddleware/BaseMiddleware';
 
+=======
+import BaseMiddleware from './components/middlewares/BaseMiddleware/BaseMiddleware'
+import { createCart } from './utils/cart';
+>>>>>>> 7d38791 (feat(cart): ability to add items to cart in frontend)
 
 const router = createBrowserRouter(
 	createRoutesFromElements(

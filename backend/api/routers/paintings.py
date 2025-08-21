@@ -61,6 +61,7 @@ async def get_all(request: Request, session: Session_dp):
     products = await Painting.all(session=session)
 
     res = [{
+        'id': p.id,
         'title': p.title,
         'title_wos': p.title.replace(' ', '_'), # "wos" - means "without spaces", so all the spaces are replaced with underscore
         'description': p.description,
