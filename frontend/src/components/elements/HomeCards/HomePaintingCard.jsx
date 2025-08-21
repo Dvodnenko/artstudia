@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 
-import api from '../api'
-import settings from '../config';
+import api from '../../../api'
+import settings from '../../../config';
 
-import { addToCart, loadCartId } from '../utils/cart';
+import { addToCart, loadCartId } from '../../../utils/cart';
 
 
-function Painting({ item, onClick }) {
+function HomePaintingCard({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
     const img_url = `${settings.apiUrl}/paintings/get_one?title=` + item.title_wos
@@ -51,4 +51,4 @@ function Painting({ item, onClick }) {
     )
 }
 
-export default Painting
+export default HomePaintingCard
