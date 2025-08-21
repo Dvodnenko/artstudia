@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 
 import api from '../api'
+import settings from '../config';
 
 
 function Perfume({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
-    const img_url = 'http://127.0.0.1:8000/perfumes/get_one?title=' + item.title_wos
+    const img_url = `${settings.apiUrl}/perfumes/get_one?title=` + item.title_wos
 
     useEffect(() => {
         api.get(img_url, {
