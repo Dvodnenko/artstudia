@@ -12,7 +12,7 @@ import Order from './components/pages/Order/Order';
 import OrderMiddleware from './components/middlewares/OrderMiddleware/OrderMiddleware';
 import Error404 from './components/pages/Error404/Error404';
 import BaseMiddleware from './components/middlewares/BaseMiddleware/BaseMiddleware'
-
+import { createCart } from './utils/cart';
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
