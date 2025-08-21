@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react"
 
 // import API_KEY from '../config'
-import api from "../api"
-import HomePaintingCard from "./elements/HomeCards/HomePaintingCard"
-import HomePerfumeCard from "./elements/HomeCards/HomePerfumeCard"
-import HomeProductCard from "./elements/HomeCards/HomeProductCard"
-import ProductModal from "./ProductModal"
-
-import CartItemTest from '../components/elements/CartItemTest/CartItemTest'
+import api from "../../../api"
+import HomePaintingCard from "../../elements/HomeCards/HomePaintingCard"
+import HomePerfumeCard from "../../elements/HomeCards/HomePerfumeCard"
+import HomeProductCard from "../../elements/HomeCards/HomeProductCard"
+import ProductModal from "../../elements/ProductModal/ProductModal"
 
 
 function Home() {
