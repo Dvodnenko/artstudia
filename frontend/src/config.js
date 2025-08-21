@@ -1,3 +1,5 @@
-const API_KEY = import.meta.env.VITE_API_KEY
+const settings = {
+    apiUrl: import.meta.env.VITE_API_URL
+}
 
-export default API_KEY
+export default settings

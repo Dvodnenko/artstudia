@@ -1,61 +1,19 @@
-import { useState } from 'react'
 import './App.css'
 
-import Cookies from 'js-cookie'
-<<<<<<< HEAD
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-=======
 import {
 	createRoutesFromElements,
 	createBrowserRouter,
 	Route,
 } from 'react-router-dom'
->>>>>>> aaaa3ac (Mister business Branch (#5))
 
-import Header from './components/elements/Header/Header'
 import Home from './components/Home';
 import Cart from './components/Cart';
 import Order from './components/pages/Order/Order';
 import OrderMiddleware from './components/middlewares/OrderMiddleware/OrderMiddleware';
 import Error404 from './components/pages/Error404/Error404';
+import BaseMiddleware from './components/middlewares/BaseMiddleware/BaseMiddleware';
 
 
-<<<<<<< HEAD
-function checkToken() {
-  let token = Cookies.get('access_token')
-
-  return token
-}
-
-
-function checkCart() {
-    let cart = Cookies.get('cart')
-
-    return cart
-}
-
-<<<<<<< HEAD
-
-function App() {
-  const [cart, setCart] = useState(checkCart())
-
-  return (
-		<>
-			<Router>
-				<Routes>
-					<Route path='/' element={<Home />}></Route>
-					<Route path='/signin' element={<SignIn />}></Route>
-					<Route path='/cart' element={<Cart cart={cart} />}></Route>
-					<Route path='/' element={<OrderMiddleware />}>
-						<Route path='cart/order/:itemId' element={<Order />} />
-					</Route>
-					<Route path='*' element={<Error404 />}/>
-				</Routes>
-			</Router>
-		</>
-=======
-=======
->>>>>>> 199ee4c (feat(auth): remove auth logic from frontend)
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<Route path='/' element={<BaseMiddleware />}>
@@ -66,9 +24,9 @@ const router = createBrowserRouter(
 			</Route>
 			<Route path='*' element={<Error404 />} />
 		</Route>
->>>>>>> aaaa3ac (Mister business Branch (#5))
 	)
 )
 
 
+export default router
 export default router

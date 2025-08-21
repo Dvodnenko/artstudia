@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 
 import api from '../api'
-import detailsAnimation from './detailsAnimation';
+import settings from '../config';
 
 
 function Painting({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
-    const img_url = 'http://127.0.0.1:8000/paintings/get_one?title=' + item.title_wos
+    const img_url = `${settings.apiUrl}/paintings/get_one?title=` + item.title_wos
 
     useEffect(() => {
         api.get(img_url, {
@@ -16,10 +16,11 @@ function Painting({ item, onClick }) {
         .then(response => {
             const url = URL.createObjectURL(response.data);
             setImageUrl(url);
+            // console.log(imageUrl);
         })
         .catch(error => console.error('Error fetching image:', error));
     }, []);
-
+    
     return (
         <div className='product-container' key={item.title + '_pc'} onClick={() => onClick(item, 'painting', false, imageUrl)} >
             <div className='image' style={{
