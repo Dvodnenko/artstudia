@@ -1,10 +1,9 @@
 from time import time
-import datetime
 
 import jwt
-from fastapi import HTTPException, status, Request
+from fastapi import HTTPException, status
 
-from backend.config import TOKEN_ALG, TOKEN_SECRET_KEY, TOKEN_TYPE
+from backend.config import TOKEN_ALG, TOKEN_SECRET_KEY, TOKEN_TYPE, TOKEN_TTL_SECONDS
 from backend.schemas import UserResponseSchema
 
 
@@ -13,9 +12,9 @@ class TokenManager:
     Hello
     '''
     def __init__(self,
-                 alg: str = 'HS256',
-                 type: str = 'WJT',
-                 secret_key: str = 'cif_kif_300_3hunna'
+                 alg: str = TOKEN_ALG,
+                 type: str = TOKEN_TYPE,
+                 secret_key: str = TOKEN_SECRET_KEY
     ):
         self._alg = alg
         self._type = type
@@ -29,7 +28,7 @@ class TokenManager:
         payload = {
             'scope': user.role,
             'email': user.email,
-            'exp': time() + 3600
+            'exp': time() + TOKEN_TTL_SECONDS
         }
 
         token = jwt.encode(
