@@ -8,7 +8,7 @@ import {
 	Route,
 } from 'react-router-dom'
 
-import Header from './components/Header'
+import Header from './components/elements/Header/Header'
 import Home from './components/Home';
 import Cart from './components/Cart';
 import Order from './components/pages/Order/Order';

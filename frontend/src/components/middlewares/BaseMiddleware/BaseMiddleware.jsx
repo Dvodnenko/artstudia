@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
 
 import Footer from '../../elements/Footer/Footer'
-import Header from '../../Header'
+import Header from '../../elements/Header/Header'
 
 import { BaseContextProvider } from '../../../context/BaseContext'
 
