@@ -46,7 +46,6 @@ async def get_cart_info(session: Session_dp, cart_id: uuid.UUID):
         return 'Such cart does not exist'
 
     info = {
-        'total_price': cart.total_price,
         'created_at': cart.created_at,
         'status': cart.status,
         'items': [p for p in cart.cart_items],
