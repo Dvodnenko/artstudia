@@ -13,7 +13,6 @@ import {
 >>>>>>> aaaa3ac (Mister business Branch (#5))
 
 import Header from './components/Header'
-import SignIn from './components/SignInForm';
 import Home from './components/Home';
 import Cart from './components/Cart';
 import Order from './components/pages/Order/Order';
@@ -21,6 +20,7 @@ import OrderMiddleware from './components/middlewares/OrderMiddleware/OrderMiddl
 import Error404 from './components/pages/Error404/Error404';
 
 
+<<<<<<< HEAD
 function checkToken() {
   let token = Cookies.get('access_token')
 
@@ -54,11 +54,12 @@ function App() {
 			</Router>
 		</>
 =======
+=======
+>>>>>>> 199ee4c (feat(auth): remove auth logic from frontend)
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<Route path='/' element={<BaseMiddleware />}>
 			<Route path='' element={<Home />}></Route>
-			<Route path='signin' element={<SignIn />}></Route>
 			<Route path='cart' element={<Cart/>}></Route>
 			<Route path='' element={<OrderMiddleware />}>
 				<Route path='cart/order/:itemId' element={<Order />} />
