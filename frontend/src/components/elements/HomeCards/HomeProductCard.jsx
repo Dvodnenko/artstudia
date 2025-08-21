@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
-import api from '../api'
-import settings from '../config';
+import api from '../../../api'
+import settings from '../../../config';
 
 
-function Product({ item, onClick }) {
+function HomeProductCard({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
     const img_url = `${settings.apiUrl}/products/get_one?title=` + item.title_wos
@@ -46,4 +46,4 @@ function Product({ item, onClick }) {
     )
 }
 
-export default Product
+export default HomeProductCard

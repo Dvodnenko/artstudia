@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
-import api from '../api'
-import settings from '../config';
+import api from '../../../api'
+import settings from '../../../config';
 
 
-function Perfume({ item, onClick }) {
+function HomePerfumeCard({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
     const img_url = `${settings.apiUrl}/perfumes/get_one?title=` + item.title_wos
@@ -46,4 +46,4 @@ function Perfume({ item, onClick }) {
     )
 }
 
-export default Perfume
+export default HomePerfumeCard
