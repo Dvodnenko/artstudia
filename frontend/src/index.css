@@ -45,23 +45,10 @@ body, html {
   background-color: #fff2df;
 }
 
-header {
-  flex-shrink: 0;
-  flex-grow: 0;
-  width: 100%;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-}
 
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
-}
-
-h2{
-  font-size: 30px;
 }
 
 button {
@@ -122,53 +109,18 @@ input::placeholder{
   align-items: center;
 }
 
-nav {
-  gap: 20px;
-  padding: 0 20px;
-  width: 30%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.nav-link{
-  margin: 15px;
-}
-
 main{
   width: 100%;
   display: flex;
   flex-direction: column;
   margin-top: 30px;
 }
-/* .product-card .image{
-  width: 100%;
-  height: 100px;
-  background-size: cover;
-  border-radius: 10px;
-}
-
-.product-card{
-  width: calc(100%/5);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  background-color: #ffe0b2;
-  padding: 20px 20px;
-  border-radius: 20px;
-  margin-top: 20px;
-}
-
-.product-card .info{
-  text-align: left;
-  width: 100%;
-} */
 
 section {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-wrap: wrap;
+  /* flex-direction: column; */
+  text-align: center;
 }
 
 
