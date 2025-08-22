@@ -36,6 +36,9 @@ class RedisManager:
 
         return photo
     
+    async def delete_photo(self, type: str, id: uuid.UUID):
+        await self._engine.delete(f'{type}:{id}:image')
+    
     async def clear_all(self):
         'CLEAR'
 

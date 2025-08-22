@@ -41,7 +41,8 @@ def parse_painting(
     return PaintingSchema(
         title=title, description=description, price=price, 
         currency=currency, available=available, width=width, 
-        height=height, orientation=orientation, weight=weight
+        height=height, orientation=orientation, weight=weight,
+        type='painting',
     )
 
 
