@@ -33,11 +33,13 @@ def parse_product(
     width: float = Form(...),
     available: int = Form(...),
     height: float = Form(...),
+    weight: float = Form(...),
 ) -> ProductSchema:
-        return ProductSchema(title=title, description=description, price=price, 
-                            currency=currency, materials=materials, width=width, 
-                            height=height, available=available
-                            )
+        return ProductSchema(
+            title=title, description=description, price=price, 
+            currency=currency, materials=materials, width=width, 
+            height=height, available=available, weight=weight
+        )
 
 
 class ProductSchemaFull(ProductSchema):

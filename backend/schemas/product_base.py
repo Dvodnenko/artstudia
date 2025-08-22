@@ -12,3 +12,4 @@ class ProductBaseSchema(BaseModel):
     price: int
     currency: PriceCurrencyEnum
     available: int
+    weight: float

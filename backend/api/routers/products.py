@@ -34,7 +34,8 @@ async def create_product(request: Request,
         width=form_data.width,
         height=form_data.height,
         materials=form_data.materials,
-        available=form_data.available
+        available=form_data.available,
+        weight=form_data.weight,
     )
 
     return 'created'

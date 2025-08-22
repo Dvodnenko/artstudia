@@ -18,6 +18,7 @@ class ProductBase(PGBase):
     currency: Mapped[PriceCurrencyEnum] = mapped_column(saEnum(PriceCurrencyEnum, name='price_currency'))
     available: Mapped[int] = mapped_column()
     type: Mapped[str] = mapped_column()
+    weight: Mapped[float] = mapped_column()
     
     __mapper_args__ = {
         "polymorphic_identity": "product_base",

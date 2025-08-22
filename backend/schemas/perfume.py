@@ -36,11 +36,13 @@ def parse_perfume(
     first_notes: str = Form(...),
     perfume_heart: str = Form(...),
     last_notes: str = Form(...),
+    weight: float = Form(...),
 ) -> PerfumeSchema:
-    return PerfumeSchema(title=title, description=description, price=price, currency=currency,
-                          volume=volume, available=available, first_notes=first_notes, 
-                          perfume_heart=perfume_heart, last_notes=last_notes
-                        )
+    return PerfumeSchema(
+        title=title, description=description, price=price, currency=currency,
+        volume=volume, available=available, first_notes=first_notes, 
+        perfume_heart=perfume_heart, last_notes=last_notes, weight=weight
+    )
 
 
 class PerfumeSchemaFull(PerfumeSchema):

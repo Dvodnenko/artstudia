@@ -36,6 +36,7 @@ async def create_perfume(request: Request,
         first_notes=form_data.first_notes,
         perfume_heart=form_data.perfume_heart,
         last_notes=form_data.last_notes,
+        weight=form_data.weight,
     )
 
     return 'created'
@@ -74,6 +75,7 @@ async def get_all(request: Request, session: Session_dp):
         'first_notes': p.first_notes,
         'perfume_heart': p.perfume_heart,
         'last_notes': p.last_notes,
+        'weight': p.weight,
     } for p in products]
 
     return res
@@ -104,4 +106,5 @@ async def get_info(request: Request, session: Session_dp, id: uuid.UUID = Query(
         'last_notes': perfume.last_notes,
         'available': perfume.available,
         'volume': perfume.volume,
+        'weight': perfume.weight,
     }
