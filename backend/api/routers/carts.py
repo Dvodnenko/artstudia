@@ -1,9 +1,11 @@
 import uuid
 
-from fastapi import APIRouter, HTTPException, status, Form
+from fastapi import APIRouter, Form
+from sqlalchemy.future import select
+from sqlalchemy.orm import selectinload, with_polymorphic
 
 from backend.api.dependencies.db import Session_dp
-from backend.models.user import Cart
+from backend.models import Cart, CartItem, ProductBase, Painting, Perfume, Product
 from backend.api.crud.cart_items import add_item, remove_item, change_item_quantity
 from backend.schemas.cart import AddToCartSchema
 
@@ -34,21 +36,17 @@ async def add_product(
 
 @carts_r.get('/cart_info')
 async def get_cart_info(session: Session_dp, cart_id: uuid.UUID):
-    if cart_id == 'undefined':
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail='You do not have a cart'
-        )
 
-    cart = await Cart.get(session=session, field=Cart.id, value=cart_id)
-
-    if not cart:
-        return 'Such cart does not exist'
+    stmt = (
+        select(CartItem)
+        .where(CartItem.cart_id == cart_id)
+        .options(selectinload(CartItem.product.of_type(with_polymorphic(ProductBase, [Painting, Perfume, Product]))))
+    )
+    result = await session.execute(stmt)
+    cart_items = result.scalars().all()
 
     info = {
-        'created_at': cart.created_at,
-        'status': cart.status,
-        'items': [p for p in cart.cart_items],
+        'cart_items': [item for item in cart_items],
     }
 
     return info

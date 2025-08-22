@@ -1,11 +1,11 @@
-import CardItemOrderButtonTest from "../CartItemOrderButtonTest.jsx/CartItemOrderButtonTest"
+import CardItemOrderButton from "../CartItemOrderButton/CartItemOrderButton"
 
 
 function CartItemTest() {
     
     return (
         <>
-            <CardItemOrderButtonTest />
+            <CardItemOrderButton />
         </>
     )
 }
