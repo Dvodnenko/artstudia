@@ -15,8 +15,8 @@ class CartItem(PGBase):
     product_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('productbases.id'))
     cart_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('carts.id'))
 
-    product = relationship('ProductBase')
-    cart: Mapped['Cart'] = relationship('Cart', back_populates='cart_items', lazy='joined')
+    product = relationship('ProductBase', lazy='selectin')
+    cart: Mapped['Cart'] = relationship('Cart', back_populates='cart_items')
 
 
     @classmethod
