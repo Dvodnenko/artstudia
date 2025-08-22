@@ -1,4 +1,5 @@
 from typing import List
+from uuid import UUID
 
 from pydantic import field_validator
 from fastapi import Form
@@ -22,6 +23,9 @@ class ProductSchema(ProductBaseSchema):
             v = 'Description is empty.'
 
         return v
+    
+class ProductSchemaOut(ProductSchema):
+    id: UUID
 
 
 def parse_product(
