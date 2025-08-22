@@ -30,10 +30,14 @@ def parse_painting(
     available: int = Form(...),
     width: float = Form(...),
     height: float = Form(...),
-    orientation: PaintingOrientationEnum = Form(...)
+    orientation: PaintingOrientationEnum = Form(...),
+    weight: float = Form(...),
 ) -> PaintingSchema:
-    return PaintingSchema(title=title, description=description, price=price, currency=currency,
-                          available=available, width=width, height=height, orientation=orientation)
+    return PaintingSchema(
+        title=title, description=description, price=price, 
+        currency=currency, available=available, width=width, 
+        height=height, orientation=orientation, weight=weight
+    )
 
 
 class PaintingSchemaFull(PaintingSchema):
