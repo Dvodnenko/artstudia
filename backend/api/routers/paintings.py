@@ -34,7 +34,8 @@ async def create_painting(request: Request,
         width=form_data.width,
         height=form_data.height,
         orientation=form_data.orientation,
-        available=form_data.available
+        available=form_data.available,
+        weight=form_data.weight,
     )
 
     return 'created'
@@ -71,7 +72,8 @@ async def get_all(request: Request, session: Session_dp):
         'width': p.width,
         'height': p.height,
         'orientation': p.orientation,
-        'available': p.available
+        'available': p.available,
+        'weight': p.weight,
     } for p in products]
 
     return res
@@ -100,5 +102,6 @@ async def get_info(request: Request, session: Session_dp, id: uuid.UUID = Query(
         'width': painting.width,
         'height': painting.height,
         'orientation': painting.orientation,
-        'available': painting.available
+        'available': painting.available,
+        'weight': painting.weight,
     }
