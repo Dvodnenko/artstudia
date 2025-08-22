@@ -46,7 +46,8 @@ def parse_perfume(
     return PerfumeSchema(
         title=title, description=description, price=price, currency=currency,
         volume=volume, available=available, first_notes=first_notes, 
-        perfume_heart=perfume_heart, last_notes=last_notes, weight=weight
+        perfume_heart=perfume_heart, last_notes=last_notes, weight=weight,
+        type='perfume',
     )
 
 

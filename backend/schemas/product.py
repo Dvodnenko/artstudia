@@ -42,7 +42,8 @@ def parse_product(
         return ProductSchema(
             title=title, description=description, price=price, 
             currency=currency, materials=materials, width=width, 
-            height=height, available=available, weight=weight
+            height=height, available=available, weight=weight,
+            type='product',
         )
 
 
