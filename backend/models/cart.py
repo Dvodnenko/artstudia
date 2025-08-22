@@ -12,5 +12,5 @@ class Cart(PGBase):
     created_at: Mapped[date] = mapped_column(Date, default=date.today)
 
     cart_items: Mapped[list["CartItem"]] = relationship(
-        back_populates="cart", cascade="all, delete-orphan", lazy="joined"
+        back_populates="cart", cascade="all, delete-orphan", lazy="selectin"
     )

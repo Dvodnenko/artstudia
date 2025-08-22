@@ -50,17 +50,18 @@ function Cart() {
     }, []);
     if (loading) return <div>Loading...</div>;
 
+    console.log(cartInfo)
 
     return (
         <>
             <h2>My Cart</h2>
 
             <main className="products-container">
-                {cartInfo.items.length == 0 ? <h2>Your Cart Is Empty</h2> : <></>}
+                {cartInfo.cart_items.length == 0 ? <h2>Your Cart Is Empty</h2> : <></>}
 
-                {cartInfo.items.map((element, index) => (
+                {cartInfo.cart_items.map((cartItem, _) => (
                     <>
-                        <CartItem item={element} />
+                        <CartItem cartItem={cartItem} />
                     </>
                 ))}
             </main>
