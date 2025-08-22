@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import field_validator
 from fastapi import Form
 
@@ -20,6 +22,9 @@ class PaintingSchema(ProductBaseSchema):
             v = 'Description is empty.'
 
         return v
+
+class PaintingSchemaOut(PaintingSchema):
+    id: UUID
 
 
 def parse_painting(

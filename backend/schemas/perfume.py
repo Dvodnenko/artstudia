@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import field_validator
 from fastapi import Form
 
@@ -24,6 +26,9 @@ class PerfumeSchema(ProductBaseSchema):
             v = 'Description is empty.'
 
         return v
+    
+class PerfumeSchemaOut(PerfumeSchema):
+    id: UUID
 
 
 def parse_perfume(
