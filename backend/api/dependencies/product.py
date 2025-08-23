@@ -36,9 +36,9 @@ async def get_all_products_dep(
 
 async def get_product_image(
     service: product_service,
-    title: str
+    id: UUID
 ):
-    image = await service.get_product_image(title)
+    image = await service.get_product_image(id)
     return image
 
 async def delete_product(

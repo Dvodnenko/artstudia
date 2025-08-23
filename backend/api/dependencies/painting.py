@@ -36,9 +36,9 @@ async def get_all_paintings_dep(
 
 async def get_painting_image(
     service: painting_service,
-    title: str
+    id: UUID
 ):
-    image = await service.get_painting_image(title)
+    image = await service.get_painting_image(id)
     return image
 
 async def delete_painting(

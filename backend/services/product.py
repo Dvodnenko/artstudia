@@ -37,10 +37,9 @@ class ProductService(Service):
         orm_products, _, _ = await self.product_repo.select_all()
         return [ProductSchemaOut.model_validate(p) for p in orm_products]
     
-    async def get_product_image(self, title: str):
-        title = title.replace('_', ' ')
-        p = await Product.get(session=self.session, field=Product.title, value=title)
-        image = await redis_manager.get_photo(type='product', id=p.id)
+    async def get_product_image(self, id: UUID):
+        p = await Product.get(session=self.session, field=Product.id, value=id)
+        image = await redis_manager.get_photo(type='product', id=id)
         return hex_to_image(image)
 
     async def delete_product(self, id: UUID):

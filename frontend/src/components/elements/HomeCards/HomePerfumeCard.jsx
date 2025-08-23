@@ -7,7 +7,7 @@ import settings from '../../../config';
 function HomePerfumeCard({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
-    const img_url = `${settings.apiUrl}/perfumes/get_one?title=` + item.title_wos
+    const img_url = `${settings.apiUrl}/perfumes/get_one?id=` + item.id
 
     useEffect(() => {
         api.get(img_url, {
