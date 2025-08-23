@@ -37,10 +37,9 @@ class PaintingService(Service):
         orm_paintings, _, _ = await self.painting_repo.select_all()
         return [PaintingSchemaOut.model_validate(p) for p in orm_paintings]
     
-    async def get_painting_image(self, title: str):
-        title = title.replace('_', ' ')
-        p = await Painting.get(session=self.session, field=Painting.title, value=title)
-        image = await redis_manager.get_photo(type='painting', id=p.id)
+    async def get_painting_image(self, id: UUID):
+        p = await Painting.get(session=self.session, field=Painting.id, value=id)
+        image = await redis_manager.get_photo(type='painting', id=id)
         return hex_to_image(image)
 
     async def delete_painting(self, id: UUID):

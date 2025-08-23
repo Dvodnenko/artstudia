@@ -9,7 +9,7 @@ import { addToCart, loadCartId } from '../../../utils/cart';
 function HomePaintingCard({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
-    const img_url = `${settings.apiUrl}/paintings/get_one?title=` + item.title_wos
+    const img_url = `${settings.apiUrl}/paintings/get_one?id=` + item.id
 
     useEffect(() => {
         api.get(img_url, {
