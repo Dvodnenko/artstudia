@@ -36,9 +36,9 @@ async def get_all_perfumes_dep(
 
 async def get_perfume_image(
     service: perfume_service,
-    title: str
+    id: UUID
 ):
-    image = await service.get_perfume_image(title)
+    image = await service.get_perfume_image(id)
     return image
 
 async def delete_perfume(

@@ -37,10 +37,9 @@ class PerfumeService(Service):
         orm_perfumes, _, _ = await self.perfume_repo.select_all()
         return [PerfumeSchemaOut.model_validate(p) for p in orm_perfumes]
     
-    async def get_perfume_image(self, title: str):
-        title = title.replace('_', ' ')
-        p = await Perfume.get(session=self.session, field=Perfume.title, value=title)
-        image = await redis_manager.get_photo(type='perfume', id=p.id)
+    async def get_perfume_image(self, id: UUID):
+        p = await Perfume.get(session=self.session, field=Perfume.id, value=id)
+        image = await redis_manager.get_photo(type='perfume', id=id)
         return hex_to_image(image)
 
     async def delete_perfume(self, id: UUID):
