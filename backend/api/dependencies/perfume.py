@@ -1,0 +1,63 @@
+from typing import Annotated, Union
+from uuid import UUID
+
+from fastapi import Depends, UploadFile, File
+
+from backend.api.dependencies.db import Session_dp
+from backend.api.dependencies.scope import admin_scope_dp
+from backend.services.perfume import PerfumeService
+from backend.repositories.ppp import PerfumeRepository, ProductBaseRepository
+from backend.schemas.perfume import PerfumeSchema, PerfumeSchemaFull, parse_perfume
+
+
+async def service_dep(session: Session_dp):
+    return PerfumeService(
+        session=session,
+        perfume_base_repo=ProductBaseRepository(session=session),
+        perfume_repo=PerfumeRepository(session=session),
+    )
+
+perfume_service = Annotated[PerfumeService, Depends(service_dep)]
+
+async def create_perfume_dep(
+    service: perfume_service,
+    image: UploadFile = File(...),
+    data: PerfumeSchema = Depends(parse_perfume),
+    admin_scope = admin_scope_dp,
+) -> Union[int, UUID]:
+    perfume_id = await service.create_perfume(img=image, data=data)
+    return perfume_id
+
+async def get_all_perfumes_dep(
+    service: perfume_service
+):
+    perfumes = await service.get_all_perfumes()
+    return perfumes
+
+async def get_perfume_image(
+    service: perfume_service,
+    title: str
+):
+    image = await service.get_perfume_image(title)
+    return image
+
+async def delete_perfume(
+    service: perfume_service,
+    id: UUID
+):
+    perfume = await service.delete_perfume(id)
+    return perfume
+
+async def get_one_perfume(
+    service: perfume_service,
+    id: UUID
+):
+    p = await service.get_one_perfume(id)
+    return p
+
+
+CreatePerfume = Annotated[Union[int, UUID], Depends(create_perfume_dep)]
+PerfumeImage = Depends(get_perfume_image)
+AllPerfumes = Annotated[list[PerfumeSchema], Depends(get_all_perfumes_dep)]
+OnePerfume = Annotated[PerfumeSchemaFull, Depends(get_one_perfume)]
+DeletePerfume = Annotated[PerfumeSchema, Depends(delete_perfume)]
