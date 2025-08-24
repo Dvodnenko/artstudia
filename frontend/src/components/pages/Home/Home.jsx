@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react"
 
-// import API_KEY from '../config'
 import api from "../../../api"
-import HomePaintingCard from "../../elements/HomeCards/HomePaintingCard"
 import HomePerfumeCard from "../../elements/HomeCards/HomePerfumeCard"
-import HomeProductCard from "../../elements/HomeCards/HomeProductCard"
 import ProductModal from "../../elements/ProductModal/ProductModal"
 
 
@@ -13,9 +10,7 @@ function Home() {
     const [selectedProductType, setSelectedProductType] = useState(null);
     const [selectedProductImageUrl, setSelectedProductImageUrl] = useState(null);
 
-    const [paintings, setPaintings] = useState([])
     const [perfumes, setPerfumes] = useState([])
-    const [products, setProducts] = useState([])
 
     const [loading, setLoading] = useState(false)
 
@@ -46,13 +41,6 @@ function Home() {
     }
 
     useEffect(() => {
-        const getPaintings = async () => {
-            const data = await api.get('/paintings/get_all')
-                .then((response) => {
-                    setPaintings(response.data)
-                })
-            setLoading(false);
-        };
 
         const getPerfumes = async () => {
             const data = await api.get('/perfumes/get_all')
@@ -62,17 +50,7 @@ function Home() {
             setLoading(false);
         };
 
-        const getProducts = async () => {
-            const data = await api.get('/products/get_all')
-                .then((response) => {
-                    setProducts(response.data)
-                })
-            setLoading(false);
-        };
-
-        getPaintings();
         getPerfumes();
-        getProducts();
     }, []);
 
     if (loading) return <div>Loading...</div>;
@@ -85,25 +63,6 @@ function Home() {
                     <h1>✨ ArtStudia ✨</h1>
                     <p>Where creativity meets craftsmanship. Explore handcrafted paintings, aromatic perfumes, and unique artisan treasures - each piece tells a story, each creation carries a soul.</p>
                 </div>
-
-                {/* Paintings Section */}
-                {paintings.length > 0 && (
-                    <div>
-                        <div className="section-header">
-                            <h2 className="section-title">🎨 Paintings</h2>
-                            <span className="text-muted">{paintings.length} items</span>
-                        </div>
-                        <section>
-                            {paintings.map((element, index) => (
-                                <HomePaintingCard 
-                                    item={element} 
-                                    onClick={setSelectedProduct_} 
-                                    key={index}
-                                />
-                            ))}
-                        </section>
-                    </div>
-                )}
 
                 {/* Perfumes Section */}
                 {perfumes.length > 0 && (
@@ -124,25 +83,6 @@ function Home() {
                     </div>
                 )}
 
-                {/* Products Section */}
-                {products.length > 0 && (
-                    <div>
-                        <div className="section-header">
-                            <h2 className="section-title">🛍️ Products</h2>
-                            <span className="text-muted">{products.length} items</span>
-                        </div>
-                        <section>
-                            {products.map((element, index) => (
-                                <HomeProductCard 
-                                    item={element} 
-                                    onClick={setSelectedProduct_} 
-                                    key={index}
-                                />
-                            ))}
-                        </section>
-                    </div>
-                )}
-
                 {/* Loading state */}
                 {loading && (
                     <div className="loading-container">
@@ -152,7 +92,7 @@ function Home() {
                 )}
 
                 {/* Empty state */}
-                {!loading && paintings.length === 0 && perfumes.length === 0 && products.length === 0 && (
+                {!loading && perfumes.length === 0 && (
                     <div className="empty-state">
                         <h3>No products available</h3>
                         <p>Check back later for new items!</p>
