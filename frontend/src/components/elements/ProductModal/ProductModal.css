@@ -1,43 +1,409 @@
+/* Modal Overlay */
 .modal {
   position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100vh;
-  background-color: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 999;
+  z-index: 1000;
+  padding: var(--spacing-lg);
+  animation: modal-fade-in 0.2s ease-out;
 }
 
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Modal Content */
 .modal-content {
-  background-color: #ffe0b2;
-  /* padding: 24px; */
-  border-radius: 10px;
-  /* max-width: 500px; */
-  width: 80%;
-  height: 60vh;
-  /* position: relative; */
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-xl);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  animation: modal-slide-in 0.3s ease-out;
+}
+
+@keyframes modal-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Close Button */
+.modal-close {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: var(--gray-100);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: all var(--transition-fast);
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+
+.modal-close:hover {
+  background-color: var(--error-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Modal Image */
+.modal-image {
+  flex: 0 0 45%;
+  min-height: 400px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--gray-100);
+  position: relative;
+}
+
+.modal-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 4rem;
+  color: var(--text-muted);
+  background: linear-gradient(135deg, var(--gray-50), var(--gray-100));
+}
+
+/* Modal Info */
+.modal-info {
+  flex: 1;
+  padding: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.modal-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.modal-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: fit-content;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.modal-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.modal-full-description {
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+  padding: var(--spacing-lg);
+  background-color: var(--bg-accent);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary-color);
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: auto;
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--gray-200);
+}
+
+.modal-btn {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.modal-btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+}
+
+.modal-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-btn-secondary {
+  background-color: var(--gray-100);
+  color: var(--text-primary);
+  border: 1px solid var(--gray-300);
+}
+
+.modal-btn-secondary:hover:not(:disabled) {
+  background-color: var(--gray-200);
+}
+
+.modal-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Product Details Grid */
+.modal-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  background-color: var(--bg-accent);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--gray-200);
+}
+
+.modal-detail-item {
   display: flex;
   justify-content: space-between;
-  /* align-items: center; */
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--gray-200);
 }
 
-.modal-image {
-  height: 100%;
-  width: 40%;
-  border-radius: 10px 0 0 10px;
+.modal-detail-item:last-child {
+  border-bottom: none;
 }
 
-.modal-info {
-  width: 55%;
+.modal-detail-label {
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.modal-detail-value {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.modal-availability {
   display: flex;
-  align-items: flex-start;
-  flex-direction: column;
+  justify-content: center;
+  padding: var(--spacing-md) 0;
 }
 
-.modal-details {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
+/* Responsive Design */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .modal {
+    padding: var(--spacing-lg);
+  }
+  
+  .modal-content {
+    max-width: 90%;
+  }
+  
+  .modal-title {
+    font-size: 1.7rem;
+  }
+  
+  .modal-price {
+    font-size: 1.8rem;
+  }
+}
+
+/* Mobile tablets */
+@media (max-width: 768px) {
+  .modal {
+    padding: var(--spacing-md);
+    align-items: flex-end;
+  }
+  
+  .modal-content {
+    flex-direction: column;
+    max-height: 95vh;
+    width: 100%;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+  }
+  
+  .modal-image {
+    flex: 0 0 250px;
+    min-height: 250px;
+  }
+  
+  .modal-info {
+    padding: var(--spacing-xl);
+    gap: var(--spacing-md);
+  }
+  
+  .modal-close {
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+  }
+  
+  .modal-title {
+    font-size: 1.5rem;
+  }
+  
+  .modal-price {
+    font-size: 1.5rem;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .modal {
+    padding: var(--spacing-sm);
+    align-items: stretch;
+  }
+  
+  .modal-content {
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .modal-image {
+    flex: 0 0 200px;
+    min-height: 200px;
+  }
+  
+  .modal-info {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-sm);
+  }
+  
+  .modal-close {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    width: 36px;
+    height: 36px;
+  }
+  
+  .modal-title {
+    font-size: 1.3rem;
+  }
+  
+  .modal-price {
+    font-size: 1.3rem;
+  }
+  
+  .modal-type-badge {
+    font-size: 0.65rem;
+  }
+  
+  .modal-full-description {
+    padding: var(--spacing-md);
+    font-size: 0.9rem;
+  }
+  
+  .modal-details-grid {
+    padding: var(--spacing-md);
+  }
+  
+  .modal-btn {
+    padding: var(--spacing-md);
+    font-size: 0.9rem;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .modal-image {
+    flex: 0 0 180px;
+    min-height: 180px;
+  }
+  
+  .modal-info {
+    padding: var(--spacing-md);
+  }
+  
+  .modal-title {
+    font-size: 1.2rem;
+  }
+  
+  .modal-price {
+    font-size: 1.2rem;
+  }
+  
+  .modal-full-description {
+    padding: var(--spacing-sm);
+    font-size: 0.85rem;
+  }
+  
+  .modal-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.85rem;
+  }
 }

@@ -1,4 +1,5 @@
 import uuid
+import os
 from typing import Union
 
 from redis import asyncio as aioredis
@@ -16,7 +17,10 @@ class RedisManager:
 
 
     def init(self):
-        self._engine = aioredis.from_url('redis://localhost')
+        redis_host = os.getenv('REDIS_HOST', 'localhost')
+        redis_port = os.getenv('REDIS_PORT', '6379')
+        redis_url = f'redis://{redis_host}:{redis_port}'
+        self._engine = aioredis.from_url(redis_url)
 
 
     async def add_photo(self, type: str, id: uuid.UUID, photo: str) -> None:
