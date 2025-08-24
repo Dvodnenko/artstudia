@@ -1,6 +1,77 @@
 :root {
-    --DARK-COLOR: #d3a376;
-    --LIGHT-COLOR: rgb(255, 224, 178);
-    --ERROR-COLOR: red;
-    --BORDER-RADIUS: 20px;
+    /* Минималистичная художественная палитра */
+    --primary-color: #8B7355;         /* Теплый коричневый */
+    --primary-dark: #6B5B47;          /* Темный коричневый */
+    --primary-light: #A08B73;         /* Светлый коричневый */
+    --secondary-color: #B8A082;       /* Бежевый */
+    --secondary-dark: #9A8B6E;        /* Темный бежевый */
+    --secondary-light: #D4C4A8;       /* Светлый бежевый */
+    --accent-color: #6B5B73;          /* Приглушенный фиолетовый */
+    --accent-dark: #54495A;           /* Темный фиолетовый */
+    --accent-light: #8B7D8B;          /* Светлый фиолетовый */
+    
+    /* Нейтральные цвета */
+    --canvas-white: #FFFEF8;          /* Теплый белый */
+    
+    /* Soft Neutral Colors */
+    --cream: #fefdfb;
+    --warm-white: #fffefb;
+    --paper: #fbfaf8;
+    --canvas: #faf9f6;
+    --pearl: #f8f6f3;
+    --silk: #f6f4f1;
+    --powder: #f3f1ee;
+    --mist: #e8e6e3;
+    --dove: #d6d4d1;
+    --sage: #c4c2bf;
+    --soft-gray: #b8b6b3;
+    --whisper: #a8a6a3;
+    
+    /* Background Colors */
+    --bg-primary: var(--warm-white);
+    --bg-secondary: var(--cream);
+    --bg-accent: var(--canvas);
+    
+    /* Text Colors */
+    --text-primary: #6b5b73;
+    --text-secondary: #8b7d8b;
+    --text-muted: var(--sage);
+    
+    /* Status Colors */
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    
+    /* Layout */
+    --border-radius-sm: 6px;
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Legacy support */
+    --DARK-COLOR: var(--primary-color);
+    --LIGHT-COLOR: var(--primary-light);
+    --ERROR-COLOR: var(--error-color);
+    --BORDER-RADIUS: var(--border-radius);
   }

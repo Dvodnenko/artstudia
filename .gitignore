@@ -28,6 +28,9 @@ package-lock.json
 # BACKEND
 
 .env
+.env.dev
+_env
+_env.dev
 poetry.lock
 __pycache__
 dump.rdb

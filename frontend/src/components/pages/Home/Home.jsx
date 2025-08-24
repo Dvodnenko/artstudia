@@ -34,7 +34,6 @@ function Home() {
     function setSelectedProduct_(product, type, allowScroll, imgUrl){
         setSelectedProduct(product);
         setSelectedProductType(type);
-        setAvailableScroll(allowScroll);
         setSelectedProductImageUrl(imgUrl);
 
         if (allowScroll === false) {
@@ -81,44 +80,84 @@ function Home() {
     return (
         <>
             <main>
-                {paintings.length == 0 ? <></> : 
-                    <>
-                        <div className=""><h2>Paintings</h2></div>
-                        <section>
-                                {paintings.map((element, index) => (
-                                    <>
-                                        <HomePaintingCard item={element} onClick={setSelectedProduct_} key={index}/>
-                                    </>
-                                ))}
-                        </section>
-                    </>
-                }
+                {/* Hero Section */}
+                <div className="hero-section">
+                    <h1>✨ ArtStudia ✨</h1>
+                    <p>Where creativity meets craftsmanship. Explore handcrafted paintings, aromatic perfumes, and unique artisan treasures - each piece tells a story, each creation carries a soul.</p>
+                </div>
 
-                {perfumes.length == 0 ? <></> : 
-                    <>
-                        <div className=""><h2>Perfumes</h2></div>
+                {/* Paintings Section */}
+                {paintings.length > 0 && (
+                    <div>
+                        <div className="section-header">
+                            <h2 className="section-title">🎨 Paintings</h2>
+                            <span className="text-muted">{paintings.length} items</span>
+                        </div>
                         <section>
-                                {perfumes.map((element, index) => (
-                                    <>
-                                        <HomePerfumeCard item={element} onClick={setSelectedProduct_} key={index}/>
-                                    </>
-                                ))}
+                            {paintings.map((element, index) => (
+                                <HomePaintingCard 
+                                    item={element} 
+                                    onClick={setSelectedProduct_} 
+                                    key={index}
+                                />
+                            ))}
                         </section>
-                    </>
-                }
+                    </div>
+                )}
 
-                {products.length == 0 ? <></> : 
-                    <>
-                        <div className=""><h2>Products</h2></div>
+                {/* Perfumes Section */}
+                {perfumes.length > 0 && (
+                    <div>
+                        <div className="section-header">
+                            <h2 className="section-title">🌸 Perfumes</h2>
+                            <span className="text-muted">{perfumes.length} items</span>
+                        </div>
                         <section>
-                                {products.map((element, index) => (
-                                    <>
-                                        <HomeProductCard item={element} onClick={setSelectedProduct_} key={index}/>
-                                    </>
-                                ))}
+                            {perfumes.map((element, index) => (
+                                <HomePerfumeCard 
+                                    item={element} 
+                                    onClick={setSelectedProduct_} 
+                                    key={index}
+                                />
+                            ))}
                         </section>
-                    </>
-                }
+                    </div>
+                )}
+
+                {/* Products Section */}
+                {products.length > 0 && (
+                    <div>
+                        <div className="section-header">
+                            <h2 className="section-title">🛍️ Products</h2>
+                            <span className="text-muted">{products.length} items</span>
+                        </div>
+                        <section>
+                            {products.map((element, index) => (
+                                <HomeProductCard 
+                                    item={element} 
+                                    onClick={setSelectedProduct_} 
+                                    key={index}
+                                />
+                            ))}
+                        </section>
+                    </div>
+                )}
+
+                {/* Loading state */}
+                {loading && (
+                    <div className="loading-container">
+                        <div className="loading-spinner"></div>
+                        <p>Loading products...</p>
+                    </div>
+                )}
+
+                {/* Empty state */}
+                {!loading && paintings.length === 0 && perfumes.length === 0 && products.length === 0 && (
+                    <div className="empty-state">
+                        <h3>No products available</h3>
+                        <p>Check back later for new items!</p>
+                    </div>
+                )}
 
                 <ProductModal 
                     product={selectedProduct} 
@@ -126,12 +165,9 @@ function Home() {
                         setSelectedProduct_(null, null, true);
                     }}
                     type={selectedProductType} 
-                    imgUrl={selectedProductImageUrl} />
+                    imgUrl={selectedProductImageUrl} 
+                />
             </main>
-
-            
-            {/* <CartItemTest /> */}
-
         </>
     )
 }
