@@ -24,29 +24,78 @@ function HomePaintingCard({ item, onClick }) {
     }, []);
     
     return (
-        <div className='product-container' key={item.title + '_pc'} >
-            <div onClick={() => onClick(item, 'painting', false, imageUrl)} 
-            className='image' style={{
-                    width: '100%',
-                    height: '200px',
-                    backgroundImage: `url(${imageUrl})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    backgroundRepeat: 'no-repeat'
-                }
-            }></div>
+        <div className='product-container' key={item.title + '_pc'}>
+            <div 
+                onClick={() => onClick(item, 'painting', false, imageUrl)} 
+                className='image' 
+                style={{
+                    backgroundImage: imageUrl ? `url(${imageUrl})` : 'none'
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        onClick(item, 'painting', false, imageUrl);
+                    }
+                }}
+            >
+                {!imageUrl && (
+                    <div style={{ 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        justifyContent: 'center',
+                        height: '100%',
+                        color: 'var(--text-muted)'
+                    }}>
+                        🎨
+                    </div>
+                )}
+            </div>
             
-            <div className='info' key={item.title + '_info'}>
-                <h3 key={item.title + '_t'}>{item.title}</h3>
-                <h3 key={item.title + '_p'}>Price: {item.price} {item.currency}</h3>
-                <p key={item.title + '_d'}>
-                    {item.short_description}
-                    <br key={item.title + '_d_br'}/>
-                    {item.available}
+            <div className='product-info'>
+                <h3 className='product-title'>{item.title}</h3>
+                <p className='product-description'>
+                    {item.description}
                 </p>
+                <div className='product-footer'>
+                    <div className='product-price'>{item.price} {item.currency}</div>
+                    <div className='availability-status'>
+                        {item.available === 1 ? (
+                            <span className='availability-badge available'>
+                                ✅ Available
+                            </span>
+                        ) : (
+                            <span className='availability-badge unavailable'>
+                                ❌ Not Available
+                            </span>
+                        )}
+                    </div>
+                </div>
             </div>
 
-            <button style={{zIndex: 999}} onClick={() => addToCart(item.id)} >Add to Cart</button>
+            {item.available === 1 ? (
+                <button 
+                    className='add-to-cart-btn' 
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        addToCart(item.id);
+                    }}
+                    style={{ marginTop: 'auto' }}
+                >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z"/>
+                    </svg>
+                    Add to Cart
+                </button>
+            ) : (
+                <button 
+                    className='add-to-cart-btn unavailable-btn' 
+                    disabled
+                    style={{ marginTop: 'auto' }}
+                >
+                    Out of Stock
+                </button>
+            )}
         </div>
     )
 }
