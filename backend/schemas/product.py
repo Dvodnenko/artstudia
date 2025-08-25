@@ -35,7 +35,7 @@ def parse_product(
     currency: PriceCurrencyEnum = Form(...),
     materials: List[str] = Form(...),
     width: float = Form(...),
-    available: int = Form(...),
+    available: int = Form(1),
     height: float = Form(...),
     weight: float = Form(...),
 ) -> ProductSchema:

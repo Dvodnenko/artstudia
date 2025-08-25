@@ -2,7 +2,7 @@ from uuid import UUID
 from datetime import date
 from typing import Union
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from backend.schemas.enums.cart import CartStatusEnum
 from backend.schemas import PaintingSchemaOut, PerfumeSchemaOut, ProductSchemaOut
@@ -13,7 +13,7 @@ class AddToCartSchema(BaseModel):
     cart_id: UUID
 
 class ChangeItemQuantitySchema(AddToCartSchema):
-    new_quantity: int
+    new_quantity: int = Field(gt=0)
 
 class CartItemSchemaOut(BaseModel):
     model_config = {'from_attributes': True}
