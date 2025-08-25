@@ -23,7 +23,7 @@ function Cart() {
         const createCart = async () => {
             await api.post('/carts/create')
                 .then((response) => {
-                    Cookies.set('cart_id', response.data)
+                    Cookies.set('cart_id', response.data.id)
                 })
             location.reload()
         }
@@ -57,6 +57,7 @@ function Cart() {
             <h2>My Cart</h2>
 
             <main className="products-container">
+                {cartInfo.status}
                 {cartInfo.cart_items.length == 0 ? <h2>Your Cart Is Empty</h2> : <></>}
 
                 {cartInfo.cart_items.map((cartItem, _) => (
