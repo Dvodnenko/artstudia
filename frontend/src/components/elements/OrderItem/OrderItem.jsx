@@ -69,7 +69,7 @@ function OrderItem() {
         const fetchItemImage = async () => {
             try {
                 let response = await api.get(
-                    `/${category}/get_one?title=${title}`,
+                    `/${category}/get_one?id=${itemId}`,
                     {
                         responseType: 'blob',
                     }
