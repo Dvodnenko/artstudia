@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from pydantic import field_validator
-from fastapi import Form
+from fastapi import Form, HTTPException
 
 from .enums.painting import PaintingOrientationEnum
 from .product_base import ProductBaseSchema
@@ -32,7 +32,7 @@ def parse_painting(
     description: str | None = Form(None),
     price: int = Form(...),
     currency: PriceCurrencyEnum = Form(...),
-    available: int = Form(...),
+    available: int = Form(1),
     width: float = Form(...),
     height: float = Form(...),
     orientation: PaintingOrientationEnum = Form(...),

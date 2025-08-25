@@ -37,7 +37,7 @@ def parse_perfume(
     price: int = Form(...),
     currency: PriceCurrencyEnum = Form(...),
     volume: float = Form(...),
-    available: int = Form(...),
+    available: int = Form(1),
     first_notes: str = Form(...),
     perfume_heart: str = Form(...),
     last_notes: str = Form(...),
