@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import api from '../../../api';
 import settings from '../../../config';
 
+import { createCart, loadCartId } from '../../../utils/cart';
+
 function HomePerfumeCard({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
@@ -56,7 +58,7 @@ function HomePerfumeCard({ item, onClick }) {
                 <div className='product-footer'>
                     <div className='product-price'>{item.price} {item.currency}</div>
                     <div className='availability-status'>
-                        {item.available === 1 ? (
+                        {item.available >= 1 ? (
                             <span className='availability-badge available'>
                                 ✅ Available
                             </span>
@@ -69,10 +71,11 @@ function HomePerfumeCard({ item, onClick }) {
                 </div>
             </div>
             
-            {item.available === 1 ? (
+            {item.available >= 1 ? (
                 <button 
                     className='add-to-cart-btn' 
                     onClick={(e) => {
+                        if (!loadCartId()) createCart()
                         e.stopPropagation();
                         import('../../../utils/cart').then(({ addToCart }) => addToCart(item.id));
                     }}
