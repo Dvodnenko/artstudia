@@ -37,7 +37,7 @@ class OrderItem(Schema):
     
     
 class OrderItemBody(OrderItem):
-    productId: uuid.UUID = Field(... examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
+    productId: uuid.UUID = Field(..., examples=["fc5f1e3c-928e-11e9-898c-005056b24375"])
     
     
 class OrderItemPublic(OrderItem):
