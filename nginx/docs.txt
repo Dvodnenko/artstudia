@@ -1,0 +1,10 @@
+Windows:
+Start:
+C:\nginx\nginx.exe -p C:\production\semester-project\nginx -c nginx.conf
+Shutdown:
+C:\nginx\nginx.exe -p C:\production\semester-project\nginx -c C:\production\semester-project\nginx\nginx.conf -s stop
+Reload:
+C:\nginx\nginx.exe -p C:\production\semester-project\nginx -c C:\production\semester-project\nginx\nginx.conf -s reload
+
+Linux:
+nginx -c nginx/nginx.conf

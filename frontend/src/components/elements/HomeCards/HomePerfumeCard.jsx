@@ -7,7 +7,7 @@ import { createCart, loadCartId } from '../../../utils/cart';
 function HomePerfumeCard({ item, onClick }) {
     const [imageUrl, setImageUrl] = useState("");
 
-    const img_url = `${settings.apiUrl}/perfumes/get_one?id=` + item.id;
+    const img_url = `/perfumes/get_one?id=` + item.id;
 
     useEffect(() => {
         api.get(img_url, {
