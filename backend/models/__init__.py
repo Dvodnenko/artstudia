@@ -7,3 +7,5 @@ from .perfume import Perfume
 from .product import Product
 from .order import Order
 from .order_item import OrderItem
+from .delivery_company import DeliveryCompany
+from .nova_order import NovaOrder
