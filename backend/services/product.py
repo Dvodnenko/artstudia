@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from fastapi import UploadFile
+from fastapi import UploadFile, HTTPException, status
 
 from backend.utils.service import Service
 from backend.utils.repository import Repository
@@ -38,16 +38,25 @@ class ProductService(Service):
         return [ProductSchemaOut.model_validate(p) for p in orm_products]
     
     async def get_product_image(self, id: UUID):
-        p = await Product.get(session=self.session, field=Product.id, value=id)
         image = await redis_manager.get_photo(type='product', id=id)
         return hex_to_image(image)
 
     async def delete_product(self, id: UUID):
         p = await Product.get(session=self.session, field=Product.id, value=id)
+        if not p:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail='Product not found'
+            )
         await Product.delete(session=self.session, id=id)
         await redis_manager.delete_photo(type='product', id=id)
         return ProductSchemaOut.model_validate(p)
 
     async def get_one_product(self, id: UUID):
         p = await Product.get(session=self.session, field=Product.id, value=id)
+        if not p:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail='Product not found'
+            )
         return ProductSchemaOut.model_validate(p)

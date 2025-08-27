@@ -4,8 +4,9 @@ from typing import Iterable
 from sqlalchemy import select, and_, cast, func
 from sqlalchemy.orm import with_polymorphic
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.dialects.postgresql import VARCHAR, ARRAY, DOUBLE_PRECISION, INTEGER
+from sqlalchemy.dialects.postgresql import VARCHAR, ARRAY, INTEGER
 from fastapi import UploadFile
+from fastapi import UploadFile, HTTPException, status
 
 from backend.schemas.perfume import PerfumeFilteringModel
 from backend.utils.service import Service
@@ -46,13 +47,17 @@ class PerfumeService(Service):
 
 
     async def get_perfume_image(self, id: UUID):
-        p = await Perfume.get(session=self.session, field=Perfume.id, value=id)
         image = await redis_manager.get_photo(type='perfume', id=id)
         return hex_to_image(image)
 
 
     async def delete_perfume(self, id: UUID):
         p = await Perfume.get(session=self.session, field=Perfume.id, value=id)
+        if not p:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail='Product not found'
+            )
         await Perfume.delete(session=self.session, id=id)
         await redis_manager.delete_photo(type='perfume', id=id)
         return PerfumeSchemaOut.model_validate(p)
@@ -60,6 +65,11 @@ class PerfumeService(Service):
 
     async def get_one_perfume(self, id: UUID):
         p = await Perfume.get(session=self.session, field=Perfume.id, value=id)
+        if not p:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail='Product not found'
+            )
         return PerfumeSchemaOut.model_validate(p)
 
     async def get_filtered_perfumes(self, f: PerfumeFilteringModel):
