@@ -7,7 +7,7 @@ from backend.api.dependencies.db import Session_dp
 from backend.api.dependencies.scope import admin_scope_dp
 from backend.services.painting import PaintingService
 from backend.repositories.ppp import PaintingRepository, ProductBaseRepository
-from backend.schemas.painting import PaintingSchema, PaintingSchemaFull, parse_painting
+from backend.schemas.painting import PaintingSchema, PaintingSchemaFull, parse_painting, PaintingSchemaOut
 
 
 async def service_dep(session: Session_dp):
@@ -56,8 +56,8 @@ async def get_one_painting(
     return p
 
 
-CreatePainting = Annotated[Union[int, UUID], Depends(create_painting_dep)]
+CreatePainting = Annotated[UUID, Depends(create_painting_dep)]
 PaintingImage = Depends(get_painting_image)
-AllPaintings = Annotated[list[PaintingSchema], Depends(get_all_paintings_dep)]
-OnePainting = Annotated[PaintingSchemaFull, Depends(get_one_painting)]
-DeletePainting = Annotated[PaintingSchema, Depends(delete_painting)]
+AllPaintings = Annotated[list[PaintingSchemaOut], Depends(get_all_paintings_dep)]
+OnePainting = Annotated[PaintingSchemaOut, Depends(get_one_painting)]
+DeletePainting = Annotated[None, Depends(delete_painting)]
