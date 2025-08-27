@@ -7,7 +7,7 @@ from backend.api.dependencies.db import Session_dp
 from backend.api.dependencies.scope import admin_scope_dp
 from backend.services.perfume import PerfumeService
 from backend.repositories.ppp import PerfumeRepository, ProductBaseRepository
-from backend.schemas.perfume import PerfumeSchema, PerfumeSchemaFull, parse_perfume
+from backend.schemas.perfume import PerfumeSchema, PerfumeSchemaOut, parse_perfume
 
 
 async def service_dep(session: Session_dp):
@@ -56,8 +56,8 @@ async def get_one_perfume(
     return p
 
 
-CreatePerfume = Annotated[Union[int, UUID], Depends(create_perfume_dep)]
+CreatePerfume = Annotated[UUID, Depends(create_perfume_dep)]
 PerfumeImage = Depends(get_perfume_image)
-AllPerfumes = Annotated[list[PerfumeSchema], Depends(get_all_perfumes_dep)]
-OnePerfume = Annotated[PerfumeSchemaFull, Depends(get_one_perfume)]
-DeletePerfume = Annotated[PerfumeSchema, Depends(delete_perfume)]
+AllPerfumes = Annotated[list[PerfumeSchemaOut], Depends(get_all_perfumes_dep)]
+OnePerfume = Annotated[PerfumeSchemaOut, Depends(get_one_perfume)]
+DeletePerfume = Annotated[None, Depends(delete_perfume)]
