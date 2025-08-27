@@ -4,7 +4,6 @@ from fastapi.responses import StreamingResponse
 
 from backend.api.dependencies.perfume import CreatePerfume, AllPerfumes, PerfumeImage, DeletePerfume, OnePerfume, \
     FilteredPerfumes
-from backend.api.dependencies.perfume import CreatePerfume, AllPerfumes, PerfumeImage, DeletePerfume, OnePerfume
 from backend.schemas import PerfumeSchemaOut
 from backend.schemas.exceptions import EntityNotFoundError404
 
@@ -45,7 +44,7 @@ async def get_product_photo(data = PerfumeImage):
 async def delete(data: DeletePerfume):
     return data
 
-  
+
 @perfumes_r.get(
         '/info',
         description='returns one perfume',
