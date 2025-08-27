@@ -60,7 +60,7 @@ class PerfumeService(Service):
             )
         await Perfume.delete(session=self.session, id=id)
         await redis_manager.delete_photo(type='perfume', id=id)
-        return PerfumeSchemaOut.model_validate(p)
+        return None
 
 
     async def get_one_perfume(self, id: UUID):
