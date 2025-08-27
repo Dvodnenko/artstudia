@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from fastapi import UploadFile
+from fastapi import UploadFile, HTTPException, status
 
 from backend.utils.service import Service
 from backend.utils.repository import Repository
@@ -38,16 +38,25 @@ class PaintingService(Service):
         return [PaintingSchemaOut.model_validate(p) for p in orm_paintings]
     
     async def get_painting_image(self, id: UUID):
-        p = await Painting.get(session=self.session, field=Painting.id, value=id)
         image = await redis_manager.get_photo(type='painting', id=id)
         return hex_to_image(image)
 
     async def delete_painting(self, id: UUID):
         p = await Painting.get(session=self.session, field=Painting.id, value=id)
+        if not p:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail='Product not found'
+            )
         await Painting.delete(session=self.session, id=id)
         await redis_manager.delete_photo(type='painting', id=id)
-        return PaintingSchemaOut.model_validate(p)
+        return
 
     async def get_one_painting(self, id: UUID):
         p = await Painting.get(session=self.session, field=Painting.id, value=id)
+        if not p:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail='Product not found'
+            )
         return PaintingSchemaOut.model_validate(p)
