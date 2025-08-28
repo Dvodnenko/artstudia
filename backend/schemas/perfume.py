@@ -1,6 +1,7 @@
+from typing import Optional
 from uuid import UUID
 
-from pydantic import field_validator
+from pydantic import field_validator, BaseModel, Field
 from fastapi import Form
 
 from .product_base import ProductBaseSchema
@@ -57,3 +58,17 @@ class PerfumeSchemaFull(PerfumeSchema):
     '''
 
     hex_photo: str
+
+
+class PerfumeFilteringModel(BaseModel):
+    title: Optional[str] = Field(None)
+    description: Optional[str] = Field(None)
+    price_start: Optional[float] = Field(default=None)
+    price_end: Optional[float] = Field(default=None)
+    currency: Optional[PriceCurrencyEnum] = Field(default=None)
+    volume: Optional[list[float]] = Field(default=None)
+    first_notes: Optional[list[str]] = Field(default=None)
+    perfume_heart: Optional[list[str]] = Field(default=None)
+    last_notes: Optional[list[str]] = Field(default=None)
+    sex: Optional[list[str]] = Field(default=None)
+    nature_of_the_aroma: Optional[list[str]] = Field(default=None)
