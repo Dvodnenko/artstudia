@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CartStatusEnum(Enum):
+class CartStatusEnum(StrEnum):
     forming = 'forming'
     waiting_for_accept = 'waiting for accept'
     accepted = 'accepted'

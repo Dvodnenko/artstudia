@@ -11,7 +11,7 @@ perfumes_r = APIRouter(tags=['perfumes'], prefix='/perfumes')
 async def create_perfume(data: CreatePerfume):
     return data
 
-@perfumes_r.post('get_filtered_all')
+@perfumes_r.post('/get_filtered_all')
 async def get_filtered_all(data: FilteredPerfumes):
     return data
 

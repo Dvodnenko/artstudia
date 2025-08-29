@@ -4,7 +4,7 @@ from typing import Iterable
 from sqlalchemy import select, and_, cast, func
 from sqlalchemy.orm import with_polymorphic
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.dialects.postgresql import VARCHAR, ARRAY, DOUBLE_PRECISION
+from sqlalchemy.dialects.postgresql import VARCHAR, ARRAY, DOUBLE_PRECISION, INTEGER
 from fastapi import UploadFile
 
 from backend.schemas.perfume import PerfumeFilteringModel
@@ -86,14 +86,16 @@ class PerfumeService(Service):
                 return None
             return col.op("&&")(cast(values, ARRAY(VARCHAR())))
 
-        def overlap_float(col, values: Iterable[float]):
+        def overlap_int(col, values: Iterable[int]):
             values = [v for v in values if v is not None]
             if not values:
                 return None
-            return col.op("&&")(cast(values, ARRAY(DOUBLE_PRECISION())))
+            return col.op("&&")(cast(values, ARRAY(INTEGER())))
 
         if f.volume:
-            c = overlap_float(P.volume, f.volume)
+            # Конвертируем IntEnum значения в имена констант (в БД хранятся как ML_50, ML_75...)
+            volume_values = [v.name for v in f.volume]
+            c = overlap_str(P.volume, volume_values)
             if c is not None:
                 clauses.append(c)
 
@@ -106,7 +108,9 @@ class PerfumeService(Service):
         ]:
             if values:
                 col = getattr(P, field_name)
-                c = overlap_str(col, values)
+                # Конвертируем enum значения в имена констант (в БД хранятся по именам)
+                enum_names = [v.name for v in values]
+                c = overlap_str(col, enum_names)
                 if c is not None:
                     clauses.append(c)
 

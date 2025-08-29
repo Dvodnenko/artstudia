@@ -7,16 +7,16 @@ data_photos = {
         "currency": PriceCurrencyEnum.uah,
         "available": 3,
         "weight": 0.5,
-        "volume": [0.4],
+        "volume": [50],
         "description": (
             "Пʼянкий, медово-тютюновий характер з вишневою кислинкою та ванільною мʼякістю. "
             "Густий старт і тепла деревна база. Унісекс."
         ),
-        "first_notes": ["honey", "cherry", "spice"],
-        "perfume_heart": ["tobacco", "cedar", "vanilla"],
-        "last_notes": ["amber", "tonka", "woody"],
+        "first_notes": ["cardamom", "pink pepper"],
+        "perfume_heart": ["honey", "rose"],
+        "last_notes": ["tobacco", "cedar", "vanilla", "amber", "tonka bean"],
         "sex": ["unisex"],
-        "nature_of_the_aroma": ["sweet", "woody", "warm"]
+        "nature_of_the_aroma": ["sweet", "woody", "warm spicy"]
     },
 
     "Changing Constance Penhaligon's.png": {
@@ -25,15 +25,15 @@ data_photos = {
         "currency": PriceCurrencyEnum.uah,
         "available": 2,
         "weight": 0.5,
-        "volume": [0.75],
+        "volume": [75],
         "description": (
             "Пряно-гурманський характер: теплі спеції, карамельні відтінки і ваніль у мʼякій деревній базі."
         ),
-        "first_notes": ["cardamom", "pimento", "citrus"],
-        "perfume_heart": ["caramel", "vanilla", "musk"],
-        "last_notes": ["sandalwood", "amber", "woody"],
-        "sex": ["women", "unisex"],
-        "nature_of_the_aroma": ["spicy", "gourmand", "warm"]
+        "first_notes": ["cardamom", "ginger", "bergamot"],
+        "perfume_heart": ["rose", "peony"],
+        "last_notes": ["sandalwood", "amber", "caramel", "musk"],
+        "sex": ["female", "unisex"],
+        "nature_of_the_aroma": ["warm spicy", "gourmand"]
     },
 
     "Tom Ford Cherry.png": {
@@ -42,13 +42,13 @@ data_photos = {
         "currency": PriceCurrencyEnum.uah,
         "available": 4,
         "weight": 0.5,
-        "volume": [0.5],
+        "volume": [50],
         "description": (
             "Яскрава вишня з мигдальним акцентом, тепла бальзамічна база та ванільний шлейф."
         ),
-        "first_notes": ["cherry", "almond", "liquor"],
-        "perfume_heart": ["jasmine", "rose", "spice"],
-        "last_notes": ["tonka", "balsamic", "vanilla"],
+        "first_notes": ["bergamot", "black pepper"],
+        "perfume_heart": ["sweet cherry", "jasmine", "rose", "cinnamon"],
+        "last_notes": ["tonka bean", "peru balsam", "vanilla"],
         "sex": ["unisex"],
         "nature_of_the_aroma": ["fruity", "gourmand", "sweet"]
     },
@@ -59,14 +59,14 @@ data_photos = {
         "currency": PriceCurrencyEnum.uah,
         "available": 5,
         "weight": 0.5,
-        "volume": [0.5],
+        "volume": [50],
         "description": (
             "Елегантна квітково-деревна композиція з мʼякими смолистими відтінками."
         ),
-        "first_notes": ["citrus", "green", "spice"],
-        "perfume_heart": ["floral", "iris", "musk"],
-        "last_notes": ["amber", "vetiver", "woody"],
-        "sex": ["women", "unisex"],
+        "first_notes": ["bergamot", "green leaf", "cardamom"],
+        "perfume_heart": ["iris", "violet"],
+        "last_notes": ["amber", "vetiver", "musk"],
+        "sex": ["female", "unisex"],
         "nature_of_the_aroma": ["floral", "woody", "resinous"]
     },
 
@@ -76,14 +76,14 @@ data_photos = {
         "currency": PriceCurrencyEnum.uah,
         "available": 3,
         "weight": 0.5,
-        "volume": [0.75],
+        "volume": [75],
         "description": (
             "Насичений гурманський аромат: цукрово-ванільні акорди з теплим деревним фоном."
         ),
-        "first_notes": ["sugar", "coconut", "fruity"],
-        "perfume_heart": ["vanilla", "tonka", "cream"],
-        "last_notes": ["amber", "musk", "sandalwood"],
+        "first_notes": ["mandarin", "pineapple"],
+        "perfume_heart": ["coconut", "honey"],
+        "last_notes": ["sugar", "tonka bean", "amber", "musk", "sandalwood"],
         "sex": ["unisex"],
-        "nature_of_the_aroma": ["gourmand", "sweet", "warm"]
+        "nature_of_the_aroma": ["gourmand", "sweet", "warm spicy"]
     },
 }

@@ -1,8 +1,8 @@
-"""create tables
+"""init db
 
-Revision ID: e66a1cf4b5c6
+Revision ID: 9fb287c97cd6
 Revises: 
-Create Date: 2025-08-26 23:09:26.431273
+Create Date: 2025-08-29 18:20:40.505404
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = 'e66a1cf4b5c6'
+revision: str = '9fb287c97cd6'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -74,13 +74,13 @@ def upgrade() -> None:
     )
     op.create_table('perfumes',
     sa.Column('id', sa.Uuid(), nullable=False),
-    sa.Column('volume', sa.ARRAY(sa.Float()), nullable=False),
+    sa.Column('volume', sa.ARRAY(sa.Enum('ML_10', 'ML_20', 'ML_30', 'ML_50', 'ML_75', 'ML_100', name='volumeml', native_enum=False)), nullable=False),
     sa.Column('description', sa.String(), nullable=False),
-    sa.Column('first_notes', sa.ARRAY(sa.String()), nullable=False),
-    sa.Column('perfume_heart', sa.ARRAY(sa.String()), nullable=False),
-    sa.Column('last_notes', sa.ARRAY(sa.String()), nullable=False),
-    sa.Column('sex', sa.ARRAY(sa.String()), nullable=False),
-    sa.Column('nature_of_the_aroma', sa.ARRAY(sa.String()), nullable=False),
+    sa.Column('first_notes', sa.ARRAY(sa.Enum('BERGAMOT', 'LEMON', 'LIME', 'GRAPEFRUIT', 'MANDARIN', 'TANGERINE', 'ORANGE_SWEET', 'ORANGE_BITTER', 'POMELO', 'YUZU', 'KUMQUAT', 'CITRON', 'PETITGRAIN', 'BLACKCURRANT_LEAF', 'GREEN_LEAF', 'FRESH_GRASS', 'CUCUMBER', 'TOMATO_LEAF', 'BAMBOO', 'SHISO', 'VERBENA', 'LEMONGRASS', 'SEA_SALT', 'MARINE_BREEZE', 'OZONE', 'AQUATIC_NOTES', 'PEPPERMINT', 'MINT', 'BASIL', 'ROSEMARY', 'THYME', 'TARRAGON', 'CLARY_SAGE', 'EUCALYPTUS', 'JUNIPER_BERRY', 'GINGER', 'PINK_PEPPER', 'BLACK_PEPPER', 'CARDAMOM', 'CORIANDER', 'ANISE', 'FENNEL', 'GREEN_APPLE', 'PEAR', 'PINEAPPLE', 'MELON', 'WATERMELON', 'LYCHEE', 'WHITE_GRAPE', 'KIWI', 'ALDEHYDES', name='firstnote', native_enum=False)), nullable=False),
+    sa.Column('perfume_heart', sa.ARRAY(sa.Enum('ROSE', 'JASMINE', 'ORANGE_BLOSSOM', 'NEROLI', 'PEONY', 'MAGNOLIA', 'LILY_OF_THE_VALLEY', 'FREESIA', 'YLANG_YLANG', 'TUBEROSE', 'GARDENIA', 'OSMANTHUS', 'VIOLET', 'IRIS_FLOWER', 'LOTUS', 'LILY', 'LAVENDER', 'GERANIUM', 'LILAC', 'MIMOSA', 'HYACINTH', 'PEACH', 'APRICOT', 'PLUM', 'SOUR_CHERRY', 'SWEET_CHERRY', 'RASPBERRY', 'STRAWBERRY', 'BLACKBERRY', 'BLUEBERRY', 'POMEGRANATE', 'FIG', 'MANGO', 'PASSION_FRUIT', 'COCONUT', 'LYCHEE', 'BLACK_TEA', 'GREEN_TEA', 'MATE', 'CHAMOMILE', 'CINNAMON', 'CLOVE', 'NUTMEG', 'CARAWAY', 'CANDIED_GINGER', 'HONEY', 'FLORAL_HONEY', 'POWDERY_NOTE', 'RHUBARB', 'ELDERFLOWER', name='heartnote', native_enum=False)), nullable=False),
+    sa.Column('last_notes', sa.ARRAY(sa.Enum('CEDAR', 'SANDALWOOD', 'PATCHOULI', 'VETIVER', 'GUAIAC_WOOD', 'OUD', 'AGARWOOD', 'OAK', 'TEAK', 'ROSEWOOD', 'AMYRIS', 'CASHMERAN', 'ISO_E_SUPER', 'AMBERWOOD', 'LABDANUM', 'BENZOIN', 'OPOPONAX', 'MYRRH', 'FRANKINCENSE', 'PERU_BALSAM', 'TOLU_BALSAM', 'AMBER', 'AMBROXAN', 'AMBERGRIS', 'WHITE_MUSK', 'MUSK', 'VANILLA', 'TONKA_BEAN', 'COCOA', 'CHOCOLATE', 'COFFEE', 'PRALINE', 'CARAMEL', 'ORRIS_BUTTER', 'ORRIS_POWDER', 'MARSHMALLOW', 'SUGAR', 'TOFFEE', 'TOBACCO', 'TOBACCO_LEAF', 'OAKMOSS', 'LEATHER', 'SUEDE', 'BIRCH_TAR', 'HAY', 'SMOKE', 'RESINOUS_SMOKE', 'NUTTY_CHOCOLATE_ACCORD', name='lastnote', native_enum=False)), nullable=False),
+    sa.Column('sex', sa.ARRAY(sa.Enum('MALE', 'FEMALE', 'UNISEX', name='sex', native_enum=False)), nullable=False),
+    sa.Column('nature_of_the_aroma', sa.ARRAY(sa.Enum('CITRUS', 'FLORAL', 'WHITE_FLORAL', 'FRUITY', 'GREEN', 'AROMATIC', 'FRESH_SPICY', 'WARM_SPICY', 'WOODY', 'AMBER', 'MUSKY', 'POWDERY', 'VANILLA', 'GOURMAND', 'SWEET', 'AQUATIC', 'OZONIC', 'LEATHER', 'TOBACCO', 'RESINOUS', 'BALSAMIC', 'EARTHY', 'SMOKY', 'ALDEHYDIC', 'ANIMALIC', 'CLEAN_SOAPY', 'TEA', name='natureofthearoma', native_enum=False)), nullable=False),
     sa.ForeignKeyConstraint(['id'], ['productbases.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
