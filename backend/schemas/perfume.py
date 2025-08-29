@@ -6,16 +6,16 @@ from fastapi import Form
 
 from .product_base import ProductBaseSchema
 from .enums.currency import PriceCurrencyEnum
-
+from backend.schemas.enums.perfume import VolumeMl, FirstNote, HeartNote, LastNote, Sex, NatureOfTheAroma
 
 class PerfumeSchema(ProductBaseSchema):
     '''
     In such form admin should provide data to create new perfume
     '''
-    volume: float
-    first_notes: str
-    perfume_heart: str
-    last_notes: str
+    volume: list[VolumeMl]
+    first_notes: list[FirstNote]
+    perfume_heart: list[HeartNote]
+    last_notes: list[LastNote]
 
     model_config = {
         'from_attributes': True
@@ -46,7 +46,7 @@ def parse_perfume(
 ) -> PerfumeSchema:
     return PerfumeSchema(
         title=title, description=description, price=price, currency=currency,
-        volume=volume, available=available, first_notes=first_notes, 
+        volume=volume, available=available, first_notes=first_notes,
         perfume_heart=perfume_heart, last_notes=last_notes, weight=weight,
         type='perfume',
     )
@@ -62,13 +62,12 @@ class PerfumeSchemaFull(PerfumeSchema):
 
 class PerfumeFilteringModel(BaseModel):
     title: Optional[str] = Field(None)
-    description: Optional[str] = Field(None)
     price_start: Optional[float] = Field(default=None)
     price_end: Optional[float] = Field(default=None)
     currency: Optional[PriceCurrencyEnum] = Field(default=None)
-    volume: Optional[list[float]] = Field(default=None)
-    first_notes: Optional[list[str]] = Field(default=None)
-    perfume_heart: Optional[list[str]] = Field(default=None)
-    last_notes: Optional[list[str]] = Field(default=None)
-    sex: Optional[list[str]] = Field(default=None)
-    nature_of_the_aroma: Optional[list[str]] = Field(default=None)
+    volume: Optional[list[VolumeMl]] = Field(default=None)
+    first_notes: Optional[list[FirstNote]] = Field(default=None)
+    perfume_heart: Optional[list[HeartNote]] = Field(default=None)
+    last_notes: Optional[list[LastNote]] = Field(default=None)
+    sex: Optional[list[Sex]] = Field(default=None)
+    nature_of_the_aroma: Optional[list[NatureOfTheAroma]] = Field(default=None)
