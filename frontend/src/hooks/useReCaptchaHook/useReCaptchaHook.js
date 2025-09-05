@@ -1,5 +1,5 @@
 import settings from '../../config'
-import api from '../../api'
+import { reCaptchaService } from '../../services'
 
 
 export function useReCaptchaHook() {

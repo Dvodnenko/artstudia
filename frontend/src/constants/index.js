@@ -1,0 +1,1 @@
+import { reCaptchaScriptUrl } from './reCaptchaConstant'
