@@ -5,16 +5,20 @@ import OrderForm from "../../elements/OrderForm/OrderForm";
 import OrderItem from "../../elements/OrderItem/OrderItem";
 
 import { OrderContext } from "../../../context/OrderContext";
+import { useReCaptchaHook } from "../../../hooks";
 
 import { validateName, validatePhoneNumber } from '../../../utils/validation'
 
 import api from "../../../api";
+import settings from '../../../config'
 
 import './Order.css'
 
 
 function Order() {
 	const navigate = useNavigate()
+
+	const executeReCaptcha = useReCaptchaHook(settings.ReCaptchaSiteKey)
 
 	const {
 		title,
@@ -44,6 +48,8 @@ function Order() {
 		const createOrder = async () => {
 
 			setLoadingOrder(true)
+
+			const recaptchaToken = await executeReCaptcha('order')
 
 			const apiDataValidation = [
 				{ condition: !weight, message: 'Вага товару не визначена' },
@@ -85,6 +91,7 @@ function Order() {
 			}
 
 			const orderData = {
+				recaptchaToken: recaptchaToken,
 				weight: weight,
 				description: description,
 				cost: price,
