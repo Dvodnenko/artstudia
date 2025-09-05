@@ -15,7 +15,7 @@ class DependencyFactory(ABC):
     def recaptcha_service_dep(self) -> Callable[[], Awaitable[ReCaptchaService]]:
         async def dep() -> ReCaptchaService:
             return ReCaptchaService(
-                recaptcha_client=ReCaptchaClient
+                recaptcha_client=ReCaptchaClient()
             )
         return dep
     
