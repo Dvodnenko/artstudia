@@ -20,8 +20,10 @@ class DependencyFactory(ABC):
         return dep
     
     def verify_recaptcha_dep(self) -> Callable[[], Awaitable[None]]:
-        body = self.SchemaOrderBody
-        async def dep(service: ReCaptchaService = Depends(self.recaptcha_service_dep())) -> None:
+        SchemaOrderBody = self.SchemaOrderBody
+        async def dep(
+            body: SchemaOrderBody,
+            service: ReCaptchaService = Depends(self.recaptcha_service_dep())) -> None:
             token = body.recaptchaToken
             data = await service.verify_recaptcha(token)
             if isinstance(data, tuple):
