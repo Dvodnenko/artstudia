@@ -8,12 +8,8 @@ from backend.utils.client import Client, http_session
 class ReCaptchaService(Service):
     def __init__(
         self,
-        pagination_repo = None,
         recaptcha_client: Optional[Client] = None
     ):
-        super().__init__(
-            pagination_repo
-        )
         self.recaptcha_client = recaptcha_client
 
     @http_session
