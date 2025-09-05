@@ -4,12 +4,20 @@ from typing import Callable, Awaitable, Type
 from fastapi import Depends, HTTPException
 
 from backend.services.recaptcha import ReCaptchaService
+from backend.clients.recaptcha import ReCaptchaClient
 
 
 class DependencyFactory(ABC):
     @abstractmethod
     def __init__(self):
         raise NotImplementedError
+    
+    def recaptcha_service_dep(self) -> Callable[[], Awaitable[ReCaptchaService]]:
+        async def dep() -> ReCaptchaService:
+            return ReCaptchaService(
+                recaptcha_client=ReCaptchaClient
+            )
+        return dep
     
     def verify_recaptcha_dep(self) -> Callable[[], Awaitable[None]]:
         body = self.SchemaOrderBody
