@@ -136,7 +136,10 @@ class ShippingDependencyFactory(DependencyFactory):
     
     def create_order_dep(self) -> Callable[[], Awaitable[TSchemaOrderPublic]]:
         SchemaOrderBody = self.SchemaOrderBody
-        async def dep(body: SchemaOrderBody, service: ShippingService = Depends(self.service_dep)) -> TSchemaOrderPublic:
+        async def dep(
+            body: SchemaOrderBody, 
+            recaptcha_validation: None = Depends(self.verify_recaptcha_dep()),
+            service: ShippingService = Depends(self.service_dep)) -> TSchemaOrderPublic:
             data = await service.create_order(body)
             if data is None:
                 raise HTTPException(
