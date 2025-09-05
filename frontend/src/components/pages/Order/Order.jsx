@@ -112,9 +112,8 @@ function Order() {
 				const ttn = data.ttn
 				setTTN(ttn)
 			} catch (error) {
-				console.log("ERROR", error)
 				setLoadingOrder(false)
-				setOrderError("API")
+				setOrderError("Надіслано недійсні дані")
 				// navigate('/')
 			}
 		}
