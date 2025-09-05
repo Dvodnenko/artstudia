@@ -21,6 +21,7 @@
 
 const settings = {
 	apiUrl: '/api',
+	ReCaptchaSiteKey: import.meta.env.ReCAPTCHA_SITE_KEY,
 }
 
 export default settings
