@@ -2,7 +2,7 @@ from fastapi import APIRouter
 
 from backend.api.dependencies.nova import Localities, LocalitiesStatus, LocalitiesCache, Points, PointsStatus, PointsCache, Orders, OrdersCreate, OrdersPrice, OrdersTrack
 from backend.schemas.nova.nova import CacheStatusPublic, LocalitiesPublic, PointsPublic, OrderPublic, OrderPricePublic, OrderTrackPublic
-from backend.schemas.nova.exceptions import CacheError400, LocalitiesCacheError400, PointsCacheError400, GetOrderError422, CreateOrderError422, OrderPriceError422, OrderTrackError422
+from backend.schemas.nova.exceptions import CacheError400, LocalitiesCacheError400, PointsCacheError400, GetOrderError422, CreateOrderError422, OrderPriceError422, OrderTrackError422, CreateOrderError400
 
 
 nova_r = APIRouter(
@@ -82,6 +82,7 @@ async def nova_cache_points_hand(data: PointsCache):
             description="**Creates** an order with 'Нова пошта' delivery",
             response_model=OrderPublic,
             responses={
+                400: {'model': CreateOrderError400},
                 422: {'model': CreateOrderError422}
             })
 async def nova_orders_create_hand(data: OrdersCreate):

@@ -35,3 +35,7 @@ class OrderPriceError422(ExceptionSchema):
     
 class OrderTrackError422(ExceptionSchema):
     detail: str = Field(examples=['TTN was not found'])
+
+
+class CreateOrderError400(ExceptionSchema):
+    detail: str = Field(examples=['ReCAPTCHA failed'])
