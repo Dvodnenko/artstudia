@@ -1,6 +1,8 @@
 import api from '../../api'
 
 
-export function reCaptchaService() {
-
+export const reCaptchaService = {
+    async executeReCaptcha(sitekey, action) {
+        return window.grecaptcha.execute(sitekey, {action})
+    }
 }
