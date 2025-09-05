@@ -30,3 +30,4 @@ class DependencyFactory(ABC):
                     detail=data[0]
                 )
             return None
+        return dep
