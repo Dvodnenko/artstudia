@@ -1,6 +1,6 @@
 from typing import Optional
 
-from backend.utils.client import Client
+from backend.utils.client import Client, http_session
 
 
 class Service(Client):
@@ -22,3 +22,10 @@ class Service(Client):
             "hasNext": next
         }
         return res
+    
+    @http_session
+    async def verify_recaptcha(self, token: str) -> Optional[tuple[str, int]]:
+        data = await self.recaptcha_client.verify(token)
+        if not data or not data.get("success") or data.get("score") < 0.5:
+            return 400, "ReCAPTCHA failed"
+        return None
