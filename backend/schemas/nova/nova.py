@@ -70,7 +70,7 @@ class Order(Schema):
 
 class OrderBody(Order):
     # payment: Payment = Field(..., examples=[Payment.COD])
-
+    recaptchaToken: str = Field(..., examples=["abc"])
     items: list[OrderItemBody]
 
 
