@@ -51,6 +51,10 @@ class Settings(BaseSettings):
     NOVA_SENDER_COUNTERPARTY_REF: str
     NOVA_SENDER_CONTACT_REF: str
     
+    # ReCAPTCHA V3
+    ReCAPTCHA_SECRET_KEY: str
+    ReCAPTCHA_SITE_KEY: str
+    
     
     model_config = SettingsConfigDict(env_file='.env', extra="allow")
 
