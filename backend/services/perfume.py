@@ -5,7 +5,6 @@ from sqlalchemy import select, and_, cast, func
 from sqlalchemy.orm import with_polymorphic
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.dialects.postgresql import VARCHAR, ARRAY, INTEGER
-from fastapi import UploadFile
 from fastapi import UploadFile, HTTPException, status
 
 from backend.schemas.perfume import PerfumeFilteringModel
