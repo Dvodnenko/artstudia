@@ -10,6 +10,7 @@ from backend.schemas import (
     CartSchemaOut, AddToCartSchema, ChangeItemQuantitySchema, 
     PaintingSchemaOut, CartItemSchemaOut
 )
+from backend.schemas.action import ActionResponse
 
 
 async def service_dep(session: Session_dp):
@@ -30,7 +31,7 @@ async def create_cart_dep(
 async def add_item_dep(
     service: cart_service,
     data: AddToCartSchema
-) -> PaintingSchemaOut:
+) -> CartItemSchemaOut:
     cart_item = await service.add_item(
         cart_id=data.cart_id, 
         product_id=data.product_id
@@ -41,7 +42,7 @@ async def remove_item_dep(
     service: cart_service,
     cart_id: UUID,
     product_id: UUID
-) -> PaintingSchemaOut:
+) -> ActionResponse:
     cart_item = await service.remove_item(
         cart_id=cart_id, 
         product_id=product_id
@@ -62,12 +63,12 @@ async def change_item_quantity_dep(
 async def get_cart_info_dep(
     service: cart_service,
     cart_id: UUID,
-):
+) -> CartSchemaOut:
     return await service.get_cart_info(cart_id)
 
 
 CreateCart = Annotated[CartSchemaOut, Depends(create_cart_dep)]
-AddItem = Annotated[PaintingSchemaOut, Depends(add_item_dep)]
-RemoveItem = Annotated[PaintingSchemaOut, Depends(remove_item_dep)]
+AddItem = Annotated[CartItemSchemaOut, Depends(add_item_dep)]
+RemoveItem = Annotated[ActionResponse, Depends(remove_item_dep)]
 ChangeItemQuantity = Annotated[CartItemSchemaOut, Depends(change_item_quantity_dep)]
-GetCartInfo = Annotated[dict, Depends(get_cart_info_dep)]
+GetCartInfo = Annotated[CartSchemaOut, Depends(get_cart_info_dep)]

@@ -1,9 +1,12 @@
 from typing import List
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, Request
 from starlette.middleware.sessions import SessionMiddleware
 from starlette.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
 
 from backend.databases.pg_manager import pg_manager, check_pg_connection
 from backend.databases.redis_manager import redis_manager
@@ -21,7 +24,9 @@ class App:
     allow_origins = [
         "http://localhost:3000",
         'http://localhost:5173',
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://localhost",
+        "https://127.0.0.1"
     ]
 
     @asynccontextmanager
@@ -47,6 +52,20 @@ class App:
             lifespan=cls.db_init_lifespan,
             openapi_tags=tags_metadata
         )
+
+        @app.exception_handler(RequestValidationError)
+        async def request_validation_exception_handler(request: Request, exc: RequestValidationError):
+            return JSONResponse(
+                status_code=422,
+                content={"status": "error", "message": "Request validation failed", "errors": exc.errors()},
+            )
+
+        @app.exception_handler(ValidationError)
+        async def pydantic_validation_exception_handler(request: Request, exc: ValidationError):
+            return JSONResponse(
+                status_code=422,
+                content={"status": "error", "message": "Model validation failed", "errors": exc.errors()},
+            )
 
         # app.add_middleware(APIKeyMiddleware)
         app.add_middleware(SessionMiddleware, secret_key=SESSION_MIDDLEWARE_SECRET_KEY)

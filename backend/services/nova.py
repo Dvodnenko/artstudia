@@ -2,6 +2,7 @@ from typing import Optional, Union
 import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select, update
 
 from backend.utils.client import http_session
 from backend.utils.repository import Repository
@@ -13,6 +14,7 @@ from backend.schemas.enums.shipping import Company
 from backend.utils.repository import transaction
 from backend.config import settings
 from backend.models.order import Order
+from backend.models.product_base import ProductBase
 
 
 class NOVAService(ShippingService):
@@ -121,6 +123,14 @@ class NOVAService(ShippingService):
         body: OrderBody
         ) -> Optional[OrderPublic]:
         try:
+            product_id = body.productId
+            product = await self.session.execute(select(ProductBase).where(id=product_id))
+            if not product:
+                return None
+            for item in body.items:  
+                quantity = item.quantity
+            if product.available < quantity:
+                return None
             recipient_counterparty_data = await self.client.create_counterparty(
                 body.recipientFirstName,
                 body.recipientLastName,
@@ -185,6 +195,7 @@ class NOVAService(ShippingService):
                     totalWeight=item.weight * item.quantity,
                     **item.model_dump()
                     )
+            await self.session.execute(update(ProductBase).values(available=product.available - quantity))
             data = await self.nova_order_repo(self.session).select_one_by_id(delivery_id)
             return data
         except Exception as e:

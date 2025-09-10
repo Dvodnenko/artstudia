@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 
+// import axios from "axios"
 import api from "../../../api"
 import HomePerfumeCard from "../../elements/HomeCards/HomePerfumeCard"
 import ProductModal from "../../elements/ProductModal/ProductModal"

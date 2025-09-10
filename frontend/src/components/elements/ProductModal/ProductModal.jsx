@@ -122,7 +122,7 @@ const ProductModal = ({ product, onClose, type, imgUrl }) => {
           
           {/* Availability Status */}
           <div className="modal-availability">
-            {product.available === 1 ? (
+            {product.available >= 1 ? (
               <span className="availability-badge available">
                 ✅ Available
               </span>
@@ -135,7 +135,7 @@ const ProductModal = ({ product, onClose, type, imgUrl }) => {
 
           {/* Action Buttons */}
           <div className="modal-actions">
-            {product.available === 1 ? (
+            {product.available >= 1 ? (
               <button 
                 className="modal-btn modal-btn-primary"
                 onClick={handleAddToCart}
