@@ -1,1 +1,1 @@
-import { reCaptchaScriptUrl } from './reCaptchaConstant'
+export { reCaptchaScriptUrl } from './reCaptchaConstant'

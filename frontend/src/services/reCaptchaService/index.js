@@ -1,1 +1,1 @@
-import { reCaptchaService } from './reCaptchaService'
+export { reCaptchaService } from './reCaptchaService'

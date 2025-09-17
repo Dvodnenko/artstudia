@@ -1,1 +1,1 @@
-import { useReCaptchaHook } from "./useReCaptchaHook";
+export { useReCaptchaHook } from "./useReCaptchaHook";
