@@ -8,7 +8,7 @@ from backend.api.dependencies.scope import admin_scope_dp
 from backend.services.perfume import PerfumeService
 from backend.repositories.ppp import PerfumeRepository, ProductBaseRepository
 from backend.schemas.perfume import PerfumeSchema, PerfumeSchemaFull, parse_perfume, PerfumeFilteringModel
-from backend.schemas.enums.perfume import FirstNote, HeartNote, LastNote
+from backend.schemas.enums.perfume import FirstNote, HeartNote, LastNote, NatureOfTheAroma as NatureOfTheAromaEnum
 
 
 async def service_dep(session: Session_dp):
@@ -82,6 +82,12 @@ def get_last_notes():
         last_notes.append({'id': index, 'name': enum.value})
     return last_notes
 
+def get_nature_of_the_aroma():
+    all = []
+    for index, enum in enumerate(NatureOfTheAromaEnum):
+        all.append({'id': index, 'name': enum.value})
+    return all
+
 
 CreatePerfume = Annotated[Union[int, UUID], Depends(create_perfume_dep)]
 PerfumeImage = Depends(get_perfume_image)
@@ -92,3 +98,4 @@ DeletePerfume = Annotated[PerfumeSchema, Depends(delete_perfume)]
 FirstNotes = Annotated[list[dict], Depends(get_first_notes)]
 HeartNotes = Annotated[list[dict], Depends(get_heart_notes)]
 LastNotes = Annotated[list[dict], Depends(get_last_notes)]
+NatureOfTheAroma = Annotated[list[dict], Depends(get_nature_of_the_aroma)]

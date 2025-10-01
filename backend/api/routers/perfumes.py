@@ -1,7 +1,7 @@
 from fastapi import APIRouter, status
 from fastapi.responses import StreamingResponse
 from backend.api.dependencies.perfume import CreatePerfume, AllPerfumes, PerfumeImage, DeletePerfume, OnePerfume, \
-    FilteredPerfumes, FirstNotes, HeartNotes, LastNotes
+    FilteredPerfumes, FirstNotes, HeartNotes, LastNotes, NatureOfTheAroma
 from backend.schemas import PerfumeSchemaOut
 from backend.schemas.exceptions import EntityNotFoundError404
 
@@ -69,4 +69,9 @@ async def get_first_notes(data: HeartNotes):
 
 @perfumes_r.get('/last_notes')
 async def get_first_notes(data: LastNotes):
+    return data
+
+
+@perfumes_r.get('/nature_of_the_aroma')
+async def get_nature_of_the_aroma(data: NatureOfTheAroma):
     return data
